@@ -1,0 +1,45 @@
+{
+ "by_code": {},
+ "by_family": {
+  "T1_TRACE": 5,
+  "T2_CROSS": 4,
+  "T3_ONTOP": 3
+ },
+ "difficulty": null,
+ "false_quarantine_rate": 0.0,
+ "families_expected": [
+  "T1_TRACE",
+  "T2_CROSS",
+  "T3_ONTOP"
+ ],
+ "holdout": {},
+ "n_base_certified": 12,
+ "n_bundles": 12,
+ "n_candidates": 12,
+ "n_quarantined": 0,
+ "n_requested": 12,
+ "plugin": "pcb",
+ "plugin_errors": {
+  "examples": [],
+  "n": 0
+ },
+ "profile_overrides": null,
+ "schedule": [
+  "T1_TRACE",
+  "T3_ONTOP",
+  "T2_CROSS",
+  "T2_CROSS",
+  "T3_ONTOP",
+  "T1_TRACE",
+  "T1_TRACE",
+  "T2_CROSS",
+  "T3_ONTOP",
+  "T1_TRACE",
+  "T2_CROSS",
+  "T1_TRACE"
+ ],
+ "seconds": 65.0,
+ "shard_size": 0,
+ "split": "test",
+ "workers": 1
+}

@@ -1,0 +1,78 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+274 files already formatted
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+All checks passed!
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Success: no issues found in 138 source files
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+
+╔══╗─────────▶╔╗ ╔╗      ╔╗◀───┐
+╚╣╠╝◀─────┐  ╔╝╚╗║║────▶╔╝╚╗   │
+ ║║   ╔══╦══╦╩╗╔╝║║  ╔╦═╩╗╔╝╔═╦══╗
+ ║║╔══╣╔╗║╔╗║╔╣║ ║║ ╔╬╣╔╗║║ ║│║╔═╝
+╔╣╠╣║║║╚╝║╚╝║║║╚╗║╚═╝║║║║║╚╗║═╣║
+╚══╩╩╩╣╔═╩══╩╝╚═╝╚═══╩╩╝╚╩═╩╩═╩╝
+  └──▶║║                    ▲ 
+      ╚╝────────────────────┘
+
+
+---------
+Contracts
+---------
+
+Analyzed 197 files, 1136 dependencies.
+--------------------------------------
+
+knotcore (trusted pixel kernel) must never import untrusted or higher-level 
+Knotwork code KEPT
+knotcore must not import network, UI, ML-probe or scene-geometry libraries KEPT
+tangle and gauge plugins must be mutually independent (only panel may compose 
+them) KEPT
+
+Contracts: 3 kept, 0 broken.
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+.............................................s.......................... [ 31%]
+........................................................................ [ 41%]
+........................................................................ [ 52%]
+........................................................................ [ 62%]
+........................................................................ [ 72%]
+........................................................................ [ 83%]
+........................................................................ [ 93%]
+............................................                             [100%]
+=============================== warnings summary ===============================
+tests/conformance/test_kernel_isolation.py::test_knotcore_loc_telemetry
+  /home/claude/vsfactory/tests/conformance/test_kernel_isolation.py:47: UserWarning: knotcore executable LOC 1254 exceeds the 850 review budget
+    warnings.warn(message, stacklevel=1)
+
+tests/conformance/test_kernel_isolation.py::test_knotcore_loc_telemetry
+  /home/claude/vsfactory/tests/conformance/test_kernel_isolation.py:47: UserWarning: knotcore total LOC 1705 exceeds the 1350 review budget
+    warnings.warn(message, stacklevel=1)
+
+tests/pipeline/test_mutate.py::test_report_schema_and_exact_catch
+tests/pipeline/test_io_certify.py::test_quarantine_stage_and_primary
+tests/plugins/test_tangle_plugin.py::test_95pct_of_40_clean_scenes_certify
+  /home/claude/vsfactory/.venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:1529: RuntimeWarning: invalid value encountered in subtract
+    a = op(a[slice1], a[slice2])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/conformance/test_offline_guard.py:67: address family not available on this host
+691 passed, 1 skipped, 5 warnings in 1034.89s (0:17:14)
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+generate: tangle 6 base items, 18 bundles, fq=0.000
+generate: gauge 4 base items, 12 bundles, fq=0.000
+generate: panel 12 base items, 36 bundles, fq=0.053
+generate: meterboard 6 base items, 18 bundles, fq=0.000
+generate: pcb 6 base items, 18 bundles, fq=0.000
+verify: 102/102 bundles ok
+{"ok": true, "failed": []}
+
+real	26m6.110s
+user	55m13.844s
+sys	5m45.063s
+exit 0

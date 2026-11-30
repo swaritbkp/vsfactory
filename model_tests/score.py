@@ -108,21 +108,20 @@ def main() -> int:
             for g in first.values():
                 groups[g[dim]].append(g["correct"])
             m[f"by_{dim}"] = {k: ci(sum(v), len(v)) for k, v in sorted(groups.items())}
-        diff: dict[str, list[bool]] = defaultdict(list)
+        bands: dict[str, dict[str, list[bool]]] = defaultdict(lambda: defaultdict(list))
         for q, g in first.items():
-            d = key[q]["difficulty"]
-            n = int(d.get("n_strands", d.get("n", 0)) or 0)
-            band = (
-                "no cables"
-                if n == 0
-                else "2-6 cables"
-                if n <= 6
-                else "7-10 cables"
-                if n <= 10
-                else "11+ cables"
-            )
-            diff[band].append(g["correct"])
-        m["by_cables"] = {k: ci(sum(v), len(v)) for k, v in sorted(diff.items())}
+            d, plug = key[q]["difficulty"], key[q]["plugin"]
+            cables = d.get("n_strands", d.get("n")) if plug != "gauge" else None
+            if cables is not None:
+                c = int(cables)
+                band = "2-6" if c <= 6 else "7-10" if c <= 10 else "11-20"
+                bands["cables"][f"{band} cables"].append(g["correct"])
+            if "n_gauges" in d:
+                bands["meters"][f"{int(d['n_gauges'])} meters"].append(g["correct"])
+            if "n_digital" in d:
+                bands["digital"][f"{int(d['n_digital'])} digital meters"].append(g["correct"])
+        for dim, groups in bands.items():
+            m[f"by_{dim}"] = {k: ci(sum(v), len(v)) for k, v in sorted(groups.items())}
         both = [q for q in first if q in second]
         if both:
             same = sum(

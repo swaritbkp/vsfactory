@@ -1,0 +1,47 @@
+{
+ "by_code": {},
+ "by_family": {
+  "T1_TRACE": 8,
+  "T2_CROSS": 8
+ },
+ "difficulty": null,
+ "false_quarantine_rate": 0.0,
+ "families_expected": [
+  "T1_TRACE",
+  "T2_CROSS"
+ ],
+ "holdout": {},
+ "n_base_certified": 16,
+ "n_bundles": 16,
+ "n_candidates": 16,
+ "n_quarantined": 0,
+ "n_requested": 16,
+ "plugin": "rack_patch",
+ "plugin_errors": {
+  "examples": [],
+  "n": 0
+ },
+ "profile_overrides": null,
+ "schedule": [
+  "T1_TRACE",
+  "T1_TRACE",
+  "T1_TRACE",
+  "T1_TRACE",
+  "T1_TRACE",
+  "T1_TRACE",
+  "T1_TRACE",
+  "T1_TRACE",
+  "T2_CROSS",
+  "T2_CROSS",
+  "T2_CROSS",
+  "T2_CROSS",
+  "T2_CROSS",
+  "T2_CROSS",
+  "T2_CROSS",
+  "T2_CROSS"
+ ],
+ "seconds": 36.4,
+ "shard_size": 0,
+ "split": "test",
+ "workers": 4
+}
