@@ -317,7 +317,7 @@ Raw images and the full workspace stay local in `artifacts/arena_workspaces/full
 ### v1 Phase 5 live audit and P5 control audit (1,069 trials, $1.12)
 
 One live run on the 600-item-per-plugin `split=test` pool: `tangle`, `gauge` and `panel`, monochrome
-cables, seed 0. It combined adaptive staircases with diagnostic blocks (colour ablation, twins,
+cables, pool generated with `--seed 101`. It combined adaptive staircases with diagnostic blocks (colour ablation, twins,
 composition, false premise), followed by a 72-call true-premise control.
 
 | Run | Paid calls | Trials | Cost |

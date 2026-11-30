@@ -28,34 +28,51 @@ def dial_slots(k: int) -> list[tuple[float, float]]:
         return [(860.0, 300.0), (860.0, 724.0)]
     if k == 3:
         return [(860.0, 200.0), (860.0, 512.0), (860.0, 824.0)]
-    return [(630.0, 200.0), (870.0, 400.0), (630.0, 640.0), (870.0, 830.0)]
+    if k == 4:
+        return [(630.0, 200.0), (870.0, 400.0), (630.0, 640.0), (870.0, 830.0)]
+    if k == 5:  # same two-column zigzag, tighter rows
+        return [(640.0, 150.0), (870.0, 320.0), (640.0, 490.0), (870.0, 660.0), (640.0, 830.0)]
+    raise ValueError(f"panel.gauges supports 2 to {MAX_GAUGES} dials, got {k}")
 
 
 #: per-k (dx range, dy range) of the dial column shift (D-27): dials, G labels and pads stay on canvas
 #: and clear of the routing channels
 SLOT_SHIFT = {2: ((-90.0, 0.0), (-95.0, 75.0)), 3: ((-90.0, 0.0), (-40.0, 8.0)),
-              4: ((-15.0, 0.0), (-40.0, 4.0))}  # fmt: skip
+              4: ((-15.0, 0.0), (-40.0, 4.0)),
+              5: ((-15.0, 0.0), (-10.0, 6.0))}  # fmt: skip
+#: 6 dials need a new label layout: in tests their G labels sat on the port cables (OCR mismatch)
+MAX_GAUGES = 5
+#: dial radius per gauge count: up to 4 keep DIAL_R, 5 shrink so the column still fits
+SMALL_DIAL_R = 110.0  # the gauge kernel is tuned for radius_px >= 110
+
+
+def dial_r(k: int) -> float:
+    return DIAL_R if k <= 4 else SMALL_DIAL_R
+
+
 CANVAS = 1024.0
 
 
 def shifted_slots(k: int, rng: np.random.Generator) -> tuple[list[tuple[float, float]], float]:
     """Dial centres moved by one common random (dx, dy), and that dx (pads move with the column)."""
-    (ax, bx), (ay, by) = SLOT_SHIFT[min(k, 4)]
+    if k not in SLOT_SHIFT:
+        raise ValueError(f"panel.gauges supports 2 to {MAX_GAUGES} dials, got {k}")
+    (ax, bx), (ay, by) = SLOT_SHIFT[k]
     dx, dy = float(rng.uniform(ax, bx)), float(rng.uniform(ay, by))
     return [(x + dx, y + dy) for x, y in dial_slots(k)], dx
 
 
 def pad_x(k: int) -> float:
-    return 480.0 if k == 4 else 600.0
+    return 480.0 if k >= 4 else 600.0
 
 
 def mirror_x(x: float) -> float:
     return CANVAS - x
 
 
-def port_xy(center: tuple[float, float]) -> tuple[float, float]:
+def port_xy(center: tuple[float, float], r: float = DIAL_R) -> tuple[float, float]:
     """Port box centre left of the dial (box right edge PORT_GAP + 1 px left of the rim)."""
-    return center[0] - DIAL_R - bezel_width(DIAL_R) - PORT_GAP - 10.0, center[1]
+    return center[0] - r - bezel_width(r) - PORT_GAP - 10.0, center[1]
 
 
 def braid_plan(n: int, word: list[braid.Letter], stroke: float) -> dict[str, Any] | None:

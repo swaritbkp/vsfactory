@@ -95,7 +95,8 @@ Gate `p6.docs` (D-47) has two parts:
 ## 8. Live benchmark (human-approved, Checkpoint 2)
 
 Three VLMs through OpenRouter on the 600-item-per-plugin `split=test` pool (`tangle`, `gauge`,
-`panel`). The pool used monochrome cables, seed 0.
+`panel`). The pool used monochrome cables and was generated with `--seed 101`
+(`scripts/verify_phase.py`, as in `DATA_CARD.md`).
 
 | Run | Cap | Paid calls | Trials | Cost |
 |---|---|---|---|---|

@@ -29,6 +29,7 @@ from knotwork.knotcore.contracts import (
     TerminalEntry,
 )
 from knotwork.knotcore.seeds import SeedTree
+from knotwork.plugins.balance import run_ordinal
 from knotwork.plugins.difficulty import adjust_profile, finalize_scene, restress, with_difficulty
 from knotwork.plugins.gauge.plugin import (
     float_answer,
@@ -47,7 +48,7 @@ from knotwork.plugins.panel import compose
 from knotwork.plugins.panel.programs import PREMISE, program, socket_tid
 from knotwork.plugins.tangle import braid, geom
 from knotwork.plugins.tangle.layout import Layout
-from knotwork.plugins.tangle.plugin import MONO, PALETTE, _pick
+from knotwork.plugins.tangle.plugin import MONO, PALETTE, _pick, colour_wheel, label_pool
 from knotwork.plugins.tangle.render import (
     LABEL_RGB,
     add_terminal_labels,
@@ -174,7 +175,7 @@ class PanelPlugin:
             plan["y_top"] = (
                 float(rng.uniform(150.0, 874.0 - span)) if span < 724.0 else plan["y_top"]
             )
-            ports = [compose.port_xy(c) for c in centers]
+            ports = [compose.port_xy(c, compose.dial_r(k)) for c in centers]
             pads = compose.pad_slots(rng, [p[1] for p in ports], pattern)
             if pads is None:
                 continue
@@ -190,7 +191,7 @@ class PanelPlugin:
                     kinds.append("pad")
                     gidx.append(-1)
                     qi += 1
-            letters = list(tprof["start_labels"])
+            letters = label_pool(tprof["start_labels"], k)
             picks = [letters[int(i)] for i in rng.choice(len(letters), size=k, replace=False)]
             dials = [
                 sample_dial(
@@ -198,14 +199,15 @@ class PanelPlugin:
                     gprof,
                     f"g{i + 1}",
                     (compose.mirror_x(centers[i][0]) if mirror else centers[i][0], centers[i][1]),
-                    compose.DIAL_R,
+                    compose.dial_r(k),
                     None,
                     PANEL_LABEL_FRAC,
                 )  # fmt: skip
                 for i in range(k)
             ]
             regime = _pick(rng, regimes)
-            pal = [PALETTE[int(i)] for i in rng.permutation(len(PALETTE))]
+            wheel = colour_wheel(n) if regime == "unique" else PALETTE
+            pal = [wheel[int(i)] for i in rng.permutation(len(wheel))]
             cols = pal[:n] if regime == "unique" else ([MONO] * n if regime == "mono" else
                    [pal[: max(1, (n + 2) // 3)][int(rng.integers(max(1, (n + 2) // 3)))] for _ in range(n)])  # fmt: skip
             tol = tol_units(gprof, dials[0])
@@ -219,7 +221,7 @@ class PanelPlugin:
                 "mirror": mirror, "relief": realism.relief_panels(rng),
             }  # fmt: skip
             pay["render"]["background_rgb"] = list(ENCLOSURES[int(rng.integers(len(ENCLOSURES)))])
-            pay["_ordinal"] = profile.get("_ordinal")
+            pay["_ordinal"] = run_ordinal(profile)
             if not self._condition(pay, family, rng, gprof):
                 continue
             lay = Layout(
@@ -314,7 +316,10 @@ class PanelPlugin:
                                label_text=f"G{i + 1}")  # fmt: skip
             shown = {0: 2, 1: 1}.get(i, i + 1) if fault is FaultCode.M14 else i + 1
             c.text(
-                lab, (cx, cy + compose.DIAL_R + bezel_width(compose.DIAL_R) + 20.0), f"G{shown}", 26
+                lab,
+                (cx, cy + float(d["radius"]) + bezel_width(float(d["radius"])) + 20.0),
+                f"G{shown}",
+                26,
             )
             row = np.nonzero(c.mask_array(g.dial_obj)[int(round(cy))])[0]
             tid = f"panel/terminal:port_g{i + 1}"

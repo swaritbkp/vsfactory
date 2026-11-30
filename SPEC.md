@@ -1190,3 +1190,14 @@ spec leaves open. Never silently change a threshold.
   Offline Mock only. (d) Containers without `.git` show `KNOTWORK_BUILD_SHA` or the package version
   in the header, never `detached @ unknown`; a copy of the `knot mutate` report in
   `samples/fault_matrix/` keeps the Forensics fault-coverage KPI real where `artifacts/` is absent.
+* D-51: Enhance base fixes (branch `Enhance`, owner direction 2026-11-29). (a) D-34's ordinal is
+  shifted by a run-seeded offset per family (`plugins.balance.run_ordinal`, uniform modulo every
+  cycle length 2..10): blocks stay exactly balanced, but a one-item run no longer always takes the
+  first answer (P2 was always "green", T2 always 0 crossings). (b) Limits raised: up to 5 dials per
+  panel (`compose.MAX_GAUGES`, smaller dials from 4 up), up to 31 unique cable colours
+  (`tangle.EXTRA_PALETTE`) and two-letter start labels past the 26 single ones.
+  (c) `generate.check_profile` refuses, at load time and with the limit in the message, a profile
+  whose cable or instrument ranges the plugins cannot draw. (d) An unexpected exception inside one
+  plugin attempt quarantines that attempt (`skip`, `error: true`, counted in
+  `stats.plugin_errors`) instead of ending the run. (e) The docs name the seed the published pool
+  used (`--seed 101`).
