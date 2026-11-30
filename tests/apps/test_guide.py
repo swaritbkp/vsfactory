@@ -64,7 +64,7 @@ def test_microcopy_is_factual() -> None:
         "renderer object masks" in guide.KERNEL_CLAIM and "stray-ink witness" in guide.KERNEL_CLAIM
     )
     tour = " ".join(s["tip"] for s in guide.TOUR_STEPS)
-    assert "56 / 56" in tour and "14 / 14" in tour
+    assert "64 / 64" in tour and "16 / 16" in tour
 
 
 def test_every_tooltip_key_used_by_the_pages_exists() -> None:

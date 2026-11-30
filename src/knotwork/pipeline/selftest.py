@@ -27,7 +27,7 @@ from knotwork.render.canvas import REPO_ROOT
 
 SEED = 1234
 PER_FAMILY = 2
-PLUGINS = ("tangle", "gauge", "panel")
+PLUGINS = ("tangle", "gauge", "panel", "meterboard", "pcb")
 PROFILE = REPO_ROOT / "configs" / "default_profile.yaml"
 
 

@@ -1,4 +1,4 @@
-"""Run-seeded answer balancing (SPEC D-34, D-n): where a run's balanced answers start.
+"""Run-seeded answer balancing (SPEC D-34, D-51): where a run's balanced answers start.
 
 D-34 cycles a family's answers by the slot's ordinal among same-family slots, so every block of
 consecutive same-family items covers each answer exactly once. On its own that makes the *first*

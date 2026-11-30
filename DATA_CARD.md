@@ -48,8 +48,8 @@ passes. Every other bundle is quarantined with an exact `E_*` code.
 
 The kernel's behaviour is pinned two ways:
 
-- a fault-injection matrix of 14 renderer bug classes, 4 injections each: 56 / 56 caught, 0 / 56
-  clean controls rejected (all 14 classes and 56 injections were self-designed by the team as
+- a fault-injection matrix of 16 renderer bug classes, 4 injections each: 64 / 64 caught, 1 / 64
+  clean controls rejected (all 16 classes and 64 injections were self-designed by the team as
   adversarial corruptions; this is not an external mutation-testing framework);
 - a golden set of 66 bundles regenerated and re-verified on every `knot selftest`.
 

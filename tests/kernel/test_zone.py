@@ -8,7 +8,8 @@ import pytest
 from fixtures import CFG, GID, Dial, gauge_bundle, panel_bundle
 
 from knotwork.knotcore.contracts import ErrorCode
-from knotwork.knotcore.gauge import gauge_of, read_all, zone
+from knotwork.knotcore.display import read_all
+from knotwork.knotcore.gauge import gauge_of, zone
 from knotwork.knotcore.io import KernelFault, load_bundle
 
 

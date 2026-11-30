@@ -125,7 +125,7 @@ def test_forensics_opens_on_the_working_set_with_real_kpis(app: AppTest) -> None
     app.switch_page("app_pages/forensics.py").run()
     assert not app.exception, app.exception
     metrics = {m.label: m.value for m in app.metric}
-    assert metrics["Yield"] != "n/a" and metrics["Fault matrix coverage"] == "14 / 14"
+    assert metrics["Yield"] != "n/a" and metrics["Fault matrix coverage"] == "16 / 16"
     assert any(b.label == "Generate counterfactual twins" for b in app.button)
     assert "not built yet" not in _text(app)
 

@@ -1201,3 +1201,25 @@ spec leaves open. Never silently change a threshold.
   plugin attempt quarantines that attempt (`skip`, `error: true`, counted in
   `stats.plugin_errors`) instead of ending the run. (e) The docs name the seed the published pool
   used (`--seed 101`).
+* D-52: Enhance puzzle types (branch `Enhance`, owner direction 2026-11-29). `SCHEMA_VERSION`
+  1.2.0 (1.0.0 and 1.1.0 bundles still load). (a) `RenderManifest.displays` declares digital
+  instruments (`DisplayEntry`): the housing is one `display` object whose mask is the whole
+  housing, and the plugin declares the digit or LED cell boxes. `knotcore.display` samples fixed
+  segment cores in each cell from beauty luminance, relative to the 25th-percentile glass level
+  around the cells. Lit means at least 0.20 above the glass, unlit at most 0.09, and anything in
+  between is `E_SCALE_MISMATCH`, never a guess. A bar must be lit contiguously from the left and
+  reads `lo + lit x (hi - lo) / cells` between OCR-read end labels. `READ` dispatches on the id
+  (`/display:` or a gauge id), `GAUGE_OF` also matches display housings, and `READ_ALL` (moved
+  from `gauge` to `display`) multiplies by the OCR-read unit (`W`, `KW`, `MW` as kW multiples)
+  when an instrument has `unit_obj`. Unit `label_text` holds the normalised upper-case form,
+  because OCR text is upper-cased before comparison. New op `BYPASS`: the one labelled start
+  whose traced cable ends at a plain `end` terminal. (b) Plugin `meterboard` reuses the panel
+  layout and adds families P1, P3 and the new `P6_BYPASS`. Boards mix instrument kinds, and P3
+  winners keep a 3-tolerance margin in kW. New faults M15 (one segment or cell of a digital meter
+  half lit, giving `E_SCALE_MISMATCH`) and M16 (a printed unit differs from the manifest, giving
+  `E_LABEL_MISMATCH`). (c) Plugin `pcb` draws a strip tangle as copper traces on a board, with
+  labels on silkscreen plates (`add_terminal_labels(plate_rgb=...)`). It keeps the tangle
+  terminal ids, claims and programs, and declares no faults of its own; the tangle faults cover
+  the same kernel paths. (d) `configs/frontier_profile.yaml` is a stress preset. (e) `knot
+  generate --plugin` accepts every local plugin, and the self-test golden covers `meterboard` and
+  `pcb`.

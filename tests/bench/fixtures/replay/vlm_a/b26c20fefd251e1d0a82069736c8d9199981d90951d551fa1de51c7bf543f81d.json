@@ -1,0 +1,19 @@
+{
+ "cost_usd": 0.0,
+ "request": {
+  "image_id": "8e29074b9e498939364b30c3f5e9668d746ef3438deb552ddc21d56841d98a2b",
+  "image_sha256": "18bd908101493fd3c2e31f5d503c4608817b0426c4b5f7d75ca00c78fec0ac0e",
+  "model": "openai/gpt-5.4",
+  "prompt": "The image shows cables running from lettered terminals to numbered terminals. Follow the cable that starts at terminal D. At which numbered terminal does it end?\nEnd your reply with a final line of the form 'ANSWER: <label>'.",
+  "seed": 0,
+  "slot": "vlm_a"
+ },
+ "response": {
+  "source": "recorded from mock client"
+ },
+ "text": "Simulated reasoning.\nANSWER: 2",
+ "usage": {
+  "completion_tokens": 0,
+  "prompt_tokens": 0
+ }
+}

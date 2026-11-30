@@ -148,7 +148,7 @@ TOUR_STEPS: Final[list[TourStep]] = [
     {
         "page": "forensics",
         "goal": "Check the fault proofs and twins",
-        "tip": "14 / 14 fault types are caught (56 / 56 injections); the twins separate vision "
+        "tip": "16 / 16 fault types are caught (64 / 64 injections); the twins separate vision "
         "from reasoning failures.",
     },
     {
@@ -216,7 +216,7 @@ TOOLTIPS: Final[dict[str, str]] = {
     "fx_run": "The dataset whose yield and quarantine rate the KPI strip reports.",
     "kpi_yield": "Share of rendered candidates the kernel certified in the selected run.",
     "kpi_quarantine": "Share of clean candidates the kernel rejected. Lower is better.",
-    "kpi_faults": "Fault types (M1–M14) caught with their exact expected code. 4 injections each.",
+    "kpi_faults": "Fault types (M1–M16) caught with their exact expected code. 4 injections each.",
     "fx_section": "Twins separate vision from reasoning failures. Quarantine lists rejected "
     "renders. Fault proofs show injected defects caught.",
     "cf_out": "Folder holding a twin report (suites.json). The committed sample opens first.",

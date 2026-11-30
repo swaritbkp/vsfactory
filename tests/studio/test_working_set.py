@@ -159,5 +159,5 @@ def test_build_label_never_shows_detached_unknown() -> None:
 
 def test_fault_coverage_falls_back_to_the_committed_report(tmp_path: Path) -> None:
     found = present.fault_coverage(tmp_path / "no_artifacts")
-    assert found["caught"] == found["total"] == 14
+    assert found["caught"] == found["total"] == 16
     assert found["report"] is not None and "samples" in Path(found["report"]).parts

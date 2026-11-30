@@ -1,0 +1,19 @@
+{
+ "cost_usd": 0.0,
+ "request": {
+  "image_id": "526e24293c60a17e1251b24de0d15203d89fa4816c31b355c0fe9999d0d58b65",
+  "image_sha256": "f6d4b170dca2083b0f37f3cab20d919658eeebe861251126f42a8725bdd3f7b9",
+  "model": "google/gemini-2.5-flash",
+  "prompt": "Which gauge (G1-G4) is the cable from socket T plugged into?\nEnd your reply with a final line of the form 'ANSWER: <label>'.",
+  "seed": 0,
+  "slot": "vlm_b"
+ },
+ "response": {
+  "source": "recorded from mock client"
+ },
+ "text": "Simulated reasoning.\nANSWER: G1",
+ "usage": {
+  "completion_tokens": 0,
+  "prompt_tokens": 0
+ }
+}

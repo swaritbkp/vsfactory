@@ -38,8 +38,8 @@ DISPATCH_TARGETS: dict[str, tuple[str, str, str]] = {
     "new-plugin": ("knotwork.scaffold.new_plugin:run_new_plugin", "4", "4.4"),
 }
 
-PLUGINS = ("tangle", "gauge", "panel")
-FAULTS = tuple(f"M{i}" for i in range(1, 15)) + ("all",)
+PLUGINS = ("tangle", "gauge", "panel", "rack_patch", "meterboard", "pcb")
+FAULTS = tuple(f"M{i}" for i in range(1, 17)) + ("all",)  # FaultCode M1-M16
 CHECKPOINT_DIR = Path(".checkpoints")
 
 
@@ -233,7 +233,7 @@ def verify(path: Path, out: Path | None) -> None:
     default=Path("configs/default_profile.yaml"),
 )
 def mutate(fault: str, n: int, seed: int, out: Path, profile: Path) -> None:
-    """Run the M1-M14 fault-injection conformance matrix."""
+    """Run the M1-M16 fault-injection conformance matrix."""
     _set_network("deny")
     _dispatch("mutate", fault=fault, n=n, seed=seed, out=out, profile=profile)
 

@@ -1,4 +1,4 @@
-"""Task 2.11: `knot mutate` M1-M14 conformance matrix (SPEC 9.1, 10)."""
+"""Task 2.11: `knot mutate` M1-M16 conformance matrix (SPEC 9.1, 10)."""
 
 from __future__ import annotations
 

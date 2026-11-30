@@ -160,7 +160,8 @@
         "P3_ARGMAX_PORT",
         "P4_COUNT_ZONE",
         "P5_PREMISE_CONTROL",
-        "T_GASLIGHT"
+        "T_GASLIGHT",
+        "P6_BYPASS"
       ],
       "title": "Family",
       "type": "string"
@@ -176,7 +177,8 @@
         "ARGMAX",
         "ZONE",
         "READ_ALL",
-        "GAUGE_OF"
+        "GAUGE_OF",
+        "BYPASS"
       ],
       "title": "Op",
       "type": "string"

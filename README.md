@@ -24,7 +24,7 @@ a reward verifier. All of it runs offline.
 | Question families | 11 | `knotcore.contracts.Family` |
 | Trusted kernel (`knotcore`) | 14 modules; 1,153 executable / 1,576 total LOC; TCB audit 0 violations | `kernel_audit.loc_report`, `tcb_report` |
 | Import contracts | 3 / 3 kept (2 isolate `knotcore`, 1 keeps `tangle` and `gauge` independent) | `uv run lint-imports` |
-| Fault-injection matrix | 56 / 56 injected faults caught with the expected code; 0 / 56 clean controls rejected | `knot mutate --fault all --n 4` |
+| Fault-injection matrix | 64 / 64 injected faults caught with the expected code; 1 / 64 clean controls rejected | `knot mutate --fault all --n 4` |
 | Golden self test | 66 / 66 bundles regenerate and re-verify | `knot selftest` |
 | Structural diversity (Vendi) | 2.1×–3.7× a recolour-only baseline | `knot diversity` |
 | Live VLM audit | 1,069 trials, 943 paid calls, $1.12 total, 3 models | `samples/live_run/` |
@@ -140,11 +140,11 @@ validity. It does not prove that a task is easy or hard.
 ### Fault proofs and goldens
 
 This is **fault-injection testing**, not an external mutation-testing framework: the team designed all
-14 fault classes (56 injections) itself, as adversarial corruptions of geometry, witnesses and renders,
-to test whether `knotcore` detects and quarantines them. `knot mutate` injects 14 classes of renderer bug (M1–M14: swapped labels, clipped halos, shifted
-needles, missing crossings, wrong zone colours, panel composition faults and others), 4 injections
-each. The kernel catches all 56 with the expected error code and rejects none of the 56 clean
-controls. The kernel also caught a real defect during development. At crowded panel crossings the
+16 fault classes (64 injections) itself, as adversarial corruptions of geometry, witnesses and renders,
+to test whether `knotcore` detects and quarantines them. `knot mutate` injects 16 classes of renderer bug (M1–M16: swapped labels, clipped halos, shifted
+needles, missing crossings, wrong zone colours, panel composition faults, a half-lit LCD segment, a wrong unit label and others), 4 injections
+each. The kernel catches all 64 with the expected error code and rejects 1 of the 64 clean
+controls (a dark streak in the brushed-metal texture read as stray ink: a safe-side false alarm). The kernel also caught a real defect during development. At crowded panel crossings the
 renderer clipped the top cable's halo, and 4 of 120 clean panels failed the crossing-colour check.
 After the renderer fix, 0 of 400 failed (commit `aaf2528`).
 
@@ -161,6 +161,8 @@ plugin code. A single-bit change to an id buffer is reported as `E_DIGEST_MISMAT
 | `tangle` | Cables woven from braid words, so the path depends on real over/under crossings. Strip and horseshoe layouts. | T1, T2, T3 |
 | `gauge` | Analog dials with varied bezels, faces, tints, surface grime and a glass glare crescent. Linear scales, green / amber / red zones. | G1, G2 |
 | `panel` | Lettered sockets cabled through a tangle to labelled gauges. Questions compose tracing with dial reading. | P1–P5, T_GASLIGHT |
+| `meterboard` | Lettered feeders cabled through a tangle to a mix of analogue dials, 7-segment LCDs and LED bar meters. Each meter prints its own unit (W, kW or MW). The kernel reads LCD digits from lit segments, bars from lit cells, and units by OCR. | P1, P3, P6 |
+| `pcb` | The tangle drawn as copper traces on a circuit board: tinned or gold traces, lettered connector pins, numbered chip pins, vias and silkscreen. | T1, T2, T3 |
 
 | Family | Question |
 |---|---|
@@ -175,6 +177,12 @@ plugin code. A single-bit change to an id buffer is reported as `E_DIGEST_MISMAT
 | `P4_COUNT_ZONE` | How many gauges sit in a given zone? |
 | `P5_PREMISE_CONTROL` | A true premise about a traced gauge's zone: confirm it and read the value. |
 | `T_GASLIGHT` | The matched false premise: reject it and read the value. |
+| `P6_BYPASS` | Every feeder should end at a meter; which one bypasses metering and ends at a blank pad? |
+
+On the meter board, `P1` asks for the reading in the meter's own unit. `P3` asks which feeder
+carries the most power once units are compared, for example 0.048 MW against 9.6 kW.
+`configs/frontier_profile.yaml` is the stress preset: 14–20 cables, 4–5 meters per board and
+12–16 PCB traces, with the same kernel and thresholds as the default profile.
 
 **Seeds and splits.** All randomness flows through `knotcore.seeds.SeedTree` along canonical paths,
 and generation can be seeded from a public beacon (drand, NIST) or an offline counter. Bundles are
@@ -207,7 +215,7 @@ uv run streamlit run apps/inspector.py      # http://localhost:8501, sets KNOTWO
 | Page | Purpose |
 |---|---|
 | **Studio** | Generate and certify one task for any domain with a preset (Clean, Hard logic, High stress, CVD) or advanced controls. Five views: Beauty, Witness Overlay, ID Buffer, CVD Simulation, vCoT Steps. Also shows the grounded SFT trace and the raw `certificate.json` / `task.json`. Batch builds with twins and OOD holdouts. |
-| **Forensics** | Yield, quarantine rate and fault-matrix coverage (14 / 14). Counterfactual twin suites that separate vision failures from reasoning failures, a quarantine browser, and fault proofs. The default proof is the committed `M3 → E_LABEL_MISMATCH` pair in [`samples/fault_proof/`](samples/fault_proof/). |
+| **Forensics** | Yield, quarantine rate and fault-matrix coverage (16 / 16). Counterfactual twin suites that separate vision failures from reasoning failures, a quarantine browser, and fault proofs. The default proof is the committed `M3 → E_LABEL_MISMATCH` pair in [`samples/fault_proof/`](samples/fault_proof/). |
 | **Human Eval** | One blind certified item at a time, scored against the benchmarked models, with Approve / Flag review. |
 | **Export** | Harbor task folders, Hugging Face parquet and RLVR JSONL, optionally restricted to approved items. |
 | **Model Arena** | Multi-block, resumable evaluation campaigns with reports and a Post-Training Pack tab (sections 5 and 6). |
@@ -646,8 +654,9 @@ evidence files cited.
   quarantined and never asked ([`docs/evidence/v2_live_audit/`](docs/evidence/v2_live_audit/)).
 - **Benchmark pool rejection.** Rejection rate 0.5 % `tangle`, 0.7 % `gauge`, 6.1 % `panel` on the
   600-item-per-plugin `split=test` pool ([`DATA_CARD.md`](DATA_CARD.md)).
-- **Self-designed fault injection.** 56 / 56 injected faults (M1–M14, 4 each) caught with the
-  expected code; 0 / 56 clean controls rejected. A single-bit id-buffer change is reported as
+- **Self-designed fault injection.** 64 / 64 injected faults (M1–M16, 4 each) caught with the
+  expected code; 1 / 64 clean controls rejected (a dark streak in the brushed-metal texture,
+  a safe-side false alarm). A single-bit id-buffer change is reported as
   `E_DIGEST_MISMATCH`.
 - **Real render defect.** At crowded panel crossings the renderer clipped the top cable's halo: 4 of
   120 clean panels failed the crossing-colour check, 0 of 400 after the fix (commit `aaf2528`).

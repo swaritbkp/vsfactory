@@ -24,6 +24,7 @@ import numpy.typing as npt
 from PIL import Image, ImageDraw, ImageFont
 
 from knotwork.knotcore.contracts import (
+    DisplayEntry,
     GaugeEntry,
     Kind,
     ObjectEntry,
@@ -408,6 +409,7 @@ class LayeredCanvas:
         plugin: str,
         terminals: list[TerminalEntry] | None = None,
         gauges: list[GaugeEntry] | None = None,
+        displays: list[DisplayEntry] | None = None,
     ) -> RenderManifest:
         return RenderManifest(
             plugin=plugin,
@@ -418,6 +420,7 @@ class LayeredCanvas:
             objects=[ObjectEntry(**o.entry) for o in self._objs.values()],
             terminals=terminals or [],
             gauges=gauges or [],
+            displays=displays or [],
         )
 
     def finish(
@@ -426,11 +429,12 @@ class LayeredCanvas:
         plugin: str,
         terminals: list[TerminalEntry] | None = None,
         gauges: list[GaugeEntry] | None = None,
+        displays: list[DisplayEntry] | None = None,
     ) -> RenderManifest:
         """Write beauty.png, id_buffer.png, masks/obj_<id>.png and manifest.json."""
         out = Path(out_dir)
         (out / "masks").mkdir(parents=True, exist_ok=True)
-        man = self.manifest(plugin, terminals, gauges)
+        man = self.manifest(plugin, terminals, gauges, displays)
         Image.fromarray(self.beauty_array(), mode="RGB").save(out / "beauty.png", optimize=False)
         Image.fromarray(self.id_array()).save(out / "id_buffer.png")
         for oid, obj in self._objs.items():

@@ -508,7 +508,12 @@ class PanelPlugin:
         return _scene(scene, pay)
 
 
-def enclosure(c: Any, pay: dict[str, Any], starts: list[np.ndarray]) -> None:
+def enclosure(
+    c: Any,
+    pay: dict[str, Any],
+    starts: list[np.ndarray],
+    placard: str = "PRESSURE MONITOR   24 V DC",
+) -> None:
     """Control-panel furniture: corner screws, printed placards (decor objects, away from every
     terminal) and a DIN rail with block separators behind the sockets (background relief kept inside
     the finish's background tolerance)."""
@@ -536,7 +541,7 @@ def enclosure(c: Any, pay: dict[str, Any], starts: list[np.ndarray]) -> None:
             tuple(int(v * 0.86) for v in bg),
         )
     for name, (y0, text) in {"placard_top": (34.0, f"CONTROL PANEL  CP-{pay['panel_id']:02d}"),
-                             "placard_bottom": (950.0, "PRESSURE MONITOR   24 V DC")}.items():  # fmt: skip
+                             "placard_bottom": (950.0, placard)}.items():  # fmt: skip
         oid = c.new_object(f"panel/decor:{name}", "decor", (64, 66, 70))
         c.polygon(
             oid,

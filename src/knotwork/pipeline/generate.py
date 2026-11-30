@@ -52,6 +52,12 @@ def load_profile(path: Path | str) -> dict[str, Any]:
         from knotwork.plugins.rack_patch.plugin import rack_section
 
         data["rack_patch"] = rack_section(data)
+    if "tangle" in data:
+        from knotwork.plugins.meterboard.plugin import meter_section
+        from knotwork.plugins.pcb.plugin import pcb_section
+
+        data["meterboard"] = meter_section(data)  # defaults under the profile's own keys
+        data["pcb"] = pcb_section(data)
     check_profile(data)
     return data
 

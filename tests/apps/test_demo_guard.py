@@ -100,7 +100,14 @@ def test_external_plugins_are_not_loaded_in_the_demo(
     monkeypatch.setattr(registry, "_entry_points", scan)
     registry.refresh()
     try:
-        assert registry.available() == ("tangle", "gauge", "panel", "rack_patch")
+        assert registry.available() == (
+            "tangle",
+            "gauge",
+            "panel",
+            "meterboard",
+            "pcb",
+            "rack_patch",
+        )
         assert all(r.source != "external" for r in registry.list_plugins())
     finally:
         registry.refresh()

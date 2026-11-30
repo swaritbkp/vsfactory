@@ -1,4 +1,4 @@
-"""Gauge primitives from masks + OCR: READ, ZONE, GAUGE_OF, READ_ALL (SPEC 7.5-7.7).
+"""Gauge primitives from masks + OCR: READ, ZONE, GAUGE_OF (SPEC 7.5-7.7; READ_ALL in `display`).
 
 Invariants: the dial centre is the dial-mask centroid (never `claimed_center`); the value comes from
 the needle PCA angle interpolated between OCR-verified tick values (never plugin scale math); the
@@ -16,7 +16,7 @@ from scipy import ndimage
 from knotwork.knotcore.contracts import ErrorCode, GaugeEntry
 from knotwork.knotcore.io import Bundle, KernelFault, sl
 from knotwork.knotcore.ocr import label_text
-from knotwork.knotcore.topo import label_of, trace
+from knotwork.knotcore.topo import label_of
 
 DEG = 180.0 / math.pi
 #: degrees of CW progress kept negative before the scale start, so the wrap point sits mid dead-zone
@@ -124,7 +124,8 @@ def zone(b: Bundle, gid: str, cfg: dict[str, Any]) -> tuple[str, dict[str, Any]]
 
 
 def gauge_of(b: Bundle, port: str, cfg: dict[str, Any]) -> tuple[str, dict[str, Any]]:
-    """Unique gauge whose 8-px dilated dial mask touches the port box (port id or its label)."""
+    """Unique instrument (dial, or digital display housing) whose 8-px dilated mask touches the
+    port box (port id or its label)."""
     ports = [
         t
         for t in b.manifest.terminals
@@ -138,26 +139,16 @@ def gauge_of(b: Bundle, port: str, cfg: dict[str, Any]) -> tuple[str, dict[str, 
     y0, x0 = rows.start - around[0].start, cols.start - around[1].start
     y1 = max(rows.stop - around[0].start, 0)
     x1 = max(cols.stop - around[1].start, 0)
-    for g in b.manifest.gauges:
-        dial = b.masks[g.dial_obj][around]
+    insts = [(g.gauge_id, g.dial_obj) for g in b.manifest.gauges]
+    insts += [(d.display_id, d.window_obj) for d in b.manifest.displays]
+    for iid, oid in insts:
+        dial = b.masks[oid][around]
         if (
             dial.any()
             and ndimage.binary_dilation(dial, iterations=PORT_REACH_PX)[y0:y1, x0:x1].any()
         ):
-            hits.append(g.gauge_id)
+            hits.append(iid)
     if len(hits) != 1:
         code = ErrorCode.E_TRACE_AMBIGUOUS if hits else ErrorCode.E_TRACE_NO_TERMINAL
         raise KernelFault(code, f"port {port} touches {hits}")
     return hits[0], {"port": ports[0].terminal_id}
-
-
-def read_all(
-    b: Bundle, sockets: list[str], cfg: dict[str, Any]
-) -> tuple[list[Any], dict[str, Any]]:
-    """[[socket label, value, tol], ...] following each socket's cable to its gauge."""
-    out = []
-    for s in sockets:
-        g = gauge_of(b, trace(b, s, cfg)[0], cfg)[0]
-        v, tol = read(b, g, cfg)[0]
-        out.append([label_of(b, s, cfg), v, tol])
-    return out, {}

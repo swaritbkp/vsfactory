@@ -1,0 +1,949 @@
+{
+ "answer": {
+  "canonical": "7",
+  "tolerance": 1.6,
+  "type": "float",
+  "value": 7.0
+ },
+ "bundle_id": "kw-6f8f5d89c3b82aec3e7d",
+ "canary": "KNOTWORK-CANARY-b1fd61ccddf609e2f03dd3d188844356",
+ "certificate": {
+  "agree": true,
+  "bundle_id": "kw-6f8f5d89c3b82aec3e7d",
+  "checks": [
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.46955196619005357,
+    "name": "contrast",
+    "obj_id": 43,
+    "passed": true,
+    "threshold": 0.12
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.4665844784858226,
+    "name": "contrast",
+    "obj_id": 44,
+    "passed": true,
+    "threshold": 0.12
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.46133852453697277,
+    "name": "contrast",
+    "obj_id": 45,
+    "passed": true,
+    "threshold": 0.12
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.48521403505145677,
+    "name": "contrast",
+    "obj_id": 46,
+    "passed": true,
+    "threshold": 0.12
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.6401944821139327,
+    "name": "contrast",
+    "obj_id": 17,
+    "passed": true,
+    "threshold": 0.12
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.662069468987057,
+    "name": "contrast",
+    "obj_id": 35,
+    "passed": true,
+    "threshold": 0.12
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.016530671042236406,
+    "name": "crossing_color",
+    "obj_id": 43,
+    "passed": true,
+    "threshold": 0.1
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.0057092122187069605,
+    "name": "crossing_color",
+    "obj_id": 43,
+    "passed": true,
+    "threshold": 0.1
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.007516636734693827,
+    "name": "crossing_color",
+    "obj_id": 44,
+    "passed": true,
+    "threshold": 0.1
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.0014109144175317723,
+    "name": "needle_tip_color",
+    "obj_id": 17,
+    "passed": true,
+    "threshold": 0.1
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.002964859241959772,
+    "name": "needle_tip_color",
+    "obj_id": 35,
+    "passed": true,
+    "threshold": 0.1
+   },
+   {
+    "code": "E_UNEXPLAINED_INK",
+    "metric": 0.0,
+    "name": "unexplained_ink",
+    "obj_id": null,
+    "passed": true,
+    "threshold": 30.0
+   },
+   {
+    "code": "E_OOB",
+    "metric": 0.0,
+    "name": "oob_mask",
+    "obj_id": null,
+    "passed": true,
+    "threshold": 0.0
+   },
+   {
+    "code": "E_OOB",
+    "metric": 0.0,
+    "name": "oob_box",
+    "obj_id": null,
+    "passed": true,
+    "threshold": 0.0
+   },
+   {
+    "code": "E_CVD_AMBIGUOUS",
+    "metric": 15.366509837332996,
+    "name": "cvd_zones",
+    "obj_id": null,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_CVD_AMBIGUOUS",
+    "metric": 15.95563735494474,
+    "name": "cvd_zones",
+    "obj_id": null,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_ILLEGIBLE_RES",
+    "metric": 6.0,
+    "name": "stroke_768",
+    "obj_id": 43,
+    "passed": true,
+    "threshold": 2.0
+   },
+   {
+    "code": "E_ILLEGIBLE_RES",
+    "metric": 6.0,
+    "name": "stroke_768",
+    "obj_id": 44,
+    "passed": true,
+    "threshold": 2.0
+   },
+   {
+    "code": "E_ILLEGIBLE_RES",
+    "metric": 6.0,
+    "name": "stroke_768",
+    "obj_id": 45,
+    "passed": true,
+    "threshold": 2.0
+   },
+   {
+    "code": "E_ILLEGIBLE_RES",
+    "metric": 6.0,
+    "name": "stroke_768",
+    "obj_id": 46,
+    "passed": true,
+    "threshold": 2.0
+   },
+   {
+    "code": "E_ILLEGIBLE_RES",
+    "metric": 9.0,
+    "name": "stroke_768",
+    "obj_id": 17,
+    "passed": true,
+    "threshold": 2.0
+   },
+   {
+    "code": "E_ILLEGIBLE_RES",
+    "metric": 9.12414379544733,
+    "name": "stroke_768",
+    "obj_id": 35,
+    "passed": true,
+    "threshold": 2.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 61.211038208739986,
+    "name": "crossing_angle",
+    "obj_id": 43,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 62.31819840699291,
+    "name": "crossing_angle",
+    "obj_id": 43,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_CROSSING_SPACING",
+    "metric": 88.95331880577399,
+    "name": "crossing_spacing",
+    "obj_id": 43,
+    "passed": true,
+    "threshold": 32.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 61.211038208739986,
+    "name": "crossing_angle",
+    "obj_id": 44,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 61.211038208739986,
+    "name": "crossing_angle",
+    "obj_id": 44,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_CROSSING_SPACING",
+    "metric": 143.46803743153566,
+    "name": "crossing_spacing",
+    "obj_id": 44,
+    "passed": true,
+    "threshold": 32.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 62.31819840699291,
+    "name": "crossing_angle",
+    "obj_id": 45,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 61.211038208739986,
+    "name": "crossing_angle",
+    "obj_id": 45,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_CROSSING_SPACING",
+    "metric": 89.1959594928938,
+    "name": "crossing_spacing",
+    "obj_id": 45,
+    "passed": true,
+    "threshold": 32.0
+   },
+   {
+    "code": "E_CROSSING_SPACING",
+    "metric": 1000000000.0,
+    "name": "crossing_spacing",
+    "obj_id": 46,
+    "passed": true,
+    "threshold": 32.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 8.0,
+    "name": "terminal_clearance",
+    "obj_id": 43,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 8.0,
+    "name": "terminal_clearance",
+    "obj_id": 46,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 18.0,
+    "name": "terminal_clearance",
+    "obj_id": 43,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 18.0,
+    "name": "terminal_clearance",
+    "obj_id": 44,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 18.0,
+    "name": "terminal_clearance",
+    "obj_id": 45,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 18.0,
+    "name": "terminal_clearance",
+    "obj_id": 46,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 18.0,
+    "name": "terminal_clearance",
+    "obj_id": 45,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 18.0,
+    "name": "terminal_clearance",
+    "obj_id": 44,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 19,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 20,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 21,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 22,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 23,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 24,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 37,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 38,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 39,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 40,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 41,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 42,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 47,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 48,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.96875,
+    "name": "oracle_path",
+    "obj_id": 43,
+    "passed": true,
+    "threshold": 0.7
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.9479166666666666,
+    "name": "oracle_path",
+    "obj_id": 44,
+    "passed": true,
+    "threshold": 0.7
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.9895833333333334,
+    "name": "oracle_path",
+    "obj_id": 45,
+    "passed": true,
+    "threshold": 0.7
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.9583333333333334,
+    "name": "oracle_path",
+    "obj_id": 46,
+    "passed": true,
+    "threshold": 0.7
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.9479166666666666,
+    "name": "oracle_path",
+    "obj_id": 17,
+    "passed": true,
+    "threshold": 0.35
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8541666666666666,
+    "name": "oracle_path",
+    "obj_id": 35,
+    "passed": true,
+    "threshold": 0.35
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.580109308401672,
+    "name": "oracle_crossing",
+    "obj_id": 43,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.5882303978634084,
+    "name": "oracle_crossing",
+    "obj_id": 43,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.5907969306957348,
+    "name": "oracle_crossing",
+    "obj_id": 44,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7257997298917348,
+    "name": "oracle_tip",
+    "obj_id": 17,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7326962873359696,
+    "name": "oracle_tip",
+    "obj_id": 35,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8560896021013418,
+    "name": "oracle_object",
+    "obj_id": 19,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8162940110926349,
+    "name": "oracle_object",
+    "obj_id": 20,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8427213674652477,
+    "name": "oracle_object",
+    "obj_id": 21,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8096097195912613,
+    "name": "oracle_object",
+    "obj_id": 22,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8516583578330901,
+    "name": "oracle_object",
+    "obj_id": 23,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.6249252242925627,
+    "name": "oracle_object",
+    "obj_id": 24,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8719555020424222,
+    "name": "oracle_object",
+    "obj_id": 37,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8316728457296321,
+    "name": "oracle_object",
+    "obj_id": 38,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8564529423424544,
+    "name": "oracle_object",
+    "obj_id": 39,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8449951336973438,
+    "name": "oracle_object",
+    "obj_id": 40,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8642830493179906,
+    "name": "oracle_object",
+    "obj_id": 41,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7479130655590471,
+    "name": "oracle_object",
+    "obj_id": 42,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.521540473990909,
+    "name": "oracle_object",
+    "obj_id": 47,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.5323273420347274,
+    "name": "oracle_object",
+    "obj_id": 48,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.872891820048984,
+    "name": "oracle_object",
+    "obj_id": 11,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8323439980157232,
+    "name": "oracle_object",
+    "obj_id": 12,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8605513921705032,
+    "name": "oracle_object",
+    "obj_id": 13,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.82314925979403,
+    "name": "oracle_object",
+    "obj_id": 14,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8617554093309077,
+    "name": "oracle_object",
+    "obj_id": 15,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8719555020424222,
+    "name": "oracle_object",
+    "obj_id": 29,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8783900003847352,
+    "name": "oracle_object",
+    "obj_id": 30,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8868155897499161,
+    "name": "oracle_object",
+    "obj_id": 31,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8736966102787431,
+    "name": "oracle_object",
+    "obj_id": 32,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8695259819164189,
+    "name": "oracle_object",
+    "obj_id": 33,
+    "passed": true,
+    "threshold": 0.08
+   }
+  ],
+  "claims_checked": 15,
+  "claims_failed": 0,
+  "codes": [],
+  "d1": {
+   "canonical": "7",
+   "tolerance": 0.0,
+   "type": "float",
+   "value": 7.0
+  },
+  "d2": null,
+  "d3": {
+   "canonical": "7.04279",
+   "tolerance": 0.938097142640328,
+   "type": "float",
+   "value": 7.042788982842438
+  },
+  "kernel_sha256": "f9b569f985e4a59403864064adc90d4931734e9bd0916bfcaffeb7545e17d89c",
+  "kernel_version": "1.0.0",
+  "ocr_engine": "rapidocr",
+  "steps": [
+   {
+    "codes": [],
+    "evidence": {
+     "end_terminal": "panel/terminal:port_g2",
+     "ocr_text": "G2",
+     "path_px": 5068
+    },
+    "inputs": [
+     "panel/terminal:start_P"
+    ],
+    "op": "TRACE",
+    "output": "G2",
+    "step_id": "s0"
+   },
+   {
+    "codes": [],
+    "evidence": {
+     "port": "panel/terminal:port_g2"
+    },
+    "inputs": [
+     "G2"
+    ],
+    "op": "GAUGE_OF",
+    "output": "panel/gauge:g2",
+    "step_id": "s1"
+   },
+   {
+    "codes": [],
+    "evidence": {
+     "R": 130.45473569332916,
+     "axis_offset": 0.3139476853155845,
+     "center": [
+      225.0,
+      644.0
+     ],
+     "hi": 20,
+     "length": 128.71672935105144,
+     "limit": 3.9136420707998747,
+     "lo": 0,
+     "phi_needle": 23.762620969455185,
+     "theta_needle": 201.31852297787086,
+     "ticks": [
+      {
+       "ocr": "00",
+       "phi": 0.0,
+       "r": 100.86638361787614,
+       "theta": 225.08114394732604,
+       "v": 0
+      },
+      {
+       "ocr": "20",
+       "phi": 67.48071261923482,
+       "r": 100.62140740337242,
+       "theta": 157.60043132809122,
+       "v": 20
+      },
+      {
+       "ocr": "40",
+       "phi": 135.36619522490986,
+       "r": 100.50124377339814,
+       "theta": 89.71494872241618,
+       "v": 40
+      },
+      {
+       "ocr": "60",
+       "phi": 202.72600950662928,
+       "r": 100.73223295877811,
+       "theta": 22.355134440696766,
+       "v": 60
+      },
+      {
+       "ocr": "80",
+       "phi": 270.1622878946521,
+       "r": 100.86638361787614,
+       "theta": 314.91885605267396,
+       "v": 80
+      }
+     ],
+     "tip": [
+      135.19960147690944,
+      679.382168764913
+     ],
+     "tol": 0.938097142640328
+    },
+    "inputs": [
+     "panel/gauge:g2"
+    ],
+    "op": "READ",
+    "output": [
+     7.042788982842438,
+     0.938097142640328
+    ],
+    "step_id": "s2"
+   }
+  ],
+  "verdict": "CERTIFIED"
+ },
+ "family": "P1_READ_TRACE",
+ "files": {
+  "beauty.png": "e51a7523a6366eb838b7c68322668387a937a95d0014fc83c6443e913141a356",
+  "claims.json": "a3d642f66572c261e486c3a1fa05707c65794cfffbbd16263b74340a5e54bd67",
+  "id_buffer.png": "d79155ac33661ac22e537f470c6f1841fbe8bc97aabd392ea2887f0cbab43764",
+  "manifest.json": "34d9cb5ed07878a4dcc638c1f66bd5e4aa8c7fa1fc620190217109f1b9f3493a",
+  "masks/obj_00001.png": "a88b9e24e74c8ce98fbffc29e69d14bd4af26977832d5a58811635466ec6e1ab",
+  "masks/obj_00002.png": "ad37035ca69718201751bde3c326b424a8867abf3ec6bf0cfc66c62ad887363d",
+  "masks/obj_00003.png": "923490b307953fca3d100c6e9c9c4a10dca125799b26e59bd8b2393a32a8b250",
+  "masks/obj_00004.png": "526dbb84ed9378000c07b41ad6bcea4874519d296be18b8806ae82da8a143036",
+  "masks/obj_00005.png": "dbec43ec9b135390e1123b0ffea223947db3481fd7b1cdb95315039dabc685ca",
+  "masks/obj_00006.png": "7731ac7b3f754c571cebc882ea001ea6bd51d964778ef8a810159b16dc385dcb",
+  "masks/obj_00007.png": "f4ced6e56ce8c7fc934333e4c60c2bbce0d93a2789f9d106ed1e5ed2cd146c0e",
+  "masks/obj_00008.png": "96300055bdc82ebc1210896f6f55427cd72f0805e88baaabcb6a7cb5bd965a70",
+  "masks/obj_00009.png": "d369797c3139f9a5cf5a0e3e10b96ed998c9117302971a55974cf9ffbd999788",
+  "masks/obj_00010.png": "adcf7b1b17232c6c3fb63c184e2be9d32f82d0e050601cdfce05994a4d41847e",
+  "masks/obj_00011.png": "8c64f2b7117695aed76a90af5f82b67b659c5393f5fa9d23d8c10cae0e6bf158",
+  "masks/obj_00012.png": "12c68b5f531a5e1e9b16624b27ad622c3a1d85375e724c9c2a3ce8b1e56c50d4",
+  "masks/obj_00013.png": "104bdd90ca78a0d3c34a15fc75ff4d35375a49b431abb6449b6b675d87cd07c8",
+  "masks/obj_00014.png": "264d5bc3dd8eaa5c318d00640dd9f505cf462bf0d7491b41181d057e21f0494a",
+  "masks/obj_00015.png": "1196da4ea520387a3c623f6e63904ae0c17ad06ccd9ae3ca5f00a40ad9aa9518",
+  "masks/obj_00016.png": "19b270e3c3519ee98ae290adb937d75072704db7ba3f43b4c418dff3a5adb749",
+  "masks/obj_00017.png": "6c91597d91930adc1bf1a7c2f25c0ead5bc08b92c6721f927c122872c3c51754",
+  "masks/obj_00018.png": "95c8a562a4feedd08f66e954b947061be00a428507688c1e1dc90f701c9633f3",
+  "masks/obj_00019.png": "d8691876974806b10c169a5922dabfc1d3d65f35b80c9e4a868e0386496092e7",
+  "masks/obj_00020.png": "0f4ff213616496d6bda06b7b16c0371f3d43f297c8e4d78f0f613af4ed8907bc",
+  "masks/obj_00021.png": "dae8e655edfa02b3f3ea81d386c2e2663b90cdf7f6bf143c67153abc77c97706",
+  "masks/obj_00022.png": "d695119d29f127cd8bdc31d311d1c1113cfe6bd25c42faaf87e89d054d28d2f7",
+  "masks/obj_00023.png": "e9f3a8c2856dbe560da567e18d0e33aefc899146b7f3ce1cce6cbe29040defb6",
+  "masks/obj_00024.png": "0af18151804ffeb64d06bce36b7deb90e742ad389939f8ccabd6bdffc18f1cb6",
+  "masks/obj_00025.png": "58b3ab77e4e30da309f32f4dfcd940e5e5628e86763d9f29d620d3f33abc8420",
+  "masks/obj_00026.png": "9d0356d014fe40daac8482e45e7071c66d6bdff754b750ac449ab2a001aa8e2e",
+  "masks/obj_00027.png": "a951aad7432690a7b528c5add93877c29e62cda39999c4b1d894975c8da3061e",
+  "masks/obj_00028.png": "a8d0c53958e3b58692a5778d24b2d37257b7cd23134c69849cce3ab676ad4430",
+  "masks/obj_00029.png": "f21046d50278da48c596ae322b6949512d9590ca72e3d5be1e842499b96e084e",
+  "masks/obj_00030.png": "a12f03f22148a49fc65c045145581c00b05c618d2118b4a9494e21a974f2ba25",
+  "masks/obj_00031.png": "68ab3c9d5744882dbebc1abe05156bab7d8958ee7d1b1a3efab54958cd2492aa",
+  "masks/obj_00032.png": "f4ca733dfef5884c75cc2eedd9267c1f84f863295c19930d05246df0a65257d7",
+  "masks/obj_00033.png": "2d47926a0dd43d2ab00250b92c6b812b937a8ff17c0495c7719bc5a25a21c239",
+  "masks/obj_00034.png": "060beb5ee46825bc9c6ab688ff91963628359bffb52c3264fbaeb20f2eb666ec",
+  "masks/obj_00035.png": "3e5b0ea8226abd0f1f129e2a8acefe69ef69dd4e1fdecaf84c3e8eaa0d0394ca",
+  "masks/obj_00036.png": "1208d68e7de570401de0312fe674be0d550edc109b40596bf93cde2cc2b3cb70",
+  "masks/obj_00037.png": "223bcb848f597a10e1a548df522e7704246717bc325d593b49c4d22276cf640a",
+  "masks/obj_00038.png": "09bab8afc1c4ffdf0852fa184cf1223f81b3fed2704e770a4e1b79016fe25fc3",
+  "masks/obj_00039.png": "4977292e83404b6d2c352fa9f1e69511be1dcb9285715bef8c461d98ccf004c5",
+  "masks/obj_00040.png": "2b59f01ea2a1ee40b571cfa4f8c56717b25b9e803d7652dd4ff9f588ba6b78a3",
+  "masks/obj_00041.png": "68b00d1de9ff85feff2b642aa5252d04076b99fdaede267fe8bd88c79e56299b",
+  "masks/obj_00042.png": "c62a877a3b19ec45911b2dfc2206f3e27fe6bd54dfcecf05df0699b969668e3e",
+  "masks/obj_00043.png": "5673a1db96e8b6eb316136f517a77b8df8a119c9379be4dbfe2636e7e211a51c",
+  "masks/obj_00044.png": "5493f663949bddfbe7f77ffc27a41ff326d2750557a3424f518f339c920e1901",
+  "masks/obj_00045.png": "1647c909edb17760addfb42495f11d42eb2862d935bcd4b882a8c36d92b4092c",
+  "masks/obj_00046.png": "f0d06f4e4fb958119b20346cdda3df4e4453333d70fcb2ff158d56e9fc1add19",
+  "masks/obj_00047.png": "812d5bb5bc17a30e839d611d0d223e36f97efa02fdad88a0b88a7f357862e4cc",
+  "masks/obj_00048.png": "b64aaa7197b7d3a14c617c5a3a7ebc89fb2fb230a1898c017aba8166c4db3b57"
+ },
+ "freshness_receipt_id": "116bea6cc6f9560b5adc2558de85b45fdc056752f27998566c0b5cb49bd754d6",
+ "plugin": "panel",
+ "question": {
+  "answer_type": "float",
+  "difficulty": {
+   "n_gauges": 2.0,
+   "span": 80.0
+  },
+  "difficulty_spec": null,
+  "family": "P1_READ_TRACE",
+  "options": null,
+  "premise": null,
+  "program_id": "panel/P1_READ_TRACE/f0dd36960c4d7869",
+  "steps": [
+   {
+    "args": [
+     "panel/terminal:start_P"
+    ],
+    "op": "TRACE",
+    "step_id": "s0"
+   },
+   {
+    "args": [
+     "$s0"
+    ],
+    "op": "GAUGE_OF",
+    "step_id": "s1"
+   },
+   {
+    "args": [
+     "$s1"
+    ],
+    "op": "READ",
+    "step_id": "s2"
+   }
+  ],
+  "text": "Follow the cable from socket P to the gauge it is plugged into. What value does that gauge read?\nEnd your reply with a final line of the form 'ANSWER: <number>'."
+ },
+ "scene_id": "869b305467645ea9fdc323084717371207779523df83b516d072ea193c88fa9e",
+ "schema_version": "1.1.0",
+ "seed_path": "s:panel/s:slot/i:0/s:attempt/i:0",
+ "split": "test",
+ "twins": {
+  "base_id": null,
+  "causal_id": null,
+  "edit": null,
+  "nuisance_id": null,
+  "pixel_diff_frac": null,
+  "role": "base"
+ }
+}

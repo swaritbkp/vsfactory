@@ -78,7 +78,7 @@ def run_mode(task: Path, mode: str, tmp: Path) -> tuple[float, float, dict[str, 
 
 def test_layout_and_metadata(exported: Path) -> None:
     ts = tasks(exported)
-    assert len(ts) == 3 * 11  # 11 base items (every family) x (base, causal, nuisance)
+    assert len(ts) == 3 * 12  # 12 base items (every family) x (base, causal, nuisance)
     src = grader_source()
     for t in ts:
         for rel in LAYOUT:

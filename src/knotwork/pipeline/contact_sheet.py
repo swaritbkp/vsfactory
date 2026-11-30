@@ -4,7 +4,7 @@
 
 Rows: tangle / gauge / panel (base, causal twin, nuisance twin) from ``DATA/data_<plugin>``; Pixel-Witness
 Proof strips ``beauty | id_buffer | kernel_overlay`` whose overlays are computed by calling knotcore on
-the bundle files (never plugin geometry); and fault rows M1-M14 from a ``mutate --n 1`` run.
+the bundle files (never plugin geometry); and fault rows M1-M16 from a ``mutate --n 1`` run.
 """
 
 from __future__ import annotations
