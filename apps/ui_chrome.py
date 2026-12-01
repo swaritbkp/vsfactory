@@ -8,6 +8,7 @@ import contextlib
 import shutil
 import uuid
 from pathlib import Path
+from typing import Any
 
 import streamlit as st
 
@@ -143,15 +144,16 @@ def _choice_of(status: str) -> str | None:
 
 
 def qa_review(ws: WorkingSet, item_id: str, key: str, bundle: Path | None = None,
-              seed: int | None = None, attempts: int = 1) -> None:  # fmt: skip
+              seed: int | None = None, attempts: int = 1,
+              difficulty: dict[str, Any] | None = None) -> None:  # fmt: skip
     """Approve / Flag, tag pills and an optional note for one item, auto-saved to the Working
     Set's append-only review log. With `bundle`, saving a review of an item that is not in the set
     yet adds it first. Runs as a fragment: saving redraws only this card."""
-    st.fragment(_qa_review_body)(ws.root, item_id, key, bundle, seed, attempts)
+    st.fragment(_qa_review_body)(ws.root, item_id, key, bundle, seed, attempts, difficulty)
 
 
 def _qa_review_body(root: Path, item_id: str, key: str, bundle: Path | None, seed: int | None,
-                    attempts: int) -> None:  # fmt: skip
+                    attempts: int, difficulty: dict[str, Any] | None = None) -> None:  # fmt: skip
     sync_demo_session()
     ss = st.session_state
     pending_toast = ss.pop(f"_qa_toast_{key}", None)
@@ -183,11 +185,11 @@ def _qa_review_body(root: Path, item_id: str, key: str, bundle: Path | None, see
                               placeholder="Optional, one line")  # fmt: skip
                 st.button("Save note", type="primary", icon=":material/check:",
                           key=f"studio_qa_save_note_{key}", width="stretch", on_click=_save,
-                          args=(root, item_id, key, bundle, seed, attempts))  # fmt: skip
+                          args=(root, item_id, key, bundle, seed, attempts, difficulty))  # fmt: skip
     if not in_set and bundle is None:
         st.caption("Add this item to the Working Set to review and tag it.")
         return
-    args = (root, item_id, key, bundle, seed, attempts)
+    args = (root, item_id, key, bundle, seed, attempts, difficulty)
     st.segmented_control(
         "Decision", list(QA_CHOICES), key=dec_key, label_visibility="collapsed",
         width="stretch", on_change=_save, args=args, help=guide.tip("qa_decision"),
@@ -200,7 +202,7 @@ def _qa_review_body(root: Path, item_id: str, key: str, bundle: Path | None, see
 
 
 def _save(root: Path, item_id: str, key: str, bundle: Path | None, seed: int | None,
-          attempts: int) -> None:  # fmt: skip
+          attempts: int, difficulty: dict[str, Any] | None = None) -> None:  # fmt: skip
     """Auto-save callback: runs before redraw so status, tags and note persist immediately."""
     sync_demo_session()
     ss = st.session_state
@@ -209,7 +211,7 @@ def _save(root: Path, item_id: str, key: str, bundle: Path | None, seed: int | N
     ws = WorkingSet(root)
     prev = review.status_of(review.load_review_states(ws.review_log), item_id)
     if item_id not in ws.ids() and bundle is not None:
-        ss[f"qa_added_{key}"] = ws.add(bundle, "studio", seed, attempts).added
+        ss[f"qa_added_{key}"] = ws.add(bundle, "studio", seed, attempts, difficulty).added
     ws.review(item_id, chosen, list(ss.get(f"studio_qa_tags_{key}") or []),
               str(ss.get(f"studio_qa_note_{key}") or ""))  # fmt: skip
     if chosen == "unreviewed" and prev != "unreviewed":

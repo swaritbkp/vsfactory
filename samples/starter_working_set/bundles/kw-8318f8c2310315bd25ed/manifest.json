@@ -1,0 +1,504 @@
+{
+ "background_rgb": [
+  200,
+  204,
+  206
+ ],
+ "beauty": "beauty.png",
+ "canvas": [
+  1024,
+  1024
+ ],
+ "displays": [
+  {
+   "cells": [
+    {
+     "x0": 725,
+     "x1": 767,
+     "y0": 276,
+     "y1": 352
+    },
+    {
+     "x0": 775,
+     "x1": 817,
+     "y0": 276,
+     "y1": 352
+    },
+    {
+     "x0": 825,
+     "x1": 867,
+     "y0": 276,
+     "y1": 352
+    },
+    {
+     "x0": 875,
+     "x1": 917,
+     "y0": 276,
+     "y1": 352
+    }
+   ],
+   "display_id": "meterboard/display:g1",
+   "high_obj": null,
+   "low_obj": null,
+   "port_terminal": "meterboard/terminal:port_g1",
+   "style": "seg7",
+   "unit_obj": 9,
+   "window_obj": 7
+  },
+  {
+   "cells": [
+    {
+     "x0": 725,
+     "x1": 741,
+     "y0": 721,
+     "y1": 755
+    },
+    {
+     "x0": 745,
+     "x1": 761,
+     "y0": 721,
+     "y1": 755
+    },
+    {
+     "x0": 765,
+     "x1": 781,
+     "y0": 721,
+     "y1": 755
+    },
+    {
+     "x0": 785,
+     "x1": 801,
+     "y0": 721,
+     "y1": 755
+    },
+    {
+     "x0": 805,
+     "x1": 821,
+     "y0": 721,
+     "y1": 755
+    },
+    {
+     "x0": 825,
+     "x1": 841,
+     "y0": 721,
+     "y1": 755
+    },
+    {
+     "x0": 845,
+     "x1": 861,
+     "y0": 721,
+     "y1": 755
+    },
+    {
+     "x0": 865,
+     "x1": 881,
+     "y0": 721,
+     "y1": 755
+    },
+    {
+     "x0": 885,
+     "x1": 901,
+     "y0": 721,
+     "y1": 755
+    },
+    {
+     "x0": 905,
+     "x1": 921,
+     "y0": 721,
+     "y1": 755
+    }
+   ],
+   "display_id": "meterboard/display:g2",
+   "high_obj": 12,
+   "low_obj": 11,
+   "port_terminal": "meterboard/terminal:port_g2",
+   "style": "bar",
+   "unit_obj": 14,
+   "window_obj": 10
+  }
+ ],
+ "font_sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+ "gauges": [],
+ "id_buffer": "id_buffer.png",
+ "objects": [
+  {
+   "box": null,
+   "color_rgb": [
+    150,
+    152,
+    156
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00001.png",
+   "name": "panel/decor:screw0",
+   "obj_id": 1,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    150,
+    152,
+    156
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00002.png",
+   "name": "panel/decor:screw1",
+   "obj_id": 2,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    150,
+    152,
+    156
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00003.png",
+   "name": "panel/decor:screw2",
+   "obj_id": 3,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    150,
+    152,
+    156
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00004.png",
+   "name": "panel/decor:screw3",
+   "obj_id": 4,
+   "parent": null
+  },
+  {
+   "box": {
+    "x0": 113,
+    "x1": 288,
+    "y0": 45,
+    "y1": 63
+   },
+   "color_rgb": [
+    64,
+    66,
+    70
+   ],
+   "font_px": 14,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00005.png",
+   "name": "panel/decor:placard_top",
+   "obj_id": 5,
+   "parent": null
+  },
+  {
+   "box": {
+    "x0": 92,
+    "x1": 307,
+    "y0": 961,
+    "y1": 979
+   },
+   "color_rgb": [
+    64,
+    66,
+    70
+   ],
+   "font_px": 14,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00006.png",
+   "name": "panel/decor:placard_bottom",
+   "obj_id": 6,
+   "parent": null
+  },
+  {
+   "box": {
+    "x0": 711,
+    "x1": 931,
+    "y0": 261,
+    "y1": 365
+   },
+   "color_rgb": [
+    52,
+    56,
+    60
+   ],
+   "font_px": null,
+   "kind": "display",
+   "label_text": null,
+   "mask": "masks/obj_00007.png",
+   "name": "meterboard/display:g1",
+   "obj_id": 7,
+   "parent": null
+  },
+  {
+   "box": {
+    "x0": 764,
+    "x1": 811,
+    "y0": 374,
+    "y1": 401
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 26,
+   "kind": "label",
+   "label_text": "M1",
+   "mask": "masks/obj_00008.png",
+   "name": "meterboard/label:meter_M1",
+   "obj_id": 8,
+   "parent": "meterboard/labels:meters"
+  },
+  {
+   "box": {
+    "x0": 831,
+    "x1": 880,
+    "y0": 373,
+    "y1": 401
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 26,
+   "kind": "label",
+   "label_text": "KW",
+   "mask": "masks/obj_00009.png",
+   "name": "meterboard/label:unit_M1",
+   "obj_id": 9,
+   "parent": "meterboard/labels:units"
+  },
+  {
+   "box": {
+    "x0": 711,
+    "x1": 935,
+    "y0": 706,
+    "y1": 768
+   },
+   "color_rgb": [
+    52,
+    56,
+    60
+   ],
+   "font_px": null,
+   "kind": "display",
+   "label_text": null,
+   "mask": "masks/obj_00010.png",
+   "name": "meterboard/display:g2",
+   "obj_id": 10,
+   "parent": null
+  },
+  {
+   "box": {
+    "x0": 723,
+    "x1": 744,
+    "y0": 773,
+    "y1": 796
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 20,
+   "kind": "label",
+   "label_text": "0",
+   "mask": "masks/obj_00011.png",
+   "name": "meterboard/label:g2_lo",
+   "obj_id": 11,
+   "parent": "meterboard/display:g2"
+  },
+  {
+   "box": {
+    "x0": 896,
+    "x1": 929,
+    "y0": 773,
+    "y1": 796
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 20,
+   "kind": "label",
+   "label_text": "50",
+   "mask": "masks/obj_00012.png",
+   "name": "meterboard/label:g2_hi",
+   "obj_id": 12,
+   "parent": "meterboard/display:g2"
+  },
+  {
+   "box": {
+    "x0": 766,
+    "x1": 813,
+    "y0": 801,
+    "y1": 828
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 26,
+   "kind": "label",
+   "label_text": "M2",
+   "mask": "masks/obj_00013.png",
+   "name": "meterboard/label:meter_M2",
+   "obj_id": 13,
+   "parent": "meterboard/labels:meters"
+  },
+  {
+   "box": {
+    "x0": 833,
+    "x1": 882,
+    "y0": 800,
+    "y1": 828
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 26,
+   "kind": "label",
+   "label_text": "KW",
+   "mask": "masks/obj_00014.png",
+   "name": "meterboard/label:unit_M2",
+   "obj_id": 14,
+   "parent": "meterboard/labels:units"
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    136,
+    34,
+    85
+   ],
+   "font_px": null,
+   "kind": "strand",
+   "label_text": null,
+   "mask": "masks/obj_00015.png",
+   "name": "meterboard/strand:s0",
+   "obj_id": 15,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    17,
+    119,
+    51
+   ],
+   "font_px": null,
+   "kind": "strand",
+   "label_text": null,
+   "mask": "masks/obj_00016.png",
+   "name": "meterboard/strand:s1",
+   "obj_id": 16,
+   "parent": null
+  },
+  {
+   "box": {
+    "x0": 66,
+    "x1": 90,
+    "y0": 172,
+    "y1": 199
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 26,
+   "kind": "label",
+   "label_text": "E",
+   "mask": "masks/obj_00017.png",
+   "name": "meterboard/label:start_E",
+   "obj_id": 17,
+   "parent": "meterboard/labels:start"
+  },
+  {
+   "box": {
+    "x0": 66,
+    "x1": 91,
+    "y0": 236,
+    "y1": 263
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 26,
+   "kind": "label",
+   "label_text": "Y",
+   "mask": "masks/obj_00018.png",
+   "name": "meterboard/label:start_Y",
+   "obj_id": 18,
+   "parent": "meterboard/labels:start"
+  }
+ ],
+ "plugin": "meterboard",
+ "schema_version": "1.2.0",
+ "supersample": 2,
+ "terminals": [
+  {
+   "box": {
+    "x0": 684,
+    "x1": 704,
+    "y0": 304,
+    "y1": 324
+   },
+   "label_obj": 8,
+   "role": "port",
+   "terminal_id": "meterboard/terminal:port_g1"
+  },
+  {
+   "box": {
+    "x0": 684,
+    "x1": 704,
+    "y0": 728,
+    "y1": 748
+   },
+   "label_obj": 13,
+   "role": "port",
+   "terminal_id": "meterboard/terminal:port_g2"
+  },
+  {
+   "box": {
+    "x0": 102,
+    "x1": 122,
+    "y0": 176,
+    "y1": 196
+   },
+   "label_obj": 17,
+   "role": "start",
+   "terminal_id": "meterboard/terminal:start_E"
+  },
+  {
+   "box": {
+    "x0": 102,
+    "x1": 122,
+    "y0": 240,
+    "y1": 260
+   },
+   "label_obj": 18,
+   "role": "start",
+   "terminal_id": "meterboard/terminal:start_Y"
+  }
+ ]
+}

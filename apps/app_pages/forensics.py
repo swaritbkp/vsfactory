@@ -10,6 +10,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+from knotwork.arena.schemas import domain_label
 from knotwork.knotcore.contracts import FAULT_EXPECTED, FAULT_PLUGIN, FaultCode
 from knotwork.pipeline.counterfactual import run_counterfactual
 from knotwork.pipeline.io import read_json
@@ -329,7 +330,7 @@ def _sample() -> tuple[FaultCode, int, list[fault_proofs.ProofSide]] | None:
 
 def _fault_label(value: str) -> str:
     fault = FaultCode(value)
-    return f"{value} · {FAULT_PLUGIN[fault]} · {FAULT_EXPECTED[fault].value}"
+    return f"{value} · {domain_label(FAULT_PLUGIN[fault])} · {FAULT_EXPECTED[fault].value}"
 
 
 def _strip(fault: FaultCode, sides: list[fault_proofs.ProofSide]) -> None:

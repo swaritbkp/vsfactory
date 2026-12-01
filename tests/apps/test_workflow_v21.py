@@ -55,9 +55,9 @@ def app(env: Path) -> AppTest:
 def test_cold_start_seeds_the_working_set_and_header(app: AppTest, env: Path) -> None:
     assert not app.exception, app.exception
     ws = W.WorkingSet(env / "working_set")
-    assert len(ws.rows()) == 4
+    assert len(ws.rows()) == 6
     text = _text(app)
-    assert "Working Set: 4 certified" in text
+    assert "Working Set: 6 certified" in text
     assert "detached @ unknown" not in text and "(untracked)" not in text
 
 
@@ -73,7 +73,7 @@ def test_studio_adds_tags_and_hands_off_to_the_arena(app: AppTest, env: Path) ->
     assert any(d.label == "Download bundle (.zip)" for d in app.get("download_button"))
     next(b for b in app.button if b.label == "Add to Working Set").click().run()
     assert not app.exception, app.exception
-    assert bid in ws.ids() and len(ws.rows()) == 5
+    assert bid in ws.ids() and len(ws.rows()) == 7
     assert any(b.label == "In the Working Set" and b.disabled for b in app.button)
     app.button_group(key=f"studio_qa_tags_{item_key}").set_value(["hard-case", "stress"]).run()
     assert review.load_review_states(ws.review_log)[bid].tags == ["hard-case", "stress"]

@@ -575,7 +575,10 @@ remove.
 **In the Studio:** open **Model Arena**, press **New session**, keep data and results in separate
 folders, choose **Offline Mock** (or a live provider and a spend cap), add blocks (one plugin,
 preset and sample count each), then **Launch**. The **Report** tab exports HTML, Markdown, JSON,
-CSV and a ZIP. The **Showcase** tab holds a committed 531-call live audit you can browse for free.
+CSV and a ZIP. Two read-only result views cost nothing to browse: **Showcase** holds the Nov 27
+v2 live audit (531 calls, four domains), and **Claude Test · Dec 1** holds the six-domain Claude
+model test (96 items, each asked twice). Their items, models and settings differ, so compare models
+within one view, not across the two.
 
 **On the command line:** write a campaign file, for example `artifacts/eric_campaign.yaml`:
 
@@ -616,9 +619,8 @@ In mock mode the cost column is a **simulated estimate** of what a live run migh
 call is made and no money is spent.
 
 **Fix:**
-- `blocks.0.domain: Input should be 'rack_patch', 'tangle', 'gauge' or 'panel'`: the Arena and
-  `bench-throughput` run those four domains. Use `knot generate` and `knot bench` for `meterboard`
-  and `pcb`.
+- `blocks.0.domain: Input should be 'rack_patch', 'tangle', 'gauge', 'panel', 'meterboard' or 'pcb'`:
+  the domain name is misspelt. The Arena and `bench-throughput` take all six domains.
 - Stopped halfway? Run the same command again: `arena-run` resumes a campaign.
 - `docs/examples/full_v2_live_campaign.yaml` is a full live campaign. It spends real money; read
   [Appendix G](#appendix-g-safety-and-spending) first.
@@ -938,8 +940,8 @@ Each fault is damage injected on purpose. The kernel must catch it with exactly 
 | a puzzle is QUARANTINED in the Studio | the kernel rejected that scene | read its code in Appendix C, press Generate again |
 | `verify` exits 1 | a bundle was changed or is incomplete | read `verify_report.json`; regenerate from the same seed |
 | `fq` above 0 on `generate` | clean scenes are being rejected | run `uv run knot selftest`; check the font in `assets/fonts/` |
-| `arena-run` rejects `meterboard` or `pcb` | the Arena runs 4 domains | use `knot generate` and `knot bench` for those |
-| the Studio says "single items only" | that plugin has no batch section in the profile | use `knot generate` for datasets |
+| `arena-run` rejects a block's `domain` | the name is misspelt | use one of `rack_patch`, `tangle`, `gauge`, `panel`, `meterboard`, `pcb` |
+| the Studio says "single items only" | a plugin you added has no section in the profile | add its section, or use `knot generate` for datasets |
 | `gate` exits 2 | the suite file is missing or invalid | re-download it from the Arena |
 | a command hangs on the network | something tried to call out | keep `KNOTWORK_NETWORK=deny`; only `--live` modes should reach the internet |
 

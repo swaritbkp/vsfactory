@@ -2,8 +2,8 @@
 
 **A proof-carrying visual task factory for vision-language models.**
 
-Knotwork renders seeded industrial scenes (rack patch bays, cable tangles, analog gauges and gauge
-panels) and asks questions about them. A small, import-isolated kernel re-derives every answer from
+Knotwork renders seeded industrial scenes (rack patch bays, cable tangles, analog gauges, gauge
+panels, mixed meter boards and circuit boards) and asks questions about them. A small, import-isolated kernel re-derives every answer from
 renderer object masks and cross-checks it against the visible image. A task is released only when the
 generator's answer and the kernel's answer agree. The same certified tasks drive a diagnostic model
 arena and a post-training pipeline: grounded chain-of-thought traces, preference pairs, GRPO data and
@@ -19,21 +19,23 @@ can recall without the page: **E**quip, **R**ender, **I**nspect, **C**onsume.
 ![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB)
 ![env](https://img.shields.io/badge/env-uv%20--locked-6E40C9)
 ![network](https://img.shields.io/badge/KNOTWORK__NETWORK-deny-059669)
-![faults](https://img.shields.io/badge/fault%20matrix-56%2F56%20caught-047857)
+![faults](https://img.shields.io/badge/fault%20matrix-256%2F256%20caught-047857)
 
 | Measure | Value | Source |
 |---|---|---|
 | Task domains | 6: `rack_patch`, `tangle`, `gauge`, `panel`, `meterboard`, `pcb` | `src/knotwork/plugins/` |
 | Question families | 12 | `knotcore.contracts.Family` |
-| Trusted kernel (`knotcore`) | 14 modules; 1,153 executable / 1,576 total LOC; TCB audit 0 violations | `kernel_audit.loc_report`, `tcb_report` |
+| Trusted kernel (`knotcore`) | Dec 1: 15 modules (display reader added); 1,254 executable / 1,705 total LOC; TCB audit 0 violations. v2 lock: 14 modules, 1,153 / 1,576 | `kernel_audit.loc_report`, `tcb_report` |
 | Import contracts | 3 / 3 kept (2 isolate `knotcore`, 1 keeps `tangle` and `gauge` independent) | `uv run lint-imports` |
-| Fault-injection matrix | 64 / 64 injected faults caught with the expected code; 1 / 64 clean controls rejected | `knot mutate --fault all --n 4` |
-| Golden self test | 66 / 66 bundles regenerate and re-verify | `knot selftest` |
+| Fault-injection matrix | Dec 1: 256 / 256 caught over 16 fault classes on 4 fresh seeds; 2 / 256 clean controls rejected. v2 lock: 56 / 56 over 14 classes, 0 / 56 rejected | [`model_tests/`](model_tests/test_2026-12-01_0140IST.md), `knot mutate --fault all --n 4` |
+| Certification rate | Dec 1: 384 / 385 candidates certified, 64 / 64 for each of `meterboard` and `pcb` | [`model_tests/`](model_tests/test_2026-12-01_0140IST.md) |
+| Golden self test | Dec 1: 102 / 102 bundles regenerate and re-verify. v2 lock: 66 / 66 | `knot selftest` |
 | Structural diversity (Vendi) | 2.1×–3.7× a recolour-only baseline | `knot diversity` |
-| Live VLM audit | 1,069 trials, 943 paid calls, $1.12 total, 3 models | `samples/live_run/` |
+| Claude model test (Dec 1) | 96 fresh items, 6 domains, each asked twice. First try: Opus 5.5 79.2 %, Sonnet 5.5 54.2 %, Haiku 5.5 43.8 % | [`model_tests/`](model_tests/test_2026-12-01_0140IST.md) |
+| v1 live VLM audit (3 domains) | 1,069 trials, 943 paid calls, $1.12 total, 3 models | `samples/live_run/` |
 | v2 live 4-domain audit | 531 calls (530 scored), *k* = 3, *T* = 0.7, $0.67, 3 models; pack 55 SFT / 354 DPO / 59 GRPO | [`docs/evidence/v2_live_audit/`](docs/evidence/v2_live_audit/) |
 | Certified throughput | 544–831 `rack_patch` items/hour on one vCPU; $48–$74 per 1M at $0.04/vCPU-hour | `knot bench-throughput` |
-| Test suite | 563 offline tests (`tier0` 186, `tier1` 273, `tier2` 104) | `uv run pytest --collect-only` |
+| Test suite | Dec 1: 716 offline tests (`tier0` 186, `tier1` 425, `tier2` 105). v2 lock: 563 | `uv run pytest --collect-only` |
 | Network policy | `KNOTWORK_NETWORK=deny` by default; paid calls are opt-in | `Dockerfile`, `tests/conftest.py` |
 
 ![Studio: a certified rack patch-bay task in the vCoT Steps view](docs/assets/studio_rack_patch_vcot.png)
@@ -122,9 +124,10 @@ with an exact error code. The certificate records every step's evidence and the 
 
 ### The trusted computing base
 
-`src/knotwork/knotcore/` has 14 modules: contracts, seeds, io, topo, gauge, logic, OCR, witness, CVD,
-legibility, oracle, engine and grading (plus `__init__`). Its executable code is 1,153 lines (1,576
-including the declarative `contracts.py`). The original 850 / 1,350-line budgets are reported as
+`src/knotwork/knotcore/` has 15 modules: contracts, seeds, io, topo, gauge, display, logic, OCR,
+witness, CVD, legibility, oracle, engine and grading (plus `__init__`). On branch `Enhance` (Dec 1)
+its executable code is 1,254 lines (1,705 including the declarative `contracts.py`); at the v2 lock,
+before the display reader for LCDs and LED bars, it was 1,153 (1,576). The original 850 / 1,350-line budgets are reported as
 telemetry since SPEC D-38. The boundary is enforced by two mechanisms instead:
 
 - `import-linter` forbids `knotcore` from importing any other Knotwork package (plugins, pipeline,
@@ -133,7 +136,7 @@ telemetry since SPEC D-38. The boundary is enforced by two mechanisms instead:
   independent, so only `panel` composes them.
 - The TCB audit (`kernel_audit.tcb_report`) allow-lists every kernel import. It bans network, process
   and dynamic-code modules, bans any access to `SceneIR.payload`, and pins a deterministic
-  `kernel_sha256` (`cc915c558ec0…` on `main`).
+  `kernel_sha256` (`cc915c558ec0…` on `main`, `f9b569f985e4…` on `Enhance`).
 
 A certificate means the following. The answer stored with the bundle was recomputed from the
 rendered masks by code that cannot see how the scene was made. It matches the generator's symbolic
@@ -217,11 +220,11 @@ uv run streamlit run apps/inspector.py      # http://localhost:8501, sets KNOTWO
 
 | Page | Purpose |
 |---|---|
-| **Studio** | Generate and certify one task for any domain with a preset (Clean, Hard logic, High stress, CVD) or advanced controls. Five views: Beauty, Witness Overlay, ID Buffer, CVD Simulation, vCoT Steps. Also shows the grounded SFT trace and the raw `certificate.json` / `task.json`. Batch builds with twins and OOD holdouts. |
-| **Forensics** | Yield, quarantine rate and fault-matrix coverage (16 / 16). Counterfactual twin suites that separate vision failures from reasoning failures, a quarantine browser, and fault proofs. The default proof is the committed `M3 → E_LABEL_MISMATCH` pair in [`samples/fault_proof/`](samples/fault_proof/). |
+| **Studio** | Generate and certify one task for any of the six domains, Meter board and PCB included, with a preset (Clean, Hard logic, High stress, CVD) or advanced controls. Five views: Beauty, Witness Overlay, ID Buffer, CVD Simulation, vCoT Steps. Also shows the grounded SFT trace and the raw `certificate.json` / `task.json`. Batch builds with twins and OOD holdouts (for example `meters=4` on a meter board or `strands=11:12` on a PCB). |
+| **Forensics** | Yield, quarantine rate and fault-matrix coverage (16 / 16). Counterfactual twin suites that separate vision failures from reasoning failures, built for any Working Set item (Studio items re-sample from their recorded seed and dials), a quarantine browser, and fault proofs. The default proof is the committed `M3 → E_LABEL_MISMATCH` pair in [`samples/fault_proof/`](samples/fault_proof/). |
 | **Human Eval** | One blind certified item at a time, scored against the benchmarked models, with Approve / Flag review. |
 | **Export** | Harbor task folders, Hugging Face parquet and RLVR JSONL, optionally restricted to approved items. |
-| **Model Arena** | Multi-block, resumable evaluation campaigns with reports and a Post-Training Pack tab (sections 5 and 6). |
+| **Model Arena** | Multi-block, resumable evaluation campaigns on all six domains, with reports and a Post-Training Pack tab. Two read-only result views sit side by side: the Nov 27 v2 live audit and the Dec 1 Claude model test (sections 5 and 6). |
 
 Guided mode puts a step strip (step *n* of 5, with a next-step button) on every page. It also adds a
 page-guide popover, a 5-step Quick Tour and 178 hover tooltips. The glossary has 10 terms, each tied
@@ -248,6 +251,48 @@ without repeating any trial. Controls cover pause, stop, retry-failed-only and a
   blocks, an error taxonomy, latency percentiles and cost per correct answer.
 - **Outputs.** `report.html`, `report.md`, `report_metrics.json`, `trials.csv` and an audit ZIP.
   Any wrong answer can be sent to Forensics or pinned to a regression suite.
+- **Domains.** Blocks take any of the six domains, including `meterboard` and `pcb` (added Dec 1),
+  in the page, in `knot arena-run` campaign files and in `knot bench-throughput`.
+
+The results below come from three separate runs with different items, models and settings. Each
+is dated and kept as it was recorded. Compare models within one run, not across runs.
+
+| Run | Date | Domains | Items and repeats | Models | Where |
+|---|---|---|---|---|---|
+| Claude model test | 2026-12-01 | 6 | 96 fresh items, each asked twice | Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 | below; Arena view *Claude Test · Dec 1* |
+| v2 live audit | 2026-11-27 | 4 | 59 items, *k* = 3, *T* = 0.7, 531 calls | GPT-5.4, Gemini 2.5 Flash, Qwen3-VL-235B | below; Arena view *Showcase* |
+| v1 Phase 5 live audit | before the v2 lock | 3 | 1,069 trials | same three as v2 | below; `samples/live_run/` |
+
+### Claude model test, 6 domains (2026-12-01)
+
+Three Claude models answered 96 freshly certified items, 16 per domain over 12 families (pool seed
+20261201). Each model saw only the 768-px image and the question, and every item was asked twice in
+a separately shuffled order. Accuracy is the first try, graded by the repository's own grader with
+Wilson 95 % intervals. The full method, baselines, breakdowns, error analysis with images and rerun
+commands are in [`model_tests/test_2026-12-01_0140IST.md`](model_tests/test_2026-12-01_0140IST.md),
+and the scores are in [`model_tests/runs/2026-11-30/summary.json`](model_tests/runs/2026-11-30/summary.json).
+
+| Model | First try (Wilson 95 % CI) | pass@2 | Same answer twice |
+|---|---|---|---|
+| Claude Opus 5.5 | 79.2 % (76/96; 70.0–86.1) | 89.6 % | 73 % |
+| Claude Sonnet 5.5 | 54.2 % (52/96; 44.2–63.8) | 62.5 % | 62 % |
+| Claude Haiku 5.5 | 43.8 % (42/96; 34.3–53.7) | 53.1 % | 50 % |
+
+Uniform guessing over the closed-answer items scores 24.4 %. No reply lacked a parsable answer.
+
+| Domain (16 items each) | Opus 5.5 | Sonnet 5.5 | Haiku 5.5 |
+|---|---|---|---|
+| Rack patch-bay | 62.5 % | 37.5 % | 18.8 % |
+| PCB | 68.8 % | 25.0 % | 31.3 % |
+| Panel | 75.0 % | 50.0 % | 43.8 % |
+| Tangle | 81.3 % | 37.5 % | 50.0 % |
+| Gauge | 93.8 % | 93.8 % | 87.5 % |
+| Meter board | 93.8 % | 81.3 % | 31.3 % |
+
+Tracing one cable or copper trace is where every model loses most: rack patch-bay and PCB are among
+the hardest domains for all three, while dial reading is near the ceiling. Each cell has 16 items,
+so per-domain differences are directional. The same run re-checked the kernel on fresh seeds:
+256 / 256 injected faults caught across 16 classes, and 384 / 385 candidates certified.
 
 ![Model Arena: the live four-domain session with leaderboard and pass@k / pass^k table](docs/assets/model_arena_reliability.png)
 *Model Arena, the live `full_v2_live_eval` session (530 / 531 trials scored, k = 3, temperature
@@ -394,8 +439,8 @@ Step 5 (conclusion): Counting every crossing along the cable gives 3. Final answ
 
 Boxes use a 0–1000 grid, and every box is the pixel extent of a real object. No model writes the
 trace, and the final answer is the certified one. In a check for this document, vCoT extraction ran
-on 400 freshly certified bundles covering all 11 families and all 4 domains. It failed on none, and
-the slowest item took 0.163 s.
+on 400 freshly certified bundles covering all 11 families and all 4 domains of the v2 lock (before
+`meterboard` and `pcb` were added). It failed on none, and the slowest item took 0.163 s.
 
 ### Anti-reward-hacking reward (`reward.py`) and verifier server
 
@@ -634,8 +679,9 @@ Full entries are in [`BLOCKERS.md`](BLOCKERS.md), and the gate record is in
   it stays red until Phases 3–5 are re-run and Blocker 3.6 closes.
 - **Live results sit at the floor.** Staircases bound thresholds rather than measure them, and twin
   drops are directional at n = 24 (L-1). Abstention is not measured.
-- **Coverage.** `rack_patch` has live results from one small audit only (12 items per block,
-  v2 live audit) and is not in the golden set. `knot generate` does not expose it.
+- **Coverage.** `rack_patch` is not in the golden set. Live paid-API results exist for four
+  domains only (v2 audit, 12 items per block). `meterboard` and `pcb` have the Dec 1 Claude model
+  test (16 items each), and no live run through Model Arena yet.
 - **Renderer scope.** Scenes are orthographic 2-D renders with a photographic finish. There is no
   perspective, lens distortion or occlusion by real objects, and prompts are English only. Results do
   not transfer to claims about natural images or real instruments ([`DATA_CARD.md`](DATA_CARD.md)).
@@ -746,7 +792,9 @@ implemented on `main` today.
 | [`docs/schemas/`](docs/schemas/) | JSON schemas exported from `knotcore.contracts` |
 | [`SPEC.md`](SPEC.md) | Normative specification and decision log (D-1 … D-48) |
 | [`literature/INDEX.md`](literature/INDEX.md), [`literature/references.bib`](literature/references.bib) | The nine cited works: verified licenses, BibTeX, and the openly licensed PDFs |
-| [`docs/evidence/v2_live_audit/`](docs/evidence/v2_live_audit/) | v2 live 4-domain audit: report, metrics, trial summary, post-training summary, verification log |
+| [`docs/evidence/v2_live_audit/`](docs/evidence/v2_live_audit/) | v2 live 4-domain audit (Nov 27): report, metrics, trial summary, post-training summary, verification log |
+| [`model_tests/`](model_tests/test_2026-12-01_0140IST.md) | Dec 1 test report: fault matrix on fresh seeds, certification rate, Claude model test on six domains, with run files and rerun commands |
+| [`docs/REVIEW_ENHANCE.md`](docs/REVIEW_ENHANCE.md) | Review note for the `Enhance` branch: what changed, and the command that checks each claim |
 | [`samples/README.md`](samples/README.md) | Committed sample bundles, live failures, live-run outputs, fault proof |
 | [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md) | Operating rules for coding agents |
 | [`llms.txt`](llms.txt) | Machine-readable summary |
@@ -815,6 +863,8 @@ These are the models Knotwork measured, not tools used to build it:
 
 - `GPT-5.4`, `Gemini 2.5 Flash` and `Qwen3-VL-235B-A22B`, via OpenRouter, in the v1 Phase 5 live
   audit (1,069 trials) and the v2 4-domain live audit (531 calls); see section 5.
+- Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5 in the Dec 1 six-domain Claude model test (96 items,
+  each asked twice); see section 5 and [`model_tests/`](model_tests/test_2026-12-01_0140IST.md).
 - Model Arena also accepts any OpenAI-compatible endpoint (`provider: openai_compat` + `base_url`:
   vLLM, SGLang, Ollama, OpenAI, Gemini; SPEC D-50). No results from custom endpoints are reported.
 

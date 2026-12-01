@@ -244,7 +244,8 @@ class MeterboardPlugin(PanelPlugin):
         """Give every instrument slot a kind, unit and shown value for ``family``; False to resample."""
         k, tol = int(pay["k"]), float(pay["grade_tol"])
         kinds = [_pick(rng, mprof["instrument_mix"]) for _ in range(k)]
-        if mprof.get("mixed_board", True) and k >= 2 and len(set(kinds)) == 1:
+        mixable = len(mprof["instrument_mix"]) >= 2  # a holdout can leave a single kind
+        if mprof.get("mixed_board", True) and mixable and k >= 2 and len(set(kinds)) == 1:
             others = [x for x in sorted(mprof["instrument_mix"]) if x != kinds[0]]
             kinds[int(rng.integers(k))] = others[int(rng.integers(len(others)))]
         insts: list[dict[str, Any]] = []

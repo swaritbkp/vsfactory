@@ -73,7 +73,8 @@ PAGE_GUIDES: Final[dict[str, PageGuide]] = {
         "title": "Studio",
         "summary": "Generate one task, watch the kernel certify it, and see the evidence it used.",
         "steps": [
-            "Pick a plugin (Rack patch-bay or Tangle are good first picks) and a preset.",
+            "Pick one of six plugins (Rack patch-bay or Tangle are good first picks; Meter board "
+            "and PCB are the newest) and a preset.",
             "Press Generate & Certify Task.",
             "Switch the view to Witness Overlay to see the kernel's evidence.",
             "Tag it and press Add to Working Set, or Quick test in Arena.",
@@ -91,8 +92,8 @@ PAGE_GUIDES: Final[dict[str, PageGuide]] = {
             "Add blocks: one domain, preset and sample count each.",
             "Launch, then open the Report tab to export HTML, Markdown, JSON, CSV and a ZIP.",
         ],
-        "try_first": "Open the Showcase tab for the v2 live audit, then try the Reward verifier "
-        "sandbox presets.",
+        "try_first": "Open the Showcase tab for the Nov 27 v2 live audit and Claude Test · Dec 1 "
+        "for the Claude results, then try the Reward verifier sandbox presets.",
         "terms": ["Wilson 95% CI", "Cost per Correct ($/correct)", "Quarantine (E_* codes)"],
     },
     "forensics": {
@@ -420,8 +421,8 @@ TOOLTIPS: Final[dict[str, str]] = {
     "only; never written to a file.",
     "ar_test_endpoint": "Call the endpoint's /models list once to check that it answers. No "
     "image is sent and nothing is charged.",
-    "ar_showcase": "The committed v2 live audit: 531 real calls to three vision models, opened "
-    "read-only.",
+    "ar_showcase": "The committed v2 live audit of Nov 27: 531 real calls to three vision models "
+    "on four domains, opened read-only.",
     "sb_preset": "Load a ready-made rollout: a grounded trace, an ungrounded guess, or a box "
     "that covers the whole image.",
     "fx_ws_twins": "Render counterfactual twins for the first Working Set item and open them "

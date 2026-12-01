@@ -13,8 +13,11 @@ from pathlib import Path
 from knotwork.arena import catalog, runner, storage
 from knotwork.arena.schemas import BlockSpec, SessionConfig
 
-#: measured seconds per certified item on one worker (render + kernel), by domain
-SECONDS_PER_ITEM = {"rack_patch": 9.0, "tangle": 6.0, "gauge": 3.5, "panel": 10.0}
+#: measured seconds per certified item on one worker (render + kernel), by domain; meterboard and
+#: pcb measured 2026-12-01 and scaled by the same cautious margin as the first four
+SECONDS_PER_ITEM = {
+    "rack_patch": 9.0, "tangle": 6.0, "gauge": 3.5, "panel": 10.0, "meterboard": 12.0, "pcb": 8.0,
+}  # fmt: skip
 API_SECONDS_PER_CALL = 4.0
 QUICK_N = (2, 10, 50, 250, 1000)
 

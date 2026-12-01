@@ -19,7 +19,7 @@ from knotwork.arena import storage
 from knotwork.studio import present, review
 from knotwork.studio import working_set as W
 
-STARTER_DOMAINS = {"tangle", "gauge", "panel", "rack_patch"}
+STARTER_DOMAINS = {"tangle", "gauge", "panel", "rack_patch", "meterboard", "pcb"}
 
 
 @pytest.fixture
@@ -27,15 +27,15 @@ def ws(tmp_path: Path) -> W.WorkingSet:
     return W.WorkingSet(tmp_path / "ws")
 
 
-def test_committed_starter_is_four_certified_domains() -> None:
+def test_committed_starter_is_six_certified_domains() -> None:
     rows = W.WorkingSet(W.STARTER).rows()
-    assert {r["plugin"] for r in rows} == STARTER_DOMAINS and len(rows) == 4
+    assert {r["plugin"] for r in rows} == STARTER_DOMAINS and len(rows) == 6
     for row in rows:
         task = json.loads((W.STARTER / row["dir"] / "task.json").read_text(encoding="utf-8"))
         assert W.certified(task) and task["bundle_id"] == row["bundle_id"]
         assert row["answer_canonical"] == task["answer"]["canonical"]
     meta = json.loads((W.STARTER / W.META).read_text(encoding="utf-8"))
-    assert meta["certified"] == 4 and meta["candidates"] >= 4
+    assert meta["certified"] == 6 and meta["candidates"] >= 6
     size = sum(p.stat().st_size for p in W.STARTER.rglob("*") if p.is_file())
     assert size < 2_500_000  # small enough to commit and to copy on a cold start
 
@@ -53,9 +53,9 @@ def test_cold_start_seeds_fast_and_only_once(ws: W.WorkingSet) -> None:
     t0 = time.perf_counter()
     assert ws.ensure() is True
     assert time.perf_counter() - t0 < 2.5
-    assert ws.valid() and len(ws.rows()) == 4
+    assert ws.valid() and len(ws.rows()) == 6
     assert ws.ensure() is False  # already valid: never re-seeded over the user's work
-    assert ws.kpis()["yield_rate"] == pytest.approx(1.0) and ws.qa()["unreviewed"] == 4
+    assert ws.kpis()["yield_rate"] == pytest.approx(1.0) and ws.qa()["unreviewed"] == 6
     assert present.run_kpis(ws.root)["source"] == W.META
     assert not list(ws.root.rglob("*.tmp"))  # atomic writes leave no temporary files behind
 
@@ -91,7 +91,7 @@ def test_qa_tags_are_appended_and_old_logs_still_load(ws: W.WorkingSet) -> None:
     ws.review(a, "approved", ["regression"])  # a later line supersedes the earlier one
     states = review.load_review_states(ws.review_log)
     assert review.tags_of(states, a) == ["regression"] and states[b].tags == ["needs-review"]
-    assert ws.qa() == {"unreviewed": 2, "approved": 1, "flagged": 1}
+    assert ws.qa() == {"unreviewed": 4, "approved": 1, "flagged": 1}
     lines = ws.review_log.read_text(encoding="utf-8").splitlines()
     assert len(lines) == 3 and json.loads(lines[0])["tags"] == ["hard-case", "stress"]
     assert json.loads(lines[0])["note"] == "clean trace"

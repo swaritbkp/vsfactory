@@ -1,0 +1,840 @@
+{
+ "background_rgb": [
+  22,
+  92,
+  54
+ ],
+ "beauty": "beauty.png",
+ "canvas": [
+  1024,
+  1024
+ ],
+ "displays": [],
+ "font_sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+ "gauges": [],
+ "id_buffer": "id_buffer.png",
+ "objects": [
+  {
+   "box": {
+    "x0": 13,
+    "x1": 39,
+    "y0": 223,
+    "y1": 248
+   },
+   "color_rgb": [
+    60,
+    60,
+    64
+   ],
+   "font_px": 18,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00001.png",
+   "name": "pcb/decor:connector",
+   "obj_id": 1,
+   "parent": null
+  },
+  {
+   "box": {
+    "x0": 968,
+    "x1": 1001,
+    "y0": 223,
+    "y1": 244
+   },
+   "color_rgb": [
+    30,
+    31,
+    34
+   ],
+   "font_px": 18,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00002.png",
+   "name": "pcb/decor:chip",
+   "obj_id": 2,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00003.png",
+   "name": "pcb/decor:hole0",
+   "obj_id": 3,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00004.png",
+   "name": "pcb/decor:hole1",
+   "obj_id": 4,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00005.png",
+   "name": "pcb/decor:hole2",
+   "obj_id": 5,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00006.png",
+   "name": "pcb/decor:hole3",
+   "obj_id": 6,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00007.png",
+   "name": "pcb/decor:via4",
+   "obj_id": 7,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00008.png",
+   "name": "pcb/decor:via6",
+   "obj_id": 8,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00009.png",
+   "name": "pcb/decor:via10",
+   "obj_id": 9,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00010.png",
+   "name": "pcb/decor:via11",
+   "obj_id": 10,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00011.png",
+   "name": "pcb/decor:via13",
+   "obj_id": 11,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00012.png",
+   "name": "pcb/decor:via14",
+   "obj_id": 12,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00013.png",
+   "name": "pcb/decor:via16",
+   "obj_id": 13,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00014.png",
+   "name": "pcb/decor:via19",
+   "obj_id": 14,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00015.png",
+   "name": "pcb/decor:via23",
+   "obj_id": 15,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00016.png",
+   "name": "pcb/decor:via24",
+   "obj_id": 16,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00017.png",
+   "name": "pcb/decor:via26",
+   "obj_id": 17,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00018.png",
+   "name": "pcb/decor:via29",
+   "obj_id": 18,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00019.png",
+   "name": "pcb/decor:via30",
+   "obj_id": 19,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00020.png",
+   "name": "pcb/decor:via34",
+   "obj_id": 20,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00021.png",
+   "name": "pcb/decor:via35",
+   "obj_id": 21,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00022.png",
+   "name": "pcb/decor:via36",
+   "obj_id": 22,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    196,
+    184,
+    120
+   ],
+   "font_px": null,
+   "kind": "decor",
+   "label_text": null,
+   "mask": "masks/obj_00023.png",
+   "name": "pcb/decor:via37",
+   "obj_id": 23,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    205,
+    205,
+    195
+   ],
+   "font_px": null,
+   "kind": "strand",
+   "label_text": null,
+   "mask": "masks/obj_00024.png",
+   "name": "tangle/strand:s0",
+   "obj_id": 24,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    205,
+    205,
+    195
+   ],
+   "font_px": null,
+   "kind": "strand",
+   "label_text": null,
+   "mask": "masks/obj_00025.png",
+   "name": "tangle/strand:s1",
+   "obj_id": 25,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    205,
+    205,
+    195
+   ],
+   "font_px": null,
+   "kind": "strand",
+   "label_text": null,
+   "mask": "masks/obj_00026.png",
+   "name": "tangle/strand:s2",
+   "obj_id": 26,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    216,
+    174,
+    72
+   ],
+   "font_px": null,
+   "kind": "strand",
+   "label_text": null,
+   "mask": "masks/obj_00027.png",
+   "name": "tangle/strand:s3",
+   "obj_id": 27,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    216,
+    174,
+    72
+   ],
+   "font_px": null,
+   "kind": "strand",
+   "label_text": null,
+   "mask": "masks/obj_00028.png",
+   "name": "tangle/strand:s4",
+   "obj_id": 28,
+   "parent": null
+  },
+  {
+   "box": null,
+   "color_rgb": [
+    205,
+    205,
+    195
+   ],
+   "font_px": null,
+   "kind": "strand",
+   "label_text": null,
+   "mask": "masks/obj_00029.png",
+   "name": "tangle/strand:s5",
+   "obj_id": 29,
+   "parent": null
+  },
+  {
+   "box": {
+    "x0": 64,
+    "x1": 91,
+    "y0": 276,
+    "y1": 303
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 26,
+   "kind": "label",
+   "label_text": "N",
+   "mask": "masks/obj_00030.png",
+   "name": "tangle/label:start_N",
+   "obj_id": 30,
+   "parent": "tangle/labels:start"
+  },
+  {
+   "box": {
+    "x0": 61,
+    "x1": 95,
+    "y0": 365,
+    "y1": 392
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 26,
+   "kind": "label",
+   "label_text": "W",
+   "mask": "masks/obj_00031.png",
+   "name": "tangle/label:start_W",
+   "obj_id": 31,
+   "parent": "tangle/labels:start"
+  },
+  {
+   "box": {
+    "x0": 66,
+    "x1": 90,
+    "y0": 454,
+    "y1": 481
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 26,
+   "kind": "label",
+   "label_text": "P",
+   "mask": "masks/obj_00032.png",
+   "name": "tangle/label:start_P",
+   "obj_id": 32,
+   "parent": "tangle/labels:start"
+  },
+  {
+   "box": {
+    "x0": 64,
+    "x1": 92,
+    "y0": 542,
+    "y1": 569
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 26,
+   "kind": "label",
+   "label_text": "D",
+   "mask": "masks/obj_00033.png",
+   "name": "tangle/label:start_D",
+   "obj_id": 33,
+   "parent": "tangle/labels:start"
+  },
+  {
+   "box": {
+    "x0": 65,
+    "x1": 91,
+    "y0": 631,
+    "y1": 658
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 26,
+   "kind": "label",
+   "label_text": "V",
+   "mask": "masks/obj_00034.png",
+   "name": "tangle/label:start_V",
+   "obj_id": 34,
+   "parent": "tangle/labels:start"
+  },
+  {
+   "box": {
+    "x0": 65,
+    "x1": 91,
+    "y0": 720,
+    "y1": 747
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 26,
+   "kind": "label",
+   "label_text": "R",
+   "mask": "masks/obj_00035.png",
+   "name": "tangle/label:start_R",
+   "obj_id": 35,
+   "parent": "tangle/labels:start"
+  },
+  {
+   "box": {
+    "x0": 934,
+    "x1": 959,
+    "y0": 276,
+    "y1": 303
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 26,
+   "kind": "label",
+   "label_text": "1",
+   "mask": "masks/obj_00036.png",
+   "name": "tangle/label:end_1",
+   "obj_id": 36,
+   "parent": "tangle/labels:end"
+  },
+  {
+   "box": {
+    "x0": 934,
+    "x1": 959,
+    "y0": 365,
+    "y1": 392
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 26,
+   "kind": "label",
+   "label_text": "2",
+   "mask": "masks/obj_00037.png",
+   "name": "tangle/label:end_2",
+   "obj_id": 37,
+   "parent": "tangle/labels:end"
+  },
+  {
+   "box": {
+    "x0": 934,
+    "x1": 959,
+    "y0": 454,
+    "y1": 481
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 26,
+   "kind": "label",
+   "label_text": "3",
+   "mask": "masks/obj_00038.png",
+   "name": "tangle/label:end_3",
+   "obj_id": 38,
+   "parent": "tangle/labels:end"
+  },
+  {
+   "box": {
+    "x0": 934,
+    "x1": 959,
+    "y0": 542,
+    "y1": 569
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 26,
+   "kind": "label",
+   "label_text": "4",
+   "mask": "masks/obj_00039.png",
+   "name": "tangle/label:end_4",
+   "obj_id": 39,
+   "parent": "tangle/labels:end"
+  },
+  {
+   "box": {
+    "x0": 934,
+    "x1": 959,
+    "y0": 631,
+    "y1": 658
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 26,
+   "kind": "label",
+   "label_text": "5",
+   "mask": "masks/obj_00040.png",
+   "name": "tangle/label:end_5",
+   "obj_id": 40,
+   "parent": "tangle/labels:end"
+  },
+  {
+   "box": {
+    "x0": 934,
+    "x1": 959,
+    "y0": 720,
+    "y1": 747
+   },
+   "color_rgb": [
+    30,
+    30,
+    30
+   ],
+   "font_px": 26,
+   "kind": "label",
+   "label_text": "6",
+   "mask": "masks/obj_00041.png",
+   "name": "tangle/label:end_6",
+   "obj_id": 41,
+   "parent": "tangle/labels:end"
+  }
+ ],
+ "plugin": "pcb",
+ "schema_version": "1.2.0",
+ "supersample": 2,
+ "terminals": [
+  {
+   "box": {
+    "x0": 102,
+    "x1": 122,
+    "y0": 280,
+    "y1": 300
+   },
+   "label_obj": 30,
+   "role": "start",
+   "terminal_id": "tangle/terminal:start_N"
+  },
+  {
+   "box": {
+    "x0": 102,
+    "x1": 122,
+    "y0": 369,
+    "y1": 389
+   },
+   "label_obj": 31,
+   "role": "start",
+   "terminal_id": "tangle/terminal:start_W"
+  },
+  {
+   "box": {
+    "x0": 102,
+    "x1": 122,
+    "y0": 458,
+    "y1": 478
+   },
+   "label_obj": 32,
+   "role": "start",
+   "terminal_id": "tangle/terminal:start_P"
+  },
+  {
+   "box": {
+    "x0": 102,
+    "x1": 122,
+    "y0": 546,
+    "y1": 566
+   },
+   "label_obj": 33,
+   "role": "start",
+   "terminal_id": "tangle/terminal:start_D"
+  },
+  {
+   "box": {
+    "x0": 102,
+    "x1": 122,
+    "y0": 635,
+    "y1": 655
+   },
+   "label_obj": 34,
+   "role": "start",
+   "terminal_id": "tangle/terminal:start_V"
+  },
+  {
+   "box": {
+    "x0": 102,
+    "x1": 122,
+    "y0": 724,
+    "y1": 744
+   },
+   "label_obj": 35,
+   "role": "start",
+   "terminal_id": "tangle/terminal:start_R"
+  },
+  {
+   "box": {
+    "x0": 902,
+    "x1": 922,
+    "y0": 280,
+    "y1": 300
+   },
+   "label_obj": 36,
+   "role": "end",
+   "terminal_id": "tangle/terminal:end_1"
+  },
+  {
+   "box": {
+    "x0": 902,
+    "x1": 922,
+    "y0": 369,
+    "y1": 389
+   },
+   "label_obj": 37,
+   "role": "end",
+   "terminal_id": "tangle/terminal:end_2"
+  },
+  {
+   "box": {
+    "x0": 902,
+    "x1": 922,
+    "y0": 458,
+    "y1": 478
+   },
+   "label_obj": 38,
+   "role": "end",
+   "terminal_id": "tangle/terminal:end_3"
+  },
+  {
+   "box": {
+    "x0": 902,
+    "x1": 922,
+    "y0": 546,
+    "y1": 566
+   },
+   "label_obj": 39,
+   "role": "end",
+   "terminal_id": "tangle/terminal:end_4"
+  },
+  {
+   "box": {
+    "x0": 902,
+    "x1": 922,
+    "y0": 635,
+    "y1": 655
+   },
+   "label_obj": 40,
+   "role": "end",
+   "terminal_id": "tangle/terminal:end_5"
+  },
+  {
+   "box": {
+    "x0": 902,
+    "x1": 922,
+    "y0": 724,
+    "y1": 744
+   },
+   "label_obj": 41,
+   "role": "end",
+   "terminal_id": "tangle/terminal:end_6"
+  }
+ ]
+}

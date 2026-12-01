@@ -1,0 +1,500 @@
+{
+ "answer": {
+  "canonical": "40",
+  "tolerance": 2.5,
+  "type": "float",
+  "value": 40.0
+ },
+ "bundle_id": "kw-8318f8c2310315bd25ed",
+ "canary": "KNOTWORK-CANARY-95e12cd6bff7405f97d374d76c171c0f",
+ "certificate": {
+  "agree": true,
+  "bundle_id": "kw-8318f8c2310315bd25ed",
+  "checks": [
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.4578922497121457,
+    "name": "contrast",
+    "obj_id": 15,
+    "passed": true,
+    "threshold": 0.12
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.35078869322706047,
+    "name": "contrast",
+    "obj_id": 16,
+    "passed": true,
+    "threshold": 0.12
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.0018916501315001666,
+    "name": "crossing_color",
+    "obj_id": 15,
+    "passed": true,
+    "threshold": 0.1
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.013251461896206018,
+    "name": "crossing_color",
+    "obj_id": 15,
+    "passed": true,
+    "threshold": 0.1
+   },
+   {
+    "code": "E_UNEXPLAINED_INK",
+    "metric": 0.0,
+    "name": "unexplained_ink",
+    "obj_id": null,
+    "passed": true,
+    "threshold": 30.0
+   },
+   {
+    "code": "E_OOB",
+    "metric": 0.0,
+    "name": "oob_mask",
+    "obj_id": null,
+    "passed": true,
+    "threshold": 0.0
+   },
+   {
+    "code": "E_OOB",
+    "metric": 0.0,
+    "name": "oob_box",
+    "obj_id": null,
+    "passed": true,
+    "threshold": 0.0
+   },
+   {
+    "code": "E_CVD_AMBIGUOUS",
+    "metric": 27.78975995996325,
+    "name": "cvd_strands",
+    "obj_id": null,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_ILLEGIBLE_RES",
+    "metric": 6.0,
+    "name": "stroke_768",
+    "obj_id": 15,
+    "passed": true,
+    "threshold": 2.0
+   },
+   {
+    "code": "E_ILLEGIBLE_RES",
+    "metric": 6.0,
+    "name": "stroke_768",
+    "obj_id": 16,
+    "passed": true,
+    "threshold": 2.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 82.42948572113143,
+    "name": "crossing_angle",
+    "obj_id": 15,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 82.42948572113143,
+    "name": "crossing_angle",
+    "obj_id": 15,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_CROSSING_SPACING",
+    "metric": 109.61017305526666,
+    "name": "crossing_spacing",
+    "obj_id": 15,
+    "passed": true,
+    "threshold": 32.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 82.42948572113143,
+    "name": "crossing_angle",
+    "obj_id": 16,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 82.42948572113143,
+    "name": "crossing_angle",
+    "obj_id": 16,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_CROSSING_SPACING",
+    "metric": 108.43860018001283,
+    "name": "crossing_spacing",
+    "obj_id": 16,
+    "passed": true,
+    "threshold": 32.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 8.0,
+    "name": "terminal_clearance",
+    "obj_id": 15,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 8.0,
+    "name": "terminal_clearance",
+    "obj_id": 16,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 18.0,
+    "name": "terminal_clearance",
+    "obj_id": 15,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 18.0,
+    "name": "terminal_clearance",
+    "obj_id": 16,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 8,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 9,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 11,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 12,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 13,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 14,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 17,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 18,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.9583333333333334,
+    "name": "oracle_path",
+    "obj_id": 15,
+    "passed": true,
+    "threshold": 0.7
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.96875,
+    "name": "oracle_path",
+    "obj_id": 16,
+    "passed": true,
+    "threshold": 0.7
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.5771940794652343,
+    "name": "oracle_crossing",
+    "obj_id": 15,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.5657235520387285,
+    "name": "oracle_crossing",
+    "obj_id": 15,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.6587093811790128,
+    "name": "oracle_object",
+    "obj_id": 8,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.6655276582241566,
+    "name": "oracle_object",
+    "obj_id": 9,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.47021088698165436,
+    "name": "oracle_object",
+    "obj_id": 11,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.4834219740719341,
+    "name": "oracle_object",
+    "obj_id": 12,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.6597168665558885,
+    "name": "oracle_object",
+    "obj_id": 13,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.664812960150966,
+    "name": "oracle_object",
+    "obj_id": 14,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.5770827061837336,
+    "name": "oracle_object",
+    "obj_id": 17,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.5640841330970563,
+    "name": "oracle_object",
+    "obj_id": 18,
+    "passed": true,
+    "threshold": 0.08
+   }
+  ],
+  "claims_checked": 8,
+  "claims_failed": 0,
+  "codes": [],
+  "d1": {
+   "canonical": "40",
+   "tolerance": 0.0,
+   "type": "float",
+   "value": 40.0
+  },
+  "d2": null,
+  "d3": {
+   "canonical": "40",
+   "tolerance": 2.5,
+   "type": "float",
+   "value": 40.0
+  },
+  "kernel_sha256": "f9b569f985e4a59403864064adc90d4931734e9bd0916bfcaffeb7545e17d89c",
+  "kernel_version": "1.0.0",
+  "ocr_engine": "rapidocr",
+  "steps": [
+   {
+    "codes": [],
+    "evidence": {
+     "end_terminal": "meterboard/terminal:port_g2",
+     "ocr_text": "M2",
+     "path_px": 8023
+    },
+    "inputs": [
+     "meterboard/terminal:start_Y"
+    ],
+    "op": "TRACE",
+    "output": "M2",
+    "step_id": "s0"
+   },
+   {
+    "codes": [],
+    "evidence": {
+     "port": "meterboard/terminal:port_g2"
+    },
+    "inputs": [
+     "M2"
+    ],
+    "op": "GAUGE_OF",
+    "output": "meterboard/display:g2",
+    "step_id": "s1"
+   },
+   {
+    "codes": [],
+    "evidence": {
+     "glass": 0.10423529411764704,
+     "hi": 50.0,
+     "lit": [
+      "m",
+      "m",
+      "m",
+      "m",
+      "m",
+      "m",
+      "m",
+      "m",
+      "",
+      ""
+     ],
+     "lit_cells": 8,
+     "lo": 0.0
+    },
+    "inputs": [
+     "meterboard/display:g2"
+    ],
+    "op": "READ",
+    "output": [
+     40.0,
+     2.5
+    ],
+    "step_id": "s2"
+   }
+  ],
+  "verdict": "CERTIFIED"
+ },
+ "family": "P1_READ_TRACE",
+ "files": {
+  "beauty.png": "14dbfe5018d0499d04d1cbaff092ee827b186c29bd8906943803ce1ebf6634d9",
+  "claims.json": "834153e131d59dbce4e4ee5d4bfbde13c4440ca4f0eeb2d3f6b69111d7c5157e",
+  "id_buffer.png": "de938a3147b1d18efb85f44a464d38ac35b2e48cf2de5957dc2f37e804930bb0",
+  "manifest.json": "5334e9f9a87989b5e775a0cf36c5bf1504c13950ab4020212aad2cdfc14f164c",
+  "masks/obj_00001.png": "a88b9e24e74c8ce98fbffc29e69d14bd4af26977832d5a58811635466ec6e1ab",
+  "masks/obj_00002.png": "ad37035ca69718201751bde3c326b424a8867abf3ec6bf0cfc66c62ad887363d",
+  "masks/obj_00003.png": "923490b307953fca3d100c6e9c9c4a10dca125799b26e59bd8b2393a32a8b250",
+  "masks/obj_00004.png": "526dbb84ed9378000c07b41ad6bcea4874519d296be18b8806ae82da8a143036",
+  "masks/obj_00005.png": "c607fdbe7dc75470acf1cc5eb32cef407065250f76bff458b89a9d4cb09be887",
+  "masks/obj_00006.png": "543e85ccbf51cafef6015c73f7fd9ec8c732e8e97af9e83ffe3a7a42fab0ee95",
+  "masks/obj_00007.png": "ca7a958ccc6e298e78c57017b72b29a740930939efde3526872334587e3aa3bd",
+  "masks/obj_00008.png": "efe53945c9230fb315a8045370eea07cf7b498999079efdffeffd771fbbdeba3",
+  "masks/obj_00009.png": "2419b310959839d1a885c6f68d7fc11bb4705c3a5a0b9fc3c262e5fddca40eeb",
+  "masks/obj_00010.png": "c784a4849c7df84ea9418763c8f2bbf822b2ef239e70d29aaee1a09107bd22dd",
+  "masks/obj_00011.png": "6eb81b20fdc1a17ff02f0cb15538c08fb84ea43823ee39e706bdfb3175aa324e",
+  "masks/obj_00012.png": "7773bfbe8f920a101a54483da1a992d3461cca1a8d3753168f87366bf6ed50a4",
+  "masks/obj_00013.png": "2f54e7dcf2ff7669d436efa953755954f43ef2c9b02130fc808189608561af05",
+  "masks/obj_00014.png": "a9e993f0494078a7b6e902db5b84f36fa8a814914cc6c68e2f041c3f43a4b24f",
+  "masks/obj_00015.png": "7519436883d8fae101115497cabeb21f03cbe8d10372ba654ffcd0fa23af5ab4",
+  "masks/obj_00016.png": "6e4fc701e1f31a54758fcaeb371959315d85f44da97b7fee0dea7209934550df",
+  "masks/obj_00017.png": "0d660c69dc6b0dbac71112cc03ed86c1f1690adebf1fbdde4126e6a396253802",
+  "masks/obj_00018.png": "a17b158404941b8bc9ef8b6b8f9674097b53fcdc8d5dc56da5bedc52e64d2e05"
+ },
+ "freshness_receipt_id": "108b7b38564e3386eb61389cbafbc7d12bad218d97a004e802df7d2012fd2ca5",
+ "plugin": "meterboard",
+ "question": {
+  "answer_type": "float",
+  "difficulty": {
+   "n_digital": 2.0,
+   "n_gauges": 2.0,
+   "n_strands": 2.0
+  },
+  "difficulty_spec": {
+   "color_regime": "unique",
+   "dpi_scale": null,
+   "jitter_px": null,
+   "noise": null,
+   "occlusion_level": 0.0,
+   "realism": 0.0,
+   "reasoning_load": 0.2,
+   "stroke_px": null,
+   "visual_stress": 0.0
+  },
+  "family": "P1_READ_TRACE",
+  "options": null,
+  "premise": null,
+  "program_id": "meterboard/P1_READ_TRACE/4bfa001945d43195",
+  "steps": [
+   {
+    "args": [
+     "meterboard/terminal:start_Y"
+    ],
+    "op": "TRACE",
+    "step_id": "s0"
+   },
+   {
+    "args": [
+     "$s0"
+    ],
+    "op": "GAUGE_OF",
+    "step_id": "s1"
+   },
+   {
+    "args": [
+     "$s1"
+    ],
+    "op": "READ",
+    "step_id": "s2"
+   }
+  ],
+  "text": "This control board has lettered feeder cables that run through a tangle to power meters: analogue dials, 7-segment LCDs and LED bar meters. Follow the cable from feeder Y to the meter it is plugged into. What does that meter read, in the unit printed beside it? (On an LED bar, each lit segment is one equal step from the left end value toward the right end value.)\nEnd your reply with a final line of the form 'ANSWER: <number>'."
+ },
+ "scene_id": "fd9f1dda39bca78ef4c4617738cb9a0cd2a29ec21e0e61d257817e68a408a9dd",
+ "schema_version": "1.1.0",
+ "seed_path": "s:studio/s:meterboard/s:P1_READ_TRACE/i:0/s:scene",
+ "split": "dev",
+ "twins": {
+  "base_id": null,
+  "causal_id": null,
+  "edit": null,
+  "nuisance_id": null,
+  "pixel_diff_frac": null,
+  "role": "base"
+ }
+}

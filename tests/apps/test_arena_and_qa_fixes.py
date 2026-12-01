@@ -38,7 +38,7 @@ def test_model_arena_opens_offline_with_sessions_rail(monkeypatch, tmp_path: Pat
     app.switch_page("app_pages/arena.py").run()
     assert not app.exception, app.exception
     assert app.session_state["arena_home_view"] == "Showcase · 531-Call Audit"
-    assert [b.label for b in app.sidebar.button][0] == "v2 4-domain live audit"
+    assert [b.label for b in app.sidebar.button][0] == "v2 4-domain live audit · Nov 27"
     assert any("No saved sessions yet" in c.value for c in app.sidebar.caption)
     app.button_group(key="arena_home_view").set_value("New Session").run()
     assert not app.exception, app.exception

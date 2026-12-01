@@ -330,7 +330,7 @@ def test_per_session_isolation_working_set_and_arena(
         ws_b = W.WorkingSet()
         assert ws_b.root == demo / "s_22222222" / "studio" / "working_set"
         ws_b.ensure()
-        assert ws_b.qa() == {"unreviewed": 4, "approved": 0, "flagged": 0}
+        assert ws_b.qa() == {"unreviewed": 6, "approved": 0, "flagged": 0}
         assert all(row["tags"] == [] for row in ws_b.table())
         assert storage.Workspace().entries() == []
 

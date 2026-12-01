@@ -115,6 +115,18 @@ def difficulty_scores(
     elif plugin == "panel":
         load = (float(payload.get("k", 2)) - 2) / 2
         how = f"{payload.get('k')} gauges, {payload.get('n')} cables"
+    elif plugin == "pcb":
+        load = (float(payload.get("n", 5)) - 5) / 7
+        how = f"{payload.get('n')} traces"
+    elif plugin == "meterboard":
+        insts = [i for i in payload.get("instruments") or [] if isinstance(i, dict)]
+        kinds = {str(i.get("kind")) for i in insts}
+        units = {str(i.get("unit")) for i in insts if i.get("kind") != "dial"}
+        load = (float(payload.get("k", 2)) - 2) / 2 * 0.6
+        load += max(len(kinds) - 1, 0) / 2 * 0.2 + max(len(units) - 1, 0) / 2 * 0.2
+        nk, nu = len(kinds) or 1, len(units) or 1
+        how = (f"{payload.get('k')} meters of {nk} kind{'s' * (nk > 1)}, "
+               f"{nu} unit{'s' * (nu > 1)}")  # fmt: skip
     else:
         scale = str(params.get("scale", ""))
         load = 0.5 if scale == "offset" else 0.25
@@ -123,7 +135,7 @@ def difficulty_scores(
     parts = [float(surface.get("grain", 0.0)) / 6.0, float(surface.get("noise", 0.0))]
     parts.append((1.0 - float(surface.get("dpi_scale", 1.0))) * 2.0)
     stress = 0.5 * min(parts[0], 1.0) + parts[1] * 0.5 + parts[2] * 0.5
-    if plugin in ("tangle", "rack_patch"):
+    if plugin in ("tangle", "rack_patch", "pcb"):
         stress += (11.0 - float(payload.get("stroke", 9.0))) / 8.0 * 0.5
     reasoning = spec.get("reasoning_load")
     visual = spec.get("visual_stress")

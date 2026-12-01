@@ -25,16 +25,18 @@ from typing import Any
 
 from PIL import Image
 
-from knotwork.diversity import rebuild_scene
-from knotwork.knotcore.contracts import QuestionProgram, SceneIR
+from knotwork.diversity import parse_path, rebuild_scene
+from knotwork.knotcore.contracts import DifficultySpec, QuestionProgram, SceneIR
 from knotwork.knotcore.grading import committed_answers
-from knotwork.knotcore.seeds import SeedTree
+from knotwork.knotcore.seeds import SeedTree, json_digest
 from knotwork.pipeline import text_ir
 from knotwork.pipeline.certify import run_candidate
 from knotwork.pipeline.generate import load_profile
 from knotwork.pipeline.io import append_jsonl, read_json, write_json
 from knotwork.plugins.gauge.plugin import BEZELS, FACES, TINTS
 from knotwork.plugins.payloads import validate_payload
+from knotwork.plugins.pcb.plugin import BOARDS as PCB_BOARDS
+from knotwork.plugins.pcb.plugin import FINISHES as PCB_FINISHES
 from knotwork.plugins.registry import get_plugin
 from knotwork.plugins.tangle import braid, geom
 from knotwork.plugins.tangle.plugin import MONO, PALETTE, lay_of
@@ -126,6 +128,31 @@ def index_bundles(data: Path) -> dict[str, Path]:
     return out
 
 
+def studio_scene(
+    bundle: Path, root: Path, task: dict[str, Any], profile: dict[str, Any]
+) -> SceneIR:
+    """Re-sample a Studio-made bundle (a Working Set item, no freshness receipt) from the seed and
+    dials its `index.jsonl` row records; checked against the bundle's scene_id like a dataset one."""
+    bid = str(task["bundle_id"])
+    for parent in [bundle, *bundle.parents]:
+        index = parent / "index.jsonl"
+        if index.is_file():
+            rows = [json.loads(x) for x in index.read_text(encoding="utf-8").splitlines() if x]
+            row = next((r for r in rows if r.get("bundle_id") == bid), None)
+            if row is not None and row.get("seed") is not None:
+                spec = row.get("difficulty")
+                at = SeedTree(int(row["seed"]), parse_path(str(task["seed_path"])))
+                prof = dict(profile, _family=task["family"])
+                dials = DifficultySpec.model_validate(spec) if spec else None
+                scene = get_plugin(str(task["plugin"])).sample_scene(at, prof, dials)
+                if json_digest(scene.model_dump(mode="json")) != task["scene_id"]:
+                    raise ValueError("the Working Set row does not record the dials this item used")
+                return scene
+        if parent == root:
+            break
+    raise ValueError("no dataset directory (index.jsonl + receipt) holds this bundle")
+
+
 def dataset_of(bundle: Path, root: Path) -> Path | None:
     for parent in [bundle, *bundle.parents]:
         if (parent / "freshness_receipt.json").is_file() and (parent / "index.jsonl").is_file():
@@ -146,10 +173,13 @@ def perceptual_clean(plugin: str, pay: dict[str, Any]) -> None:
     pay["relief"] = []
     for s in _surfaces(pay):
         s.update(light=0.0, grain=0.0, brush=0.0, smudges=0, dust=0, noise=0.0, dpi_scale=1.0)
+    board = list(pay["render"]["background_rgb"])
     pay["render"]["background_rgb"] = list(PLAIN_BACKGROUND)
     if plugin == "gauge":
         pay["stem"] = pay["plate"] = None
         return
+    if plugin == "pcb":  # bare board, same solder mask: tinned copper vanishes on plain paper
+        pay["render"]["background_rgb"] = board
     pay["style"] = "flat"
     if pay["color_regime"] == "mono":
         pay["colors"] = [[20, 20, 20] for _ in pay["colors"]]
@@ -162,7 +192,8 @@ def perceptual_clean(plugin: str, pay: dict[str, Any]) -> None:
 
 def palette_swap(plugin: str, pay: dict[str, Any]) -> None:
     """Rotate the cable palette (distinct colours stay distinct); a gauge has no semantic cable
-    colour, so its housing, bezel and face tones rotate instead and the zone colours stay."""
+    colour, so its housing, bezel and face tones rotate instead and the zone colours stay. A PCB
+    swaps copper finishes and solder-mask colour, the only colours a board has."""
     if plugin == "gauge":
         d = pay["dial"]
         for target, key, options in ((d, "bezel_rgb", BEZELS), (d, "face_rgb", FACES),
@@ -170,6 +201,19 @@ def palette_swap(plugin: str, pay: dict[str, Any]) -> None:
             tones = [list(t) for t in options]
             at = tones.index(target[key]) if target[key] in tones else -1
             target[key] = tones[(at + 1) % len(tones)]
+        return
+    if plugin == "pcb":  # swap each trace's copper finish and move to the next board colour
+        tinned, gold = (list(hex_rgb(PCB_FINISHES[k])) for k in ("tinned", "gold"))
+        pay["colors"] = [gold if list(c) == tinned else tinned for c in pay["colors"]]
+        if pay.get("finish") in PCB_FINISHES:
+            pay["finish"] = "gold" if pay["finish"] == "tinned" else "tinned"
+        boards = [list(b) for b in PCB_BOARDS]
+        at = (
+            boards.index(pay["render"]["background_rgb"])
+            if pay["render"]["background_rgb"] in boards
+            else -1
+        )
+        pay["render"]["background_rgb"] = boards[(at + 1) % len(boards)]
         return
     wheel = [list(hex_rgb(h)) for h in PALETTE]
     mono = list(hex_rgb(MONO))
@@ -309,6 +353,11 @@ def build_suite(
             scene = rebuild_scene(ds, task, profile)
         except (ValueError, KeyError, RuntimeError, OSError) as exc:
             why = f"the scene cannot be re-sampled by this version: {str(exc)[:160]}"
+    elif str(task.get("seed_path", "")).startswith("s:studio/"):
+        try:
+            scene = studio_scene(bundle, data, task, profile)
+        except (ValueError, KeyError, RuntimeError, OSError) as exc:
+            why = f"this Studio item cannot be re-sampled: {str(exc)[:160]}"
     for kind in VISUAL:
         if scene is None:
             suite["twins"][kind] = {"status": "unavailable", "reason": why}

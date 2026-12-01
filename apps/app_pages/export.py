@@ -9,6 +9,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from knotwork.arena.schemas import domain_label
 from knotwork.export.manifest import check_manifest
 from knotwork.export.run import run_export
 from knotwork.freshness import lineage
@@ -63,7 +64,7 @@ def _export(dataset: Path, formats: list[str], out: Path, shard: float, limit: i
 # ------------------------------------------------------------------ right column
 def _ws_table(dataset: Path) -> None:
     """Every Working Set item with its domain, certified answer, QA status and tags."""
-    rows = [{"Domain": r["domain"].replace("_", " ").title(),
+    rows = [{"Domain": domain_label(r["domain"]),
              "Certified answer": r["answer"], "QA status": QA_LABELS[r["status"]],
              "Tags": r["tags"], "Bundle": r["bundle_id"]}
             for r in working_set.WorkingSet(dataset).table()]  # fmt: skip

@@ -11,7 +11,7 @@ import pandas as pd
 import streamlit as st
 
 from knotwork.arena import storage
-from knotwork.arena.schemas import ItemRecord, SessionConfig
+from knotwork.arena.schemas import ItemRecord, SessionConfig, domain_label
 from knotwork.posttrain import curriculum, vcot
 from knotwork.posttrain.reward import is_full_image, parse_boxes, score_rollout
 from knotwork.studio import demo_guard, factory, guide, review
@@ -127,7 +127,7 @@ def reward_sandbox(items: list[ItemRecord], data: Path, key: str,
 
 def _item_label(i: ItemRecord) -> str:
     if i.preset == "Studio batch":
-        return f"{i.domain.replace('_', ' ').title()} · {i.family} · truth {i.truth} · {i.bundle_id[-6:]}"
+        return f"{domain_label(i.domain)} · {i.family} · truth {i.truth} · {i.bundle_id[-6:]}"
     return f"{i.block_id} #{i.item_index:03d} · {i.family} · truth {i.truth}"
 
 

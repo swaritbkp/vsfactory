@@ -1,6 +1,8 @@
 # Verification ledger
 
-This ledger records what has been checked on `main`, how, when, and what remains open. Phase gates
+This ledger records what has been checked on `main`, how, when, and what remains open. Section 8c
+records the checks on branch `Enhance` (2026-12-01), which is not merged yet; earlier rows are kept
+as recorded. Phase gates
 are run with `uv run python scripts/verify_phase.py --phase N` and write their reports to
 `artifacts/gates/phase<N>.json`. `artifacts/` is not committed, so this page records the results.
 Every row gives the command or test that reproduces it.
@@ -149,6 +151,24 @@ scanned for secret-shaped values), `posttrain_summary.json` and `verification_lo
 | `KNOTWORK_PUBLIC_DEMO=1` hardening: Offline Mock only, campaign import hidden, external plugins not loaded | `tests/apps/test_demo_guard.py` (11 tests) |
 
 The full command log is [`docs/evidence/v2_live_audit/verification_log.txt`](docs/evidence/v2_live_audit/verification_log.txt).
+
+## 8c. Branch `Enhance` (2026-12-01, not yet merged to `main`)
+
+Kernel `f9b569f985e4…` (15 modules, 1,254 executable / 1,705 total LOC, TCB audit 0 violations).
+What changed is in [`docs/REVIEW_ENHANCE.md`](docs/REVIEW_ENHANCE.md); the full test report is
+[`model_tests/test_2026-12-01_0140IST.md`](model_tests/test_2026-12-01_0140IST.md).
+
+| Check | Result | Reproduce |
+|---|---|---|
+| Format, lint, types, import contracts | ruff check and format clean; mypy clean on 139 files; 3 / 3 contracts kept | `uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run lint-imports` |
+| Full offline suite | **715 passed, 1 skipped** (716 collected: `tier0` 186, `tier1` 425, `tier2` 105) in 15 min with `-n 4`. The skip is a network-guard test that needs an address family this host lacks. Was 691 passed before the UI work and 563 at the v2 lock. | `uv run pytest -n 4 -q` |
+| New tests for this commit | 22: Arena domains, timing and a mock `meterboard` + `pcb` campaign (`tests/arena/test_six_domains.py`); holdouts, difficulty read-outs, PCB twins and Working Set twins (`tests/pipeline/test_studio_twins.py`); Studio, Forensics and Arena pages under `AppTest` (`tests/apps/test_six_domain_pages.py`) | the three files |
+| Fault-injection matrix on fresh seeds | **256 / 256 caught** over M1–M16 (4 injections × 4 seeds never used before); 2 / 256 clean controls quarantined, safe-side | `uv run knot mutate --fault all --n 4 --seed 20261130` and the other seeds in the report |
+| Certification rate | **384 / 385** candidates certified; `meterboard` and `pcb` 64 / 64 each | report section 4 |
+| Golden self test | **102 / 102** bundles (18 `tangle`, 12 `gauge`, 36 `panel`, 18 `meterboard`, 18 `pcb`) | `uv run knot selftest` |
+| Working Set counterfactual twins | Every starter domain gets at least 2 certified visual twins and a scene-based text twin; PCB palette swap and perceptual clean certify. Before this commit every Working Set item got 0 usable twins (also on `main`). | `test_every_starter_domain_gets_certified_twins` |
+| Claude model test (read-only Arena view) | Opus 5.5 76 / 96, Sonnet 5.5 52 / 96, Haiku 5.5 42 / 96 first try; uniform guessing 24.4 % | `test_claude_test_panel_reads_the_committed_run` |
+| Visual check in a browser | **Not done here**: the build machine cannot download a browser. Pages are checked under `AppTest`; the owner records the demo video on a laptop. | `uv run streamlit run apps/inspector.py` |
 
 ## 9. Open items
 

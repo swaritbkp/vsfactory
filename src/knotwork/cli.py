@@ -431,8 +431,8 @@ def serve_verifier(host: str, port: int) -> None:
 
 
 @cli.command(name="bench-throughput")
-@click.option("--domain", type=click.Choice(["rack_patch", "tangle", "gauge", "panel"]),
-              default="rack_patch", show_default=True)  # fmt: skip
+@click.option("--domain", type=click.Choice(["rack_patch", "tangle", "gauge", "panel", "meterboard",
+                                            "pcb"]), default="rack_patch", show_default=True)  # fmt: skip
 @click.option("--n", "n", type=click.IntRange(min=1), default=4, show_default=True)
 @click.option("--preset", type=click.Choice(["Clean", "Hard logic", "High stress", "CVD"]),
               default="Clean", show_default=True)  # fmt: skip

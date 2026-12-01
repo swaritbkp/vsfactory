@@ -2,7 +2,7 @@
 
     uv run python scripts/build_starter_set.py
 
-One certified item per built-in domain (tangle, gauge, panel, rack_patch), rendered on the Clean
+One certified item per built-in domain (tangle, gauge, panel, rack_patch, meterboard, pcb), rendered on the Clean
 preset so the PNGs stay small, each certified by the live kernel. The Studio copies this folder on
 a cold start instead of rendering, which keeps the first page load fast; `tests/studio/
 test_working_set.py` re-certifies every bundle so the committed copy cannot drift from the kernel.
@@ -26,6 +26,8 @@ ITEMS = (
     ("gauge", "G1_READ", 11),
     ("panel", "P1_READ_TRACE", 11),
     ("rack_patch", "T1_TRACE", 11),
+    ("meterboard", "P1_READ_TRACE", 11),
+    ("pcb", "T1_TRACE", 11),
 )
 CLEAN = {"reasoning_load": 0.2, "visual_stress": 0.0, "occlusion_level": 0.0, "realism": 0.0,
          "color_regime": "unique"}  # fmt: skip
@@ -42,7 +44,8 @@ def build(out: Path = working_set.STARTER) -> Path:
         attempts += made.attempts
         bid = made.task["bundle_id"]
         shutil.copytree(made.candidate.dir, stage / "set" / working_set.BUNDLES / bid)
-        row = working_set.index_row(made.task, "starter", seed)
+        dials = made.candidate.scene.payload.get("difficulty_spec")
+        row = working_set.index_row(made.task, "starter", seed, dials)
         row["added_utc"] = ""
         rows.append(row)
     meta = {"label": "Starter Working Set", "candidates": attempts, "certified": len(rows),
