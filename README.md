@@ -12,6 +12,9 @@ a reward verifier. All of it runs offline.
 **Live sandbox:** [https://knotwork-demo-y5i4boaq7q-el.a.run.app/](https://knotwork-demo-y5i4boaq7q-el.a.run.app/) runs the Studio in locked Offline-Mock demo mode (`KNOTWORK_PUBLIC_DEMO=1`, `KNOTWORK_NETWORK=deny`, `max-instances=2`, GCP budget alert configured). `KNOTWORK_DEMO_ALLOW_BYOK` stays off through judging, so the public demo makes no live model calls. See
 [`docs/DEPLOY_CLOUD_RUN.md`](docs/DEPLOY_CLOUD_RUN.md).
 
+**New here?** Start with [`ERIC.md`](ERIC.md), the step-by-step user guide. It follows one loop you
+can recall without the page: **E**quip, **R**ender, **I**nspect, **C**onsume.
+
 [![ci](https://github.com/swaritbkp/vsfactory/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/swaritbkp/vsfactory/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.11%20%7C%203.12-3776AB)
 ![env](https://img.shields.io/badge/env-uv%20--locked-6E40C9)
@@ -20,8 +23,8 @@ a reward verifier. All of it runs offline.
 
 | Measure | Value | Source |
 |---|---|---|
-| Task domains | 4: `rack_patch`, `tangle`, `gauge`, `panel` | `src/knotwork/plugins/` |
-| Question families | 11 | `knotcore.contracts.Family` |
+| Task domains | 6: `rack_patch`, `tangle`, `gauge`, `panel`, `meterboard`, `pcb` | `src/knotwork/plugins/` |
+| Question families | 12 | `knotcore.contracts.Family` |
 | Trusted kernel (`knotcore`) | 14 modules; 1,153 executable / 1,576 total LOC; TCB audit 0 violations | `kernel_audit.loc_report`, `tcb_report` |
 | Import contracts | 3 / 3 kept (2 isolate `knotcore`, 1 keeps `tangle` and `gauge` independent) | `uv run lint-imports` |
 | Fault-injection matrix | 64 / 64 injected faults caught with the expected code; 1 / 64 clean controls rejected | `knot mutate --fault all --n 4` |
@@ -535,6 +538,8 @@ uv run knot selftest                          # golden end-to-end: 66 bundles re
 uv run streamlit run apps/inspector.py        # the Studio at http://localhost:8501
 ```
 
+For a guided walk through every command with real outputs, see [`ERIC.md`](ERIC.md).
+
 A typical offline pipeline:
 
 ```bash
@@ -551,10 +556,10 @@ None needs a network connection except where noted.
 
 | Command | Purpose |
 |---|---|
-| `knot generate` | Generate certified bundles for `tangle`, `gauge` or `panel` (`--split`, `--twins`, `--holdout-family`, `--holdout-param`, difficulty knobs, `--workers`). `rack_patch` is generated through the Studio, Arena campaigns and `bench-throughput`. |
+| `knot generate` | Generate certified bundles for any of the six plugins: `tangle`, `gauge`, `panel`, `rack_patch`, `meterboard`, `pcb` (`--split`, `--twins`, `--holdout-family`, `--holdout-param`, difficulty knobs, `--workers`) |
 | `knot verify PATH` | File-only re-verification of a bundle or dataset |
 | `knot selftest` | Golden end-to-end test; `--seeds-only` runs the seed known-answer vector |
-| `knot mutate` | Fault-injection matrix (`--fault M1..M14\|all --n 4`) |
+| `knot mutate` | Fault-injection matrix (`--fault M1..M16\|all --n 4`) |
 | `knot counterfactual` | Certified diagnostic twin suites for failed items |
 | `knot diversity` | Vendi score against a recolour-only baseline |
 | `knot probe` | Shortcut probes (position, colour, GBDT image statistics, text-only), answer balance, near-duplicates |
@@ -731,6 +736,7 @@ implemented on `main` today.
 
 | File | Contents |
 |---|---|
+| [`ERIC.md`](ERIC.md) | User guide: install, generate, inspect and use certified data, with real outputs, recipes, error codes and troubleshooting |
 | [`VERIFICATION.md`](VERIFICATION.md) | Verification ledger: kernel invariants, fault proofs, goldens, CI, gate records, live-run accounting, reproduction commands |
 | [`DATA_CARD.md`](DATA_CARD.md) | Dataset card: domains, families, formats, post-training schemas, provenance, limitations, license |
 | [`BLOCKERS.md`](BLOCKERS.md) | Open-item register with status, root cause and impact |
