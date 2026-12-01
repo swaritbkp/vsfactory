@@ -66,3 +66,43 @@ def test_trials_file_skips_correct_rows(tmp_path: Path) -> None:
     )
     (only,) = cf.load_failures(f)
     assert only.bundle_id == "kw-00000000000000000001" and only.replies == {"a": "3"}
+
+
+def _sampled(name: str, family: Family, seed: int) -> tuple[Any, Any]:
+    plugin = get_plugin(name)
+    at = SeedTree(seed).child(name, "cf")
+    scene = plugin.sample_scene(at, dict(PROFILE, _family=family.value))
+    return scene, plugin.questions(scene, at.child("q"), family)
+
+
+def test_meterboard_and_pcb_step_down_twins_certify(tmp_path: Path) -> None:
+    """The meterboard is a panel and the PCB a tangle: each step-down twin is rewired the same way
+    and must re-certify instead of crashing on a payload shape it does not have."""
+    for name, family in (("meterboard", Family.P1_READ_TRACE), ("pcb", Family.T1_TRACE)):
+        scene, question = _sampled(name, family, 3)
+        twin = cf.build_visual_twin(
+            "reasoning_step_down", scene, question, tmp_path / name, PROFILE
+        )
+        assert twin["status"] == "certified", (name, twin["codes"])
+        assert "removed_crossing" in twin
+
+
+def test_text_twin_describes_each_meter_kind() -> None:
+    """A meterboard's text twin says what each meter is (dial, 7-segment LCD or LED bar) and shows
+    the reading of that instrument, never a dial that is not on the board."""
+    seen: set[str] = set()
+    for seed in range(12):
+        scene, question = _sampled("meterboard", Family.P1_READ_TRACE, seed)
+        text = text_ir.from_scene(scene, question.text)
+        for i, inst in enumerate(scene.payload["instruments"]):
+            block = text.split(f"Gauge G{i + 1}:", 1)[1].split("\n\n", 1)[0]
+            seen.add(inst["kind"])
+            if inst["kind"] == "seg7":
+                assert "7-segment LCD" in block and "needle" not in block
+            elif inst["kind"] == "bar":
+                assert f"{int(inst['lit'])} segments lit" in block and "needle" not in block
+            else:
+                assert "analogue dial" in block
+    assert seen == {"dial", "seg7", "bar"}
+    pcb, question = _sampled("pcb", Family.T1_TRACE, 3)
+    assert "Right ends" in text_ir.from_scene(pcb, question.text)

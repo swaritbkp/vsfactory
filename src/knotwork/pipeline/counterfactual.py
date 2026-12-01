@@ -48,8 +48,10 @@ BUNDLE_RE = re.compile(r"kw-[0-9a-f]{20}")
 PLAIN_BACKGROUND = [246, 246, 243]
 THUMB_PX = 480
 PALETTE_SHIFT = 3
-#: braid-word cable plugins (the rack patch bay is a tangle drawn as a rack)
-TANGLES = ("tangle", "rack_patch")
+#: braid-word cable plugins (the rack patch bay and the PCB are tangles drawn as a rack and a board)
+TANGLES = ("tangle", "rack_patch", "pcb")
+#: socket-to-instrument panels (the meterboard is a panel with mixed analogue and digital meters)
+PANELS = ("panel", "meterboard")
 
 
 class Unavailable(RuntimeError):
@@ -203,7 +205,7 @@ def step_down_candidates(plugin: str, pay: dict[str, Any], q: QuestionProgram) -
         pair = {c.a, c.b}
         if not pair & queried or pair <= queried:
             continue
-        if plugin == "panel" and len(pair & sockets) == 1:
+        if plugin in PANELS and len(pair & sockets) == 1:
             continue
         out.append(c.letter)
     if not out:
@@ -237,7 +239,7 @@ def _certify_twin(
 ) -> dict[str, Any]:
     plugin = get_plugin(scene.plugin)
     validate_payload(scene.plugin, scene.payload)
-    if scene.plugin == "panel":
+    if scene.plugin in PANELS:
         question = plugin.twin_question(scene, question)  # type: ignore[attr-defined]
     cand = run_candidate(plugin, scene, question, out, profile)
     codes = [c.value for c in cand.certificate.codes]
@@ -269,7 +271,7 @@ def build_visual_twin(
         trial = copy.deepcopy(base.payload)
         remove_crossing(base.plugin, trial, k)
         try:
-            if base.plugin == "panel":
+            if base.plugin in PANELS:
                 _rewire_panel(trial)
             elif geom.validate(lay_of(trial), trial["n"], float(trial["stroke"])) is not None:
                 continue

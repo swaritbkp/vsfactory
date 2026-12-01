@@ -51,6 +51,21 @@ def _dial(label: str, d: dict[str, Any]) -> list[str]:
     ]
 
 
+def _instrument(label: str, d: dict[str, Any], inst: dict[str, Any]) -> list[str]:
+    """One meter of a panel or meterboard: an analogue dial, a 7-segment LCD or an LED bar."""
+    unit = f" (unit printed beside it: {inst['unit']})" if "unit" in inst else ""
+    if inst["kind"] == "seg7":
+        shown = f"{float(inst['shown']):.{int(inst['places'])}f}"
+        return [f"{label}: a 7-segment LCD{unit} showing {shown}."]
+    if inst["kind"] == "bar":
+        return [
+            f"{label}: an LED bar meter{unit} of {int(inst['cells'])} equal segments from 0 at the "
+            f"left end to {inst['bar_hi']} at the right end, with {int(inst['lit'])} segments lit "
+            "from the left."
+        ]
+    return [f"{label}: an analogue dial{unit}.", *_dial(label, d)] if unit else _dial(label, d)
+
+
 def from_scene(scene: SceneIR, question: str) -> str:
     """Structured description of a sampled scene followed by the question."""
     pay = scene.payload
@@ -59,7 +74,7 @@ def from_scene(scene: SceneIR, question: str) -> str:
         lines += _dial("Gauge", pay["dial"])
     else:
         n = int(pay["n"])
-        if scene.plugin in ("tangle", "rack_patch"):
+        if scene.plugin in ("tangle", "rack_patch", "pcb"):
             starts = ", ".join(f"row {r + 1}: {t}" for r, t in enumerate(pay["start_labels"]))
         else:
             starts = ", ".join(
@@ -71,7 +86,7 @@ def from_scene(scene: SceneIR, question: str) -> str:
             "",
         ]
         lines += ["Along the way, from left to right:", *_rows(n, pay["word"]), ""]
-        if scene.plugin in ("tangle", "rack_patch"):
+        if scene.plugin in ("tangle", "rack_patch", "pcb"):
             ends = ", ".join(f"row {r + 1}: {t}" for r, t in enumerate(pay["end_labels"]))
             lines.append(f"Right ends -- {ends}.")
         else:
@@ -81,8 +96,9 @@ def from_scene(scene: SceneIR, question: str) -> str:
             )
             ordered = "Right ends" if not pay.get("mirror") else "Far ends"
             lines.append(f"{ordered} -- {wiring}.")
-            for i, d in enumerate(pay["dials"]):
-                lines += ["", *_dial(f"Gauge G{i + 1}", d)]
+            insts = pay.get("instruments") or [{"kind": "dial"} for _ in pay["dials"]]
+            for i, (d, inst) in enumerate(zip(pay["dials"], insts, strict=True)):
+                lines += ["", *_instrument(f"Gauge G{i + 1}", d, inst)]
     return "\n".join([*lines, "", question])
 
 
