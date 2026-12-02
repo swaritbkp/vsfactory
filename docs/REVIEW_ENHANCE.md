@@ -93,3 +93,11 @@ not across runs.
   is the owner's call.
 - **Shortcut probes and diversity scores for the new plugins.** Not run yet (`DATA_CARD.md`).
 - **Merge to `main`.** Not done; waiting for the owner's go-ahead after review.
+
+## 6. Compatibility
+
+- **Datasets built before D-51 can't be re-benched or ablated with `Enhance` code.** The run-seeded
+  answer balance (`0c9c857`) changes how a scene is re-sampled from its seed path, so the bench's
+  colour ablation, twins and P5 control, the diversity scores and counterfactual twins refuse a
+  pre-D-51 dataset (`scene of <id> does not reproduce from its seed path`). Regenerate it with
+  `Enhance` code; `knot verify` still works on it. Details in `SPEC.md` D-51 (f).

@@ -1200,7 +1200,15 @@ spec leaves open. Never silently change a threshold.
   whose cable or instrument ranges the plugins cannot draw. (d) An unexpected exception inside one
   plugin attempt quarantines that attempt (`skip`, `error: true`, counted in
   `stats.plugin_errors`) instead of ending the run. (e) The docs name the seed the published pool
-  used (`--seed 101`).
+  used (`--seed 101`). (f) Compatibility: a dataset built before D-51 (for example on `main`
+  `d32caa6`) cannot be re-benched or ablated with D-51 code. Everything that re-renders a variant
+  from a bundle's scene (`diversity.rebuild_scene`: bench colour ablation, twins, the P5 control,
+  diversity scores, counterfactual twins) re-samples it from the dataset's own root seed with the
+  run-seeded offset, which draws a different scene than the pre-D-51 sampler did, so the `scene_id`
+  check refuses it (`scene of <id> does not reproduce from its seed path`). Regenerate such datasets
+  with D-51 code. `knot verify` is unaffected: it re-certifies from the files and runs no plugin
+  code. Found on the old `main` bench fixtures on 2026-12-02 (2 failed, 2 errors in `tests/bench`
+  and `tests/apps/test_report.py`; all pass with the offset switched off).
 * D-52: Enhance puzzle types (branch `Enhance`, owner direction 2026-11-29). `SCHEMA_VERSION`
   1.2.0 (1.0.0 and 1.1.0 bundles still load). (a) `RenderManifest.displays` declares digital
   instruments (`DisplayEntry`): the housing is one `display` object whose mask is the whole
