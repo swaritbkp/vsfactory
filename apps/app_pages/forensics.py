@@ -59,7 +59,8 @@ def _kpis(dataset: Path | None) -> None:
     c.metric("Fault matrix coverage", caught, border=True,
              help=f"{guide.tip('kpi_faults')} {source}")  # fmt: skip
     if cover["caught"] is not None:
-        c.caption("16 fault classes (M1–M16) × 4 injections = 64/64 caught")
+        c.caption(f"{cover['tested']} of {cover['total']} fault classes tested: "
+                  f"{cover['caught_exact']} / {cover['injected']} injections caught with the exact code")  # fmt: skip
 
 
 # ------------------------------------------------------------------ twins

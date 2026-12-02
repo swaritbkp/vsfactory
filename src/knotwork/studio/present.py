@@ -180,34 +180,48 @@ FAULT_SAMPLE = REPO_ROOT / "samples" / "fault_matrix"
 
 
 def fault_coverage(root: Path = REPO_ROOT / "artifacts") -> dict[str, Any]:
-    """Faults caught with their exact code in the newest `knot mutate` report under `root`, else
-    in the committed sample report."""
-    found = _fault_coverage(root)
-    if found["caught"] is None and root != FAULT_SAMPLE and FAULT_SAMPLE.is_dir():
-        return _fault_coverage(FAULT_SAMPLE)
-    return found
+    """Faults caught with their exact code, from the `knot mutate` report that tests the most
+    current fault classes: candidates are every report under `root` plus the committed sample.
 
-
-def _fault_coverage(root: Path) -> dict[str, Any]:
+    Ranking is by fault classes tested, never by faults caught, so a stale report from an older
+    build (say M1-M14) never shadows the full committed sample, while a fresh full local run with a
+    real miss (15 / 16) is shown, not hidden. On a tie the local report wins, newest first."""
+    found = _mutate_reports(root, local=True)
+    if root != FAULT_SAMPLE and FAULT_SAMPLE.is_dir():
+        found += _mutate_reports(FAULT_SAMPLE, local=False)
     total = len(FaultCode)
-    found: list[tuple[float, Path, dict[str, Any]]] = []
+    if not found:
+        return {"caught": None, "total": total, "report": None, "tested": 0, "injected": 0,
+                "caught_exact": 0}  # fmt: skip
+    _, _, _, path, data = max(found, key=lambda f: f[:3] + (str(f[3]),))
+    rows = [data["faults"][code] for code in FaultCode if code in data["faults"]]
+    caught = sum(
+        1 for r in rows if r.get("injected") and r.get("caught_exact") == r.get("injected")
+    )
+    return {
+        "caught": caught,
+        "total": total,
+        "report": path,
+        "tested": len(rows),
+        "injected": sum(int(r.get("injected") or 0) for r in rows),
+        "caught_exact": sum(int(r.get("caught_exact") or 0) for r in rows),
+    }
+
+
+def _mutate_reports(root: Path, *, local: bool) -> list[tuple[int, bool, float, Path, Any]]:
+    """(fault classes tested, is local, mtime, path, report) for each `knot mutate` report."""
+    out: list[tuple[int, bool, float, Path, Any]] = []
     for pattern in ("*mutate*.json", "*/*mutate*.json", "mutate/*.json", "*/mutate/*.json"):
         for path in root.glob(pattern):
             try:
                 data = read_json(path)
             except (OSError, json.JSONDecodeError):
                 continue
-            if isinstance(data, dict) and "faults" in data and "exact_catch_rate" in data:
-                found.append((path.stat().st_mtime, path, data))
-    if not found:
-        return {"caught": None, "total": total, "report": None}
-    _, path, data = max(found, key=lambda f: (f[0], str(f[1])))
-    caught = sum(
-        1
-        for row in data["faults"].values()
-        if row.get("injected") and row.get("caught_exact") == row.get("injected")
-    )
-    return {"caught": caught, "total": total, "report": path}
+            if isinstance(data, dict) and isinstance(data.get("faults"), dict) and "exact_catch_rate" in data:  # fmt: skip
+                tested = sum(1 for code in FaultCode if code in data["faults"])
+                if tested:
+                    out.append((tested, local, path.stat().st_mtime, path, data))
+    return out
 
 
 def grade_twins(suite: dict[str, Any], replies: dict[str, str]) -> dict[str, bool]:

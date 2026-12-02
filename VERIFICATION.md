@@ -14,7 +14,7 @@ Every row gives the command or test that reproduces it.
 | Import isolation | 3 / 3 import-linter contracts kept: `knotcore` imports no other Knotwork package; `knotcore` imports no network, UI, ML-probe or scene-geometry library; `tangle` and `gauge` are mutually independent | `uv run lint-imports` (CI `tier0`); `tests/conformance/test_kernel_isolation.py` |
 | TCB contract (SPEC D-38) | 0 violations: allow-listed imports only, no network / process / dynamic-code modules, no `SceneIR.payload` access | `kernel_audit.tcb_report()`; gate `core.ast_isolation` |
 | Kernel hash | `kernel_sha256 = cc915c558ec021270fb01b0baab9726af53c21735be08512ed06d36bceadf42f` on `main` | `kernel_audit.tcb_report()`; pinned in the golden |
-| Size (telemetry since D-38) | 1,153 executable LOC (excluding `contracts.py`), 1,576 total, across 14 modules. The original 850 / 1,350 budgets are reported, not gated. | `kernel_audit.loc_report()` |
+| Size (telemetry since D-38) | 1,254 executable LOC (excluding `contracts.py`), 1,705 total, across 15 modules on `Enhance` (the display reader added on Dec 1); the v2-lock baseline on `main` is 1,153 / 1,576 across 14 modules. The original 850 / 1,350 budgets are reported, not gated. | `kernel_audit.loc_report()` |
 | Types | `mypy` strict on `knotcore` | `uv run mypy` (CI `tier0`) |
 | Determinism | Seed and content-address known-answer vector | `uv run knot selftest --seeds-only` (CI `tier0`) |
 

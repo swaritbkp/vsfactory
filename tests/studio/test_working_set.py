@@ -161,3 +161,24 @@ def test_fault_coverage_falls_back_to_the_committed_report(tmp_path: Path) -> No
     found = present.fault_coverage(tmp_path / "no_artifacts")
     assert found["caught"] == found["total"] == 16
     assert found["report"] is not None and "samples" in Path(found["report"]).parts
+
+
+def test_fault_coverage_ranks_reports_by_classes_tested_not_by_caught(tmp_path: Path) -> None:
+    """(1) A leftover 14-class `knot mutate` report from before M15 / M16 never shadows the 16-class
+    committed sample; (2) a fresh 16-class local run with a real miss is shown (15 / 16), not hidden
+    behind the sample's 16 / 16."""
+    sample = json.loads((present.FAULT_SAMPLE / "mutate_report.json").read_text(encoding="utf-8"))
+    report = tmp_path / "mutate" / "report.json"
+    report.parent.mkdir()
+    stale = dict(sample, faults={k: v for k, v in sample["faults"].items() if k not in ("M15", "M16")})  # fmt: skip
+    report.write_text(json.dumps(stale), encoding="utf-8")
+    found = present.fault_coverage(tmp_path)
+    assert (found["caught"], found["total"], found["tested"]) == (16, 16, 16)
+    assert "samples" in Path(found["report"]).parts
+    assert found["injected"] == found["caught_exact"] == 64
+    fresh = json.loads(json.dumps(sample))
+    fresh["faults"]["M15"]["caught_exact"] = 3
+    report.write_text(json.dumps(fresh), encoding="utf-8")
+    found = present.fault_coverage(tmp_path)
+    assert (found["caught"], found["total"], found["tested"], found["caught_exact"]) == (15, 16, 16, 63)  # fmt: skip
+    assert Path(found["report"]) == report
