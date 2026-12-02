@@ -17,7 +17,7 @@ documented decision recorded in section 16 (Decision log).
 
 | Term | Meaning |
 |---|---|
-| **Kernel / knotcore** | `src/knotwork/knotcore/` — trusted; ≤ 850 executable LOC (≤ 1350 incl. schemas); reads rasters + JSON only. |
+| **Kernel / knotcore** | `src/knotwork/knotcore/` — trusted; ≤ 850 executable LOC (≤ 1350 incl. schemas) budget, warn-only telemetry since D-38; reads rasters + JSON only. |
 | **Plugin** | Untrusted scene generator/renderer implementing `TaskPlugin` (`tangle`, `gauge`, `panel`). |
 | **Candidate** | One rendered scene + one question before certification. |
 | **Bundle** | A certified candidate on disk (section 3). Identified by `bundle_id = kw-<20 hex>`. |
@@ -91,6 +91,11 @@ scanner in `knotwork.devtools.kernel_audit` (also forbids `importlib.import_modu
 knotcore).
 
 ### 2.2 Kernel LOC budget (two hard caps)
+
+> Since D-38 both caps are warn-only telemetry: `loc_report()`, `test_kernel_isolation.py` and gate
+> `core.loc` report the counts and warn when over, and never fail. The trust boundary is enforced
+> by the TCB contract instead (gate `core.ast_isolation`, `kernel_audit.tcb_report`). The budget
+> text below is the original v1 design, kept as written.
 
 LOC = physical lines carrying a Python token other than COMMENT/NL/NEWLINE/INDENT/DEDENT, excluding
 module/class/function docstrings (`kernel_audit.count_loc_source`). Two caps, both enforced by
@@ -848,7 +853,7 @@ Emitted answer tolerance for floats: `max(d3.tolerance, grade_tolerance_frac × 
 
 ## 14. Gates (mirrors `scripts/verify_phase.py`)
 
-Core (every phase): required paths present (cumulative), knotcore executable LOC ≤ 850 and total ≤ 1350, AST isolation, no kernel
+Core (every phase): required paths present (cumulative), knotcore executable LOC ≤ 850 and total ≤ 1350 (warn-only since D-38), AST isolation, no kernel
 placeholders, `lint-imports` 0 broken, `ruff check` + `ruff format --check`, `mypy` (strict kernel),
 cumulative `pytest` over test dirs of phases ≤ N.
 
