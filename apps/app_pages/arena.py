@@ -20,6 +20,7 @@ from knotwork.arena import (
     catalog,
     claude_tests,
     client,
+    colour_ablation,
     keys,
     planning,
     regression,
@@ -55,7 +56,9 @@ MODES = {label: key for key, label in client.PROVIDERS.items()}
 SOURCES = {"Working Set": "ws", "Generate new blocks": "generate",
            "Existing dataset folder": "reuse"}  # fmt: skip
 CLAUDE_VIEW = "Claude Test · Dec 1"
-HOME_VIEWS = ("Showcase · 531-Call Audit", CLAUDE_VIEW, "New Session", "Reward Verifier Sandbox")
+ABLATION_VIEW = "Colour Ablation · v1"
+HOME_VIEWS = ("Showcase · 531-Call Audit", CLAUDE_VIEW, ABLATION_VIEW, "New Session",
+              "Reward Verifier Sandbox")  # fmt: skip
 FILTERS = ("All", "Running", "Paused", "Done")
 STATE_PILL = {
     "running": ("RUNNING", "blue", ":material/autorenew:"),
@@ -967,6 +970,58 @@ def _claude_test_view(ct: claude_tests.ClaudeTest) -> None:
                            on_click="ignore")  # fmt: skip
 
 
+def _colour_ablation_view(ab: colour_ablation.ColourAblation) -> None:
+    """The v1 live audit's colour ablation, read-only: same scenes, colours taken away."""
+    lead = ab.lead()
+    with st.container(horizontal=True, vertical_alignment="center", gap="small"):
+        st.markdown("### Colour ablation · v1 live audit", width="content")
+        st.badge(f"{ab.pairs} matched pairs per model · read-only", color="violet",
+                 icon=":material/lock:")  # fmt: skip
+        st.badge("Live · OpenRouter", color="gray", icon=":material/cloud:")
+        st.badge("Tangle · trace the cable", color="gray", icon=":material/cable:")
+    st.caption(f"The same {ab.pairs} tangle scenes, asked twice: once with every cable a distinct "
+               "colour, once with every cable the same colour. Braid, geometry and question are "
+               "identical; only the colours change. A model that follows the cable scores about "
+               "the same on both. From the v1 Phase 5 live run (committed "
+               f"{colour_ablation.COMMITTED}), with different items and settings from the Nov 27 "
+               "audit and the Dec 1 Claude test, so compare models within this test only. "
+               f"Recomputed from the per-trial records in `{relative(ab.folder)}`; nothing here "
+               "calls the network.")  # fmt: skip
+    for column, m in zip(st.columns(len(ab.models)), ab.models, strict=True):
+        column.metric(m.name, f"{m.acc_unique:.1%} → {m.acc_mono:.1%}",
+                      f"−{m.drop_pp:.1f} pp · McNemar p = {colour_ablation.format_p(m.p_value)}",
+                      delta_color="off", delta_arrow="off", border=True,
+                      help=guide.tip("ab_metric"))  # fmt: skip
+    st.markdown(f"**{lead.name} traced {lead.acc_unique:.1%} of cables with distinct colours and "
+                f"{lead.acc_mono:.1%} with one colour**, below the {ab.chance_mono:.0%} a random "
+                f"guess gets. On {lead.only_unique} of {lead.pairs} scenes it was right only while "
+                f"the colours differed, and on {lead.only_mono} only once they matched (exact "
+                f"McNemar p = {colour_ablation.format_p(lead.p_value)}). It was following colour, "
+                "not the cable.")  # fmt: skip
+    if colour_ablation.FIGURE.is_file():
+        st.image(str(colour_ablation.FIGURE), width="stretch",
+                 alt="Tracing accuracy with distinct vs identical cable colours, per model")  # fmt: skip
+    pct = st.column_config.NumberColumn(format="%.1f%%")
+    st.dataframe(pd.DataFrame(ab.rows()), hide_index=True, width="stretch", key="ab_table",
+                 column_config={"Distinct colours": pct, "One colour": pct,
+                                "Drop (pp)": st.column_config.NumberColumn(format="%.1f"),
+                                "Exact McNemar p": st.column_config.TextColumn(
+                                    help=guide.tip("ab_mcnemar"))})  # fmt: skip
+    st.caption("Exact McNemar on the discordant pairs: scenes a model got right in only one of "
+               "the two versions. Gemini 2.5 Flash and Qwen3-VL-235B drop too, but at 32 pairs "
+               "their drops are not significant.")  # fmt: skip
+    pair = ab.pair_images()
+    if pair is not None:
+        st.markdown("**What a matched pair looks like**")
+        st.caption("An example built the same way, from the committed bench fixtures: not one of "
+                   "the audit's 32 scenes.")  # fmt: skip
+        mono_col, colour_col = st.columns(2)
+        mono_col.image(str(pair[0]), width="stretch", caption="One colour",
+                       alt="A tangle with every cable the same colour")  # fmt: skip
+        colour_col.image(str(pair[1]), width="stretch", caption="Distinct colours, same braid",
+                         alt="The same tangle with every cable a distinct colour")  # fmt: skip
+
+
 def _sandbox_view() -> None:
     ws = working_set()
     items = [i for i in storage.studio_batch_items(ws.root) if i.certified]
@@ -984,9 +1039,10 @@ def _sandbox_view() -> None:
 
 def _home() -> None:
     """Deterministic home view: Showcase by default, New Session, or Reward Verifier Sandbox."""
-    sc, ct = _showcase(), claude_tests.load()
+    sc, ct, ab = _showcase(), claude_tests.load(), colour_ablation.load()
     labels = [v for v in HOME_VIEWS if (sc is not None or not v.startswith("Showcase"))
-              and (ct is not None or v != CLAUDE_VIEW)]  # fmt: skip
+              and (ct is not None or v != CLAUDE_VIEW)
+              and (ab is not None or v != ABLATION_VIEW)]  # fmt: skip
     default_view = labels[0]
     if st.session_state.get("arena_home_view") not in labels:
         st.session_state["arena_home_view"] = default_view
@@ -1003,6 +1059,8 @@ def _home() -> None:
         _showcase_view(sc)
     elif view == CLAUDE_VIEW and ct is not None:
         _claude_test_view(ct)
+    elif view == ABLATION_VIEW and ab is not None:
+        _colour_ablation_view(ab)
     elif view == "New Session":
         _new_session_view()
     else:

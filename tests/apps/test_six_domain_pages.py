@@ -15,8 +15,8 @@ from knotwork.studio import calibration
 from knotwork.studio import working_set as W
 
 REPO = Path(__file__).resolve().parents[2]
-ARENA_VIEWS = ["Showcase · 531-Call Audit", "Claude Test · Dec 1", "New Session",
-               "Reward Verifier Sandbox"]  # fmt: skip
+ARENA_VIEWS = ["Showcase · 531-Call Audit", "Claude Test · Dec 1", "Colour Ablation · v1",
+               "New Session", "Reward Verifier Sandbox"]  # fmt: skip
 
 
 @pytest.fixture(scope="module")

@@ -575,10 +575,13 @@ remove.
 **In the Studio:** open **Model Arena**, press **New session**, keep data and results in separate
 folders, choose **Offline Mock** (or a live provider and a spend cap), add blocks (one plugin,
 preset and sample count each), then **Launch**. The **Report** tab exports HTML, Markdown, JSON,
-CSV and a ZIP. Two read-only result views cost nothing to browse: **Showcase** holds the Nov 27
-v2 live audit (531 calls, four domains), and **Claude Test · Dec 1** holds the six-domain Claude
-model test (96 items, each asked twice). Their items, models and settings differ, so compare models
-within one view, not across the two.
+CSV and a ZIP. Three read-only result views cost nothing to browse: **Showcase** holds the Nov 27
+v2 live audit (531 calls, four domains), **Claude Test · Dec 1** holds the six-domain Claude
+model test (96 items, each asked twice), and **Colour Ablation · v1** holds the v1 live audit's
+colour test (the same 32 tangle scenes with distinct and with identical cable colours; GPT-5.4
+drops from 59.4 % to 3.1 %). Their items, models and settings differ, so compare models within one
+view, not across them. The app opens on a one-page **Welcome** intro with the same headline; its
+**See the colour test in Arena** button jumps straight to that view.
 
 **On the command line:** write a campaign file, for example `artifacts/eric_campaign.yaml`:
 

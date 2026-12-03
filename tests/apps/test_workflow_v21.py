@@ -19,6 +19,12 @@ from knotwork.studio import working_set as W
 REPO = Path(__file__).resolve().parents[2]
 
 
+def _open_studio(timeout: int) -> AppTest:
+    """The app as a user reaches Studio: it lands on Welcome, then switches to Studio."""
+    app = AppTest.from_file(str(REPO / "apps" / "inspector.py"), default_timeout=timeout).run()
+    return app.switch_page("app_pages/studio.py").run()
+
+
 def _walk(node: Any, out: list[Any]) -> list[Any]:
     for child in getattr(node, "children", {}).values():
         out.append(child)
@@ -49,7 +55,7 @@ def env(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Path]:
 
 @pytest.fixture(scope="module")
 def app(env: Path) -> AppTest:
-    return AppTest.from_file(str(REPO / "apps" / "inspector.py"), default_timeout=120).run()
+    return _open_studio(120)
 
 
 def test_cold_start_seeds_the_working_set_and_header(app: AppTest, env: Path) -> None:
@@ -176,7 +182,7 @@ def test_segmented_controls_handle_none_deselection(
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     monkeypatch.setattr(calibration, "LOG", tmp_path / "human_calibration.jsonl")
 
-    fresh = AppTest.from_file(str(REPO / "apps" / "inspector.py"), default_timeout=120).run()
+    fresh = _open_studio(120)
     assert not fresh.exception, fresh.exception
 
     # 1. Studio View deselection -> falls back to Beauty
@@ -216,7 +222,7 @@ def test_studio_qa_rapid_clicks_and_seed_switch(
     monkeypatch.setenv(storage.ROOT_ENV, str(tmp_path / "arena"))
     monkeypatch.setenv("KNOTWORK_NETWORK", "deny")
 
-    fresh = AppTest.from_file(str(REPO / "apps" / "inspector.py"), default_timeout=120).run()
+    fresh = _open_studio(120)
     ws = W.WorkingSet(tmp_path / "working_set")
     next(b for b in fresh.button if b.label == "Generate & Certify Task").click().run()
     assert not fresh.exception, fresh.exception
@@ -266,7 +272,7 @@ def test_studio_cold_start_and_domain_mismatch_cue(
 
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(factory, "generate_one", forbid_generate)
-        fresh = AppTest.from_file(str(REPO / "apps" / "inspector.py"), default_timeout=120).run()
+        fresh = _open_studio(120)
 
     assert not fresh.exception, fresh.exception
     item = fresh.session_state["item"]
@@ -303,7 +309,7 @@ def test_batch_factory_all_domains_and_no_mismatch_cue(
     monkeypatch.setenv(storage.ROOT_ENV, str(tmp_path / "arena"))
     monkeypatch.setenv("KNOTWORK_NETWORK", "deny")
 
-    fresh = AppTest.from_file(str(REPO / "apps" / "inspector.py"), default_timeout=120).run()
+    fresh = _open_studio(120)
     fresh.button_group(key="studio_mode").set_value("Batch Factory").run()
     assert not fresh.exception, fresh.exception
 
@@ -382,7 +388,7 @@ def test_public_demo_renders_zero_tmp_strings(
     monkeypatch.setattr(G, "SANDBOX_ROOT", tmp_path / "knotwork_demo")
 
     try:
-        fresh = AppTest.from_file(str(REPO / "apps" / "inspector.py"), default_timeout=120).run()
+        fresh = _open_studio(120)
         assert not fresh.exception, fresh.exception
         assert "Offline Mock Sandbox · 10-item cap · Ephemeral" in _text(fresh)
         assert any(b.label == "Reset my sandbox" for b in fresh.button)

@@ -15,9 +15,15 @@ from knotwork.studio import calibration, factory, guide, present
 REPO = Path(__file__).resolve().parents[2]
 
 
+def _open_studio(timeout: int) -> AppTest:
+    """The app as a user reaches Studio: it lands on Welcome, then switches to Studio."""
+    app = AppTest.from_file(str(REPO / "apps" / "inspector.py"), default_timeout=timeout).run()
+    return app.switch_page("app_pages/studio.py").run()
+
+
 @pytest.fixture(scope="module")
 def app() -> AppTest:
-    return AppTest.from_file(str(REPO / "apps" / "inspector.py"), default_timeout=60).run()
+    return _open_studio(60)
 
 
 def _footer_shown(app: AppTest) -> bool:

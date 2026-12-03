@@ -220,11 +220,12 @@ uv run streamlit run apps/inspector.py      # http://localhost:8501, sets KNOTWO
 
 | Page | Purpose |
 |---|---|
+| **Welcome** | The landing page: the problem in two lines, who Knotwork is for and the headline result (the v1 colour ablation, GPT-5.4 59.4 % → 3.1 % on the same 32 scenes), with the Nov 27 reliability gap, top accuracy and fault coverage as supporting tiles. Every number is read from committed result files. Buttons open the Studio or the colour test in Model Arena; *System & Guide → What is Knotwork?* comes back here. |
 | **Studio** | Generate and certify one task for any of the six domains, Meter board and PCB included, with a preset (Clean, Hard logic, High stress, CVD) or advanced controls. Five views: Beauty, Witness Overlay, ID Buffer, CVD Simulation, vCoT Steps. Also shows the grounded SFT trace and the raw `certificate.json` / `task.json`. Batch builds with twins and OOD holdouts (for example `meters=4` on a meter board or `strands=11:12` on a PCB). |
 | **Forensics** | Yield, quarantine rate and fault-matrix coverage (16 / 16). Counterfactual twin suites that separate vision failures from reasoning failures, built for any Working Set item (Studio items re-sample from their recorded seed and dials), a quarantine browser, and fault proofs. The default proof is the committed `M3 → E_LABEL_MISMATCH` pair in [`samples/fault_proof/`](samples/fault_proof/). |
 | **Human Eval** | One blind certified item at a time, scored against the benchmarked models, with Approve / Flag review. |
 | **Export** | Harbor task folders, Hugging Face parquet and RLVR JSONL, optionally restricted to approved items. |
-| **Model Arena** | Multi-block, resumable evaluation campaigns on all six domains, with reports and a Post-Training Pack tab. Two read-only result views sit side by side: the Nov 27 v2 live audit and the Dec 1 Claude model test (sections 5 and 6). |
+| **Model Arena** | Multi-block, resumable evaluation campaigns on all six domains, with reports and a Post-Training Pack tab. Three read-only result views sit side by side: the Nov 27 v2 live audit, the Dec 1 Claude model test (sections 5 and 6) and the v1 colour ablation, recomputed from `samples/live_run/trials.jsonl` with exact McNemar tests. |
 
 Guided mode puts a step strip (step *n* of 5, with a next-step button) on every page. It also adds a
 page-guide popover, a 5-step Quick Tour and 178 hover tooltips. The glossary has 10 terms, each tied
@@ -261,7 +262,7 @@ is dated and kept as it was recorded. Compare models within one run, not across 
 |---|---|---|---|---|---|
 | Claude model test | 2026-12-01 | 6 | 96 fresh items, each asked twice | Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 | below; Arena view *Claude Test · Dec 1* |
 | v2 live audit | 2026-11-27 | 4 | 59 items, *k* = 3, *T* = 0.7, 531 calls | GPT-5.4, Gemini 2.5 Flash, Qwen3-VL-235B | below; Arena view *Showcase* |
-| v1 Phase 5 live audit | before the v2 lock | 3 | 1,069 trials | same three as v2 | below; `samples/live_run/` |
+| v1 Phase 5 live audit | before the v2 lock | 3 | 1,069 trials | same three as v2 | below; `samples/live_run/`; Arena view *Colour Ablation · v1* |
 
 ### Claude model test, 6 domains (2026-12-01)
 

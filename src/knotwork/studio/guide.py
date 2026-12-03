@@ -363,6 +363,12 @@ TOOLTIPS: Final[dict[str, str]] = {
     "pt_accuracy": "Share of scored trials answered correctly for this block and model.",
     "pt_regime": "Saturated (> 75%), GRPO Frontier (20%-75%) or SFT Cold-Start (< 20%).",
     "pt_mode": "Recommended training mode for this cell: GRPO, or SFT_COLD_START first.",
+    "ab_metric": "Tracing accuracy on the same 32 scenes with distinct cable colours, then with "
+    "every cable one colour. The p-value is an exact McNemar test on the matched pairs.",
+    "ab_mcnemar": "Exact McNemar test: counts only scenes right in one version and wrong in the "
+    "other. A small p means the drop is unlikely to be chance.",
+    "welcome_start": "Open the Studio and draw your first certified scene.",
+    "welcome_evidence": "Open Arena on the colour-ablation result, read from the committed run.",
     "pt_weight": "Sampling weight, proportional to p(1-p), the reward variance of a GRPO group.",
     "pt_item": "A certified item of this session to score a rollout against.",
     "pt_example": "Start from the certified vCoT, a lucky guess with no boxes, or a wrong answer.",
