@@ -152,7 +152,7 @@ scanned for secret-shaped values), `posttrain_summary.json` and `verification_lo
 
 The full command log is [`docs/evidence/v2_live_audit/verification_log.txt`](docs/evidence/v2_live_audit/verification_log.txt).
 
-## 8c. Branch `Enhance` (2026-12-01, not yet merged to `main`)
+## 8c. Branch `Enhance` (2026-12-01, merged to `main` on 2026-12-03, see 8d)
 
 Kernel `f9b569f985e4…` (15 modules, 1,254 executable / 1,705 total LOC, TCB audit 0 violations).
 What changed is in [`docs/REVIEW_ENHANCE.md`](docs/REVIEW_ENHANCE.md); the full test report is
@@ -169,6 +169,20 @@ What changed is in [`docs/REVIEW_ENHANCE.md`](docs/REVIEW_ENHANCE.md); the full 
 | Working Set counterfactual twins | Every starter domain gets at least 2 certified visual twins and a scene-based text twin; PCB palette swap and perceptual clean certify. Before this commit every Working Set item got 0 usable twins (also on `main`). | `test_every_starter_domain_gets_certified_twins` |
 | Claude model test (read-only Arena view) | Opus 5.5 76 / 96, Sonnet 5.5 52 / 96, Haiku 5.5 42 / 96 first try; uniform guessing 24.4 % | `test_claude_test_panel_reads_the_committed_run` |
 | Visual check in a browser | **Not done here**: the build machine cannot download a browser. Pages are checked under `AppTest`; the owner records the demo video on a laptop. | `uv run streamlit run apps/inspector.py` |
+
+## 8d. `main` after the Enhance merge (2026-12-03)
+
+`main` now holds everything from `Enhance`: merge commit `cf236b2` (`--no-ff`, parents `d32caa6`,
+the v2 lock, and `38fddc2`, the tip of `Enhance`). Its files are identical to `Enhance`. The branch
+`Enhance` is kept as the record of the work. The lock point `d32caa6` is tagged
+`v2-lock-pre-enhance`.
+
+| Check | Result | Reproduce |
+|---|---|---|
+| Format, lint, types, import contracts | ruff check and format clean; mypy clean on 140 files; 3 / 3 contracts kept | `uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run lint-imports` |
+| Full offline suite | **741 passed, 1 skipped** (742 collected: `tier0` 205, `tier1` 432, `tier2` 105) in 19 min with `-n 4`, run on `main` after the merge. The skip is the same network-guard test as in 8c. Was 716 collected on Dec 1 | `uv run pytest -n 4 -q` |
+| Tests added since Dec 1 | 26: 1 for the `fault_coverage` hardening (`7ccec1a`), 19 for the bench fixture integrity check (`fbd1f63`: bundle ids recomputed from files, ablation renders keep base claims) and 6 for the Welcome page and the colour-ablation view (`tests/apps/test_welcome_and_ablation.py`) | `uv run pytest --collect-only -q` |
+| Other figures | Unchanged from 8c: 256 / 256 faults caught, 2 / 256 clean controls rejected, 102 / 102 golden bundles, 384 / 385 certified | 8c |
 
 ## 9. Open items
 

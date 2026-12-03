@@ -35,7 +35,7 @@ can recall without the page: **E**quip, **R**ender, **I**nspect, **C**onsume.
 | v1 live VLM audit (3 domains) | 1,069 trials, 943 paid calls, $1.12 total, 3 models | `samples/live_run/` |
 | v2 live 4-domain audit | 531 calls (530 scored), *k* = 3, *T* = 0.7, $0.67, 3 models; pack 55 SFT / 354 DPO / 59 GRPO | [`docs/evidence/v2_live_audit/`](docs/evidence/v2_live_audit/) |
 | Certified throughput | 544–831 `rack_patch` items/hour on one vCPU; $48–$74 per 1M at $0.04/vCPU-hour | `knot bench-throughput` |
-| Test suite | Dec 1: 716 offline tests (`tier0` 186, `tier1` 425, `tier2` 105). v2 lock: 563 | `uv run pytest --collect-only` |
+| Test suite | Dec 3 (`main` after the Enhance merge): 742 offline tests (`tier0` 205, `tier1` 432, `tier2` 105); 741 passed, 1 skipped. Dec 1: 716. v2 lock: 563 | `uv run pytest --collect-only`, [`VERIFICATION.md`](VERIFICATION.md) §8d |
 | Network policy | `KNOTWORK_NETWORK=deny` by default; paid calls are opt-in | `Dockerfile`, `tests/conftest.py` |
 
 ![Studio: a certified rack patch-bay task in the vCoT Steps view](docs/assets/studio_rack_patch_vcot.png)
