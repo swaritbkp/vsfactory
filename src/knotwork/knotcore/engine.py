@@ -18,7 +18,7 @@ import numpy as np
 from scipy import ndimage
 
 from knotwork.knotcore import contracts as C
-from knotwork.knotcore import gauge, logic, oracle, topo
+from knotwork.knotcore import display, gauge, logic, oracle, topo
 from knotwork.knotcore.io import Bundle, KernelFault, load_bundle
 from knotwork.knotcore.legibility import legibility
 from knotwork.knotcore.witness import witness
@@ -28,10 +28,11 @@ OPS: dict[C.Op, Callable[[Bundle, list[Any], dict[str, Any]], tuple[Any, dict[st
     Op.TRACE: lambda b, a, c: topo.trace(b, str(a[0]), c),
     Op.CROSS: lambda b, a, c: topo.cross(b, str(a[0]), str(a[1])),
     Op.ONTOP: lambda b, a, c: topo.ontop(b, str(a[0]), str(a[1]), int(a[2]), c),
-    Op.READ: lambda b, a, c: gauge.read(b, str(a[0]), c),
+    Op.READ: lambda b, a, c: display.read(b, str(a[0]), c),
     Op.ZONE: lambda b, a, c: gauge.zone(b, str(a[0]), c),
     Op.GAUGE_OF: lambda b, a, c: gauge.gauge_of(b, str(a[0]), c),
-    Op.READ_ALL: lambda b, a, c: gauge.read_all(b, [str(x) for x in a], c),
+    Op.READ_ALL: lambda b, a, c: display.read_all(b, [str(x) for x in a], c),
+    Op.BYPASS: lambda b, a, c: display.bypass(b, c),
     Op.COUNT: lambda b, a, c: logic.count(b, str(a[0]), str(a[1]), c),
     Op.CMP: lambda b, a, c: logic.cmp(a[0], a[1]),
     Op.ARGMAX: lambda b, a, c: logic.argmax(a[0]),

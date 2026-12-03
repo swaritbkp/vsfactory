@@ -110,7 +110,8 @@
         "ARGMAX",
         "ZONE",
         "READ_ALL",
-        "GAUGE_OF"
+        "GAUGE_OF",
+        "BYPASS"
       ],
       "title": "Op",
       "type": "string"

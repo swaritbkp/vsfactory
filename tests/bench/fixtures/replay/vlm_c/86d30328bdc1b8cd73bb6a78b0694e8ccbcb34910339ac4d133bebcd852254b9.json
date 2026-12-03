@@ -1,0 +1,19 @@
+{
+ "cost_usd": 0.0,
+ "request": {
+  "image_id": "82734611fcf3bb056f575ca0d80613d7915d557bb99b546e4c5f1667197f8ea9",
+  "image_sha256": "3a6885d31cb74b64a78ad0c0f320003d45720cae2005f6f8a1ad16b746e99b8d",
+  "model": "qwen/qwen3-vl-235b-a22b-instruct",
+  "prompt": "The image shows cables running from lettered terminals to numbered terminals. Follow the cable that starts at terminal E. At which numbered terminal does it end?\nEnd your reply with a final line of the form 'ANSWER: <label>'.",
+  "seed": 0,
+  "slot": "vlm_c"
+ },
+ "response": {
+  "source": "recorded from mock client"
+ },
+ "text": "Simulated reasoning.\nANSWER: 1",
+ "usage": {
+  "completion_tokens": 0,
+  "prompt_tokens": 0
+ }
+}

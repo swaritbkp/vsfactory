@@ -1,5 +1,104 @@
 {
   "$defs": {
+    "DisplayEntry": {
+      "additionalProperties": false,
+      "description": "A digital instrument: `window_obj` is the whole housing; `cells` are the digit cells (seg7) or\nLED cells (bar) whose lit state the kernel reads from beauty luminance (SPEC D-52).",
+      "properties": {
+        "cells": {
+          "items": {
+            "$ref": "#/$defs/PixelBox"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "title": "Cells",
+          "type": "array"
+        },
+        "display_id": {
+          "pattern": "^[a-z_]+/display:[A-Za-z0-9_]+$",
+          "title": "Display Id",
+          "type": "string"
+        },
+        "high_obj": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "High Obj"
+        },
+        "low_obj": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Low Obj"
+        },
+        "port_terminal": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Port Terminal"
+        },
+        "style": {
+          "$ref": "#/$defs/DisplayStyle"
+        },
+        "unit_obj": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit Obj"
+        },
+        "window_obj": {
+          "maximum": 65535,
+          "minimum": 1,
+          "title": "Window Obj",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "display_id",
+        "window_obj",
+        "style",
+        "cells"
+      ],
+      "title": "DisplayEntry",
+      "type": "object"
+    },
+    "DisplayStyle": {
+      "enum": [
+        "seg7",
+        "bar"
+      ],
+      "title": "DisplayStyle",
+      "type": "string"
+    },
     "GaugeEntry": {
       "additionalProperties": false,
       "properties": {
@@ -59,6 +158,20 @@
           "title": "Ticks",
           "type": "array"
         },
+        "unit_obj": {
+          "anyOf": [
+            {
+              "maximum": 65535,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit Obj"
+        },
         "zones": {
           "items": {
             "$ref": "#/$defs/ZoneEntry"
@@ -89,7 +202,8 @@
         "tick_minor",
         "zone_arc",
         "occluder",
-        "decor"
+        "decor",
+        "display"
       ],
       "title": "Kind",
       "type": "string"
@@ -362,6 +476,13 @@
       "title": "Canvas",
       "type": "array"
     },
+    "displays": {
+      "items": {
+        "$ref": "#/$defs/DisplayEntry"
+      },
+      "title": "Displays",
+      "type": "array"
+    },
     "font_sha256": {
       "pattern": "^[0-9a-f]{64}$",
       "title": "Font Sha256",
@@ -393,10 +514,11 @@
       "type": "string"
     },
     "schema_version": {
-      "default": "1.1.0",
+      "default": "1.2.0",
       "enum": [
         "1.0.0",
-        "1.1.0"
+        "1.1.0",
+        "1.2.0"
       ],
       "title": "Schema Version",
       "type": "string"

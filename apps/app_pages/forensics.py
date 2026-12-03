@@ -10,6 +10,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+from knotwork.arena.schemas import domain_label
 from knotwork.knotcore.contracts import FAULT_EXPECTED, FAULT_PLUGIN, FaultCode
 from knotwork.pipeline.counterfactual import run_counterfactual
 from knotwork.pipeline.io import read_json
@@ -58,7 +59,8 @@ def _kpis(dataset: Path | None) -> None:
     c.metric("Fault matrix coverage", caught, border=True,
              help=f"{guide.tip('kpi_faults')} {source}")  # fmt: skip
     if cover["caught"] is not None:
-        c.caption("14 fault classes (M1–M14) × 4 injections = 56/56 caught")
+        c.caption(f"{cover['tested']} of {cover['total']} fault classes tested: "
+                  f"{cover['caught_exact']} / {cover['injected']} injections caught with the exact code")  # fmt: skip
 
 
 # ------------------------------------------------------------------ twins
@@ -329,7 +331,7 @@ def _sample() -> tuple[FaultCode, int, list[fault_proofs.ProofSide]] | None:
 
 def _fault_label(value: str) -> str:
     fault = FaultCode(value)
-    return f"{value} · {FAULT_PLUGIN[fault]} · {FAULT_EXPECTED[fault].value}"
+    return f"{value} · {domain_label(FAULT_PLUGIN[fault])} · {FAULT_EXPECTED[fault].value}"
 
 
 def _strip(fault: FaultCode, sides: list[fault_proofs.ProofSide]) -> None:

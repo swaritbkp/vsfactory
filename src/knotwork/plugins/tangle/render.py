@@ -155,10 +155,13 @@ def add_terminal_labels(
     texts: list[str | None],
     drawn: list[str | None] | None = None,
     font_px: int = 26,
+    plate_rgb: RGB | None = None,
 ) -> list[TerminalEntry]:
     """Terminal boxes at ``points`` with labels placed ``outward`` (unit vectors) from them.
 
     ``drawn`` overrides the glyphs actually rendered (fault M3) while the manifest keeps ``texts``.
+    ``plate_rgb`` puts each label on a plate of that colour (a PCB silkscreen pad), drawn as part of
+    the label object, so dark glyphs stay legible on a dark board.
     """
     out = []
     for k, (p, u, name, text) in enumerate(zip(points, outward, names, texts, strict=True)):
@@ -170,7 +173,14 @@ def add_terminal_labels(
                 len(text) - 1, 0
             )  # clear of the sleeve + ferrule in the OCR crop
             glyph = (drawn[k] if drawn is not None else None) or text
-            c.text(label_obj, tuple(p + u * gap), glyph, font_px)
+            at = p + u * gap
+            if plate_rgb is not None:
+                x0, y0, x1, y1 = c.font(font_px).getbbox(glyph, anchor="mm")
+                h = 9.0
+                c.polygon(label_obj, [(at[0] + x0 - h, at[1] + y0 - h), (at[0] + x1 + h, at[1] + y0 - h),
+                                      (at[0] + x1 + h, at[1] + y1 + h), (at[0] + x0 - h, at[1] + y1 + h)],
+                          beauty_rgb=plate_rgb)  # fmt: skip
+            c.text(label_obj, tuple(at), glyph, font_px)
         out.append(TerminalEntry(terminal_id=f"{prefix}/terminal:{role}_{name}", role=cast(Role, role),
                                  box=box_at(p), label_obj=label_obj))  # fmt: skip
     return out

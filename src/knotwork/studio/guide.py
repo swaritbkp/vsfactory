@@ -73,7 +73,8 @@ PAGE_GUIDES: Final[dict[str, PageGuide]] = {
         "title": "Studio",
         "summary": "Generate one task, watch the kernel certify it, and see the evidence it used.",
         "steps": [
-            "Pick a plugin (Rack patch-bay or Tangle are good first picks) and a preset.",
+            "Pick one of six plugins (Rack patch-bay or Tangle are good first picks; Meter board "
+            "and PCB are the newest) and a preset.",
             "Press Generate & Certify Task.",
             "Switch the view to Witness Overlay to see the kernel's evidence.",
             "Tag it and press Add to Working Set, or Quick test in Arena.",
@@ -91,8 +92,8 @@ PAGE_GUIDES: Final[dict[str, PageGuide]] = {
             "Add blocks: one domain, preset and sample count each.",
             "Launch, then open the Report tab to export HTML, Markdown, JSON, CSV and a ZIP.",
         ],
-        "try_first": "Open the Showcase tab for the v2 live audit, then try the Reward verifier "
-        "sandbox presets.",
+        "try_first": "Open the Showcase tab for the Nov 27 v2 live audit and Claude Test · Dec 1 "
+        "for the Claude results, then try the Reward verifier sandbox presets.",
         "terms": ["Wilson 95% CI", "Cost per Correct ($/correct)", "Quarantine (E_* codes)"],
     },
     "forensics": {
@@ -148,7 +149,7 @@ TOUR_STEPS: Final[list[TourStep]] = [
     {
         "page": "forensics",
         "goal": "Check the fault proofs and twins",
-        "tip": "14 / 14 fault types are caught (56 / 56 injections); the twins separate vision "
+        "tip": "16 / 16 fault types are caught (64 / 64 injections); the twins separate vision "
         "from reasoning failures.",
     },
     {
@@ -216,7 +217,7 @@ TOOLTIPS: Final[dict[str, str]] = {
     "fx_run": "The dataset whose yield and quarantine rate the KPI strip reports.",
     "kpi_yield": "Share of rendered candidates the kernel certified in the selected run.",
     "kpi_quarantine": "Share of clean candidates the kernel rejected. Lower is better.",
-    "kpi_faults": "Fault types (M1–M14) caught with their exact expected code. 4 injections each.",
+    "kpi_faults": "Fault types (M1–M16) caught with their exact expected code. 4 injections each.",
     "fx_section": "Twins separate vision from reasoning failures. Quarantine lists rejected "
     "renders. Fault proofs show injected defects caught.",
     "cf_out": "Folder holding a twin report (suites.json). The committed sample opens first.",
@@ -362,6 +363,12 @@ TOOLTIPS: Final[dict[str, str]] = {
     "pt_accuracy": "Share of scored trials answered correctly for this block and model.",
     "pt_regime": "Saturated (> 75%), GRPO Frontier (20%-75%) or SFT Cold-Start (< 20%).",
     "pt_mode": "Recommended training mode for this cell: GRPO, or SFT_COLD_START first.",
+    "ab_metric": "Tracing accuracy on the same 32 scenes with distinct cable colours, then with "
+    "every cable one colour. The p-value is an exact McNemar test on the matched pairs.",
+    "ab_mcnemar": "Exact McNemar test: counts only scenes right in one version and wrong in the "
+    "other. A small p means the drop is unlikely to be chance.",
+    "welcome_start": "Open the Studio and draw your first certified scene.",
+    "welcome_evidence": "Open Arena on the colour-ablation result, read from the committed run.",
     "pt_weight": "Sampling weight, proportional to p(1-p), the reward variance of a GRPO group.",
     "pt_item": "A certified item of this session to score a rollout against.",
     "pt_example": "Start from the certified vCoT, a lucky guess with no boxes, or a wrong answer.",
@@ -420,8 +427,8 @@ TOOLTIPS: Final[dict[str, str]] = {
     "only; never written to a file.",
     "ar_test_endpoint": "Call the endpoint's /models list once to check that it answers. No "
     "image is sent and nothing is charged.",
-    "ar_showcase": "The committed v2 live audit: 531 real calls to three vision models, opened "
-    "read-only.",
+    "ar_showcase": "The committed v2 live audit of Nov 27: 531 real calls to three vision models "
+    "on four domains, opened read-only.",
     "sb_preset": "Load a ready-made rollout: a grounded trace, an ungrounded guess, or a box "
     "that covers the whole image.",
     "fx_ws_twins": "Render counterfactual twins for the first Working Set item and open them "

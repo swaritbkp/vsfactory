@@ -15,6 +15,10 @@
  "n_quarantined": 0,
  "n_requested": 6,
  "plugin": "tangle",
+ "plugin_errors": {
+  "examples": [],
+  "n": 0
+ },
  "profile_overrides": null,
  "schedule": [
   "T1_TRACE",
@@ -24,7 +28,7 @@
   "T1_TRACE",
   "T1_TRACE"
  ],
- "seconds": 83.2,
+ "seconds": 12.4,
  "shard_size": 0,
  "split": "test",
  "workers": 0

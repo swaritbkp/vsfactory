@@ -1,0 +1,24 @@
+haiku/a_1.json claude-haiku-5-5 {'Read': 25, 'Write': 1, 'SubagentHandback': 1}
+haiku/a_2.json claude-haiku-5-5 {'Read': 25, 'Write': 1, 'SubagentHandback': 1}
+haiku/a_3.json claude-haiku-5-5 {'Read': 25, 'Write': 1, 'SubagentHandback': 1}
+haiku/a_4.json claude-haiku-5-5 {'Read': 25, 'Write': 1, 'mcp__claude-code-remote__list_sessions': 1, 'SubagentHandback': 1}
+haiku/b_1.json claude-haiku-5-5 {'Read': 25, 'Write': 1, 'SubagentHandback': 1}
+haiku/b_2.json claude-haiku-5-5 {'Read': 25, 'Write': 1, 'SubagentHandback': 1}
+haiku/b_3.json claude-haiku-5-5 {'Read': 25, 'Write': 1, 'SubagentHandback': 1}
+haiku/b_4.json claude-haiku-5-5 {'Read': 25, 'Write': 1, 'SubagentHandback': 1}
+opus/a_1.json claude-opus-5-5 {'Read': 25, 'Write': 1, 'SubagentHandback': 1}
+opus/a_2.json claude-opus-5-5 {'Read': 32, 'Write': 1, 'SubagentHandback': 1}
+opus/a_3.json claude-opus-5-5 {'Read': 28, 'Write': 1, 'SubagentHandback': 1}
+opus/a_4.json claude-opus-5-5 {'Read': 25, 'Write': 1, 'SubagentHandback': 1}
+opus/b_1.json claude-opus-5-5 {'Read': 25, 'Write': 1, 'SubagentHandback': 1}
+opus/b_2.json claude-opus-5-5 {'Read': 29, 'Write': 1, 'SubagentHandback': 1}
+opus/b_3.json claude-opus-5-5 {'Read': 25, 'Write': 1, 'SubagentHandback': 1}
+opus/b_4.json claude-opus-5-5 {'Read': 31, 'Write': 1, 'SubagentHandback': 1}
+sonnet/a_1.json claude-sonnet-5-5 {'Read': 25, 'Write': 1, 'SubagentHandback': 1}
+sonnet/a_2.json claude-sonnet-5-5 {'Read': 25, 'Write': 1, 'SubagentHandback': 1}
+sonnet/a_3.json claude-sonnet-5-5 {'Read': 25, 'Write': 1, 'SubagentHandback': 1}
+sonnet/a_4.json claude-sonnet-5-5 {'Read': 25, 'Write': 1, 'SubagentHandback': 1}
+sonnet/b_1.json claude-sonnet-5-5 {'Read': 25, 'Write': 1, 'SubagentHandback': 1}
+sonnet/b_2.json claude-sonnet-5-5 {'Read': 25, 'Write': 1, 'SubagentHandback': 1}
+sonnet/b_3.json claude-sonnet-5-5 {'Read': 25, 'Write': 1, 'SubagentHandback': 1}
+sonnet/b_4.json claude-sonnet-5-5 {'Read': 25, 'Write': 1, 'SubagentHandback': 1}

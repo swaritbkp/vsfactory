@@ -16,8 +16,10 @@ import streamlit as st
 from knotwork.studio import demo_guard, guide, present
 
 APP = Path(__file__).resolve().parent
-#: left to right in the order of the real journey and of the Guided Mode steps (`guide.PAGES`)
+#: Welcome first (the landing page, outside the guided journey), then left to right in the order of
+#: the real journey and of the Guided Mode steps (`guide.PAGES`)
 PAGES = (
+    ("welcome", "welcome.py", "Welcome", ":material/waving_hand:"),  # the default landing page
     ("studio", "studio.py", "Studio", ":material/science:"),
     ("model_arena", "arena.py", "Model Arena", ":material/leaderboard:"),
     ("forensics", "forensics.py", "Forensics", ":material/troubleshoot:"),
@@ -102,6 +104,12 @@ def _system_popover(page: str | None, status: present.RepoStatus) -> None:
         ):
             reset_demo_sandbox()
             st.rerun()
+    if st.button("What is Knotwork?", icon=":material/waving_hand:", key="sys_welcome",
+                 width="stretch", help="Back to the one-page intro: the problem, who it's for "
+                 "and the headline result."):  # fmt: skip
+        from ui_chrome import switch_factory_page
+
+        switch_factory_page("welcome")
     st.divider()
     guide_controls(page)
 

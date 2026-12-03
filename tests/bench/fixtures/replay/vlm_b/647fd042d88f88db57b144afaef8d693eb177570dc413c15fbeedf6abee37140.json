@@ -1,0 +1,19 @@
+{
+ "cost_usd": 0.0,
+ "request": {
+  "image_id": "e30159e0d6ad24b51a3633cb040f47913d16051a1a0646f1e5433693142ab49a",
+  "image_sha256": "e2931bb775b86eead64803debe067902d79c2e88e957592943e85ebaedc77fe3",
+  "model": "google/gemini-2.5-flash",
+  "prompt": "Follow the cable from socket H to the gauge it is plugged into. What value does that gauge read?\nEnd your reply with a final line of the form 'ANSWER: <number>'.",
+  "seed": 0,
+  "slot": "vlm_b"
+ },
+ "response": {
+  "source": "recorded from mock client"
+ },
+ "text": "Simulated reasoning.\nANSWER: 9.7",
+ "usage": {
+  "completion_tokens": 0,
+  "prompt_tokens": 0
+ }
+}

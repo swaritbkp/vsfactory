@@ -1,0 +1,287 @@
+{
+ "claims": [
+  {
+   "args": [
+    "tangle/terminal:start_N"
+   ],
+   "claim_id": "trace_N",
+   "expected": {
+    "canonical": "3",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "3"
+   },
+   "op": "TRACE"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_N",
+    "*"
+   ],
+   "claim_id": "cross_N",
+   "expected": {
+    "canonical": "4",
+    "tolerance": 0.0,
+    "type": "int",
+    "value": 4
+   },
+   "op": "CROSS"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_K"
+   ],
+   "claim_id": "trace_K",
+   "expected": {
+    "canonical": "1",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "1"
+   },
+   "op": "TRACE"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_K",
+    "*"
+   ],
+   "claim_id": "cross_K",
+   "expected": {
+    "canonical": "3",
+    "tolerance": 0.0,
+    "type": "int",
+    "value": 3
+   },
+   "op": "CROSS"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_R"
+   ],
+   "claim_id": "trace_R",
+   "expected": {
+    "canonical": "4",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "4"
+   },
+   "op": "TRACE"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_R",
+    "*"
+   ],
+   "claim_id": "cross_R",
+   "expected": {
+    "canonical": "1",
+    "tolerance": 0.0,
+    "type": "int",
+    "value": 1
+   },
+   "op": "CROSS"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_C"
+   ],
+   "claim_id": "trace_C",
+   "expected": {
+    "canonical": "2",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "2"
+   },
+   "op": "TRACE"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_C",
+    "*"
+   ],
+   "claim_id": "cross_C",
+   "expected": {
+    "canonical": "4",
+    "tolerance": 0.0,
+    "type": "int",
+    "value": 4
+   },
+   "op": "CROSS"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_Y"
+   ],
+   "claim_id": "trace_Y",
+   "expected": {
+    "canonical": "6",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "6"
+   },
+   "op": "TRACE"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_Y",
+    "*"
+   ],
+   "claim_id": "cross_Y",
+   "expected": {
+    "canonical": "3",
+    "tolerance": 0.0,
+    "type": "int",
+    "value": 3
+   },
+   "op": "CROSS"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_U"
+   ],
+   "claim_id": "trace_U",
+   "expected": {
+    "canonical": "5",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "5"
+   },
+   "op": "TRACE"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_U",
+    "*"
+   ],
+   "claim_id": "cross_U",
+   "expected": {
+    "canonical": "1",
+    "tolerance": 0.0,
+    "type": "int",
+    "value": 1
+   },
+   "op": "CROSS"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_N",
+    "tangle/terminal:start_K",
+    0
+   ],
+   "claim_id": "ontop_NK_0",
+   "expected": {
+    "canonical": "N",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "N"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_N",
+    "tangle/terminal:start_K",
+    1
+   ],
+   "claim_id": "ontop_NK_1",
+   "expected": {
+    "canonical": "K",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "K"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_N",
+    "tangle/terminal:start_K",
+    2
+   ],
+   "claim_id": "ontop_NK_2",
+   "expected": {
+    "canonical": "N",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "N"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_N",
+    "tangle/terminal:start_C",
+    0
+   ],
+   "claim_id": "ontop_NC_0",
+   "expected": {
+    "canonical": "C",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "C"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_R",
+    "tangle/terminal:start_C",
+    0
+   ],
+   "claim_id": "ontop_RC_0",
+   "expected": {
+    "canonical": "C",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "C"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_C",
+    "tangle/terminal:start_Y",
+    0
+   ],
+   "claim_id": "ontop_CY_0",
+   "expected": {
+    "canonical": "Y",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "Y"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_C",
+    "tangle/terminal:start_Y",
+    1
+   ],
+   "claim_id": "ontop_CY_1",
+   "expected": {
+    "canonical": "Y",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "Y"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_Y",
+    "tangle/terminal:start_U",
+    0
+   ],
+   "claim_id": "ontop_YU_0",
+   "expected": {
+    "canonical": "U",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "U"
+   },
+   "op": "ONTOP"
+  }
+ ],
+ "plugin": "tangle"
+}

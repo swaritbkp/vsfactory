@@ -157,11 +157,51 @@ class PanelPayload(_Payload):
         return self
 
 
+class Instrument(_Payload):
+    """One meter-board instrument: an analogue dial, a 7-segment LCD or an LED bar."""
+
+    kind: Literal["dial", "seg7", "bar"]
+    unit: Literal["W", "kW", "MW"]
+    shown: float = Field(ge=0)
+    places: int = Field(ge=0, le=4)
+    cells: int = Field(ge=0, le=32)
+    colour: Literal["red", "green", "amber"]
+    bar_hi: int | None = Field(default=None, gt=0)
+    lit: int | None = Field(default=None, ge=0)
+
+
+class Bypass(_Payload):
+    strand: int = Field(ge=0)
+    label: str = Field(min_length=1)
+
+
+class MeterboardPayload(PanelPayload):
+    """A panel layout whose gauges are a mix of dials, LCDs and LED bars, each with a unit."""
+
+    instruments: list[Instrument]
+    bypass: Bypass | None = None
+
+    @model_validator(mode="after")
+    def _meters(self) -> MeterboardPayload:
+        if len(self.instruments) != self.k:
+            raise ValueError("one instrument per gauge slot")
+        return self
+
+
+class PcbPayload(TanglePayload):
+    """A strip tangle drawn as copper traces on a circuit board."""
+
+    finish: Literal["tinned", "gold", "mixed"]
+    vias: list[list[float]] = Field(max_length=64)
+
+
 MODELS: dict[str, type[BaseModel]] = {
     "tangle": TanglePayload,
     "gauge": GaugePayload,
     "panel": PanelPayload,
     "rack_patch": RackPatchPayload,
+    "meterboard": MeterboardPayload,
+    "pcb": PcbPayload,
 }
 
 

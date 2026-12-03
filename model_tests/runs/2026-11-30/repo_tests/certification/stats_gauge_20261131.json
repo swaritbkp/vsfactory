@@ -1,0 +1,45 @@
+{
+ "by_code": {
+  "E_UNEXPLAINED_INK": 1
+ },
+ "by_family": {
+  "G1_READ": 7,
+  "G2_ZONE": 5
+ },
+ "difficulty": null,
+ "false_quarantine_rate": 0.076923,
+ "families_expected": [
+  "G1_READ",
+  "G2_ZONE"
+ ],
+ "holdout": {},
+ "n_base_certified": 12,
+ "n_bundles": 12,
+ "n_candidates": 13,
+ "n_quarantined": 1,
+ "n_requested": 12,
+ "plugin": "gauge",
+ "plugin_errors": {
+  "examples": [],
+  "n": 0
+ },
+ "profile_overrides": null,
+ "schedule": [
+  "G1_READ",
+  "G1_READ",
+  "G2_ZONE",
+  "G1_READ",
+  "G1_READ",
+  "G2_ZONE",
+  "G2_ZONE",
+  "G2_ZONE",
+  "G1_READ",
+  "G1_READ",
+  "G1_READ",
+  "G2_ZONE"
+ ],
+ "seconds": 35.4,
+ "shard_size": 0,
+ "split": "test",
+ "workers": 1
+}

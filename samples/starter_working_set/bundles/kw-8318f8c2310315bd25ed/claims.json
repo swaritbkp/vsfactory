@@ -1,0 +1,115 @@
+{
+ "claims": [
+  {
+   "args": [
+    "meterboard/terminal:start_E"
+   ],
+   "claim_id": "trace_E",
+   "expected": {
+    "canonical": "M1",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "M1"
+   },
+   "op": "TRACE"
+  },
+  {
+   "args": [
+    "meterboard/terminal:start_Y"
+   ],
+   "claim_id": "trace_Y",
+   "expected": {
+    "canonical": "M2",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "M2"
+   },
+   "op": "TRACE"
+  },
+  {
+   "args": [
+    "meterboard/terminal:start_E",
+    "*"
+   ],
+   "claim_id": "cross_E",
+   "expected": {
+    "canonical": "2",
+    "tolerance": 0.0,
+    "type": "int",
+    "value": 2
+   },
+   "op": "CROSS"
+  },
+  {
+   "args": [
+    "meterboard/terminal:start_E",
+    "meterboard/terminal:start_Y",
+    0
+   ],
+   "claim_id": "ontop_E_Y_0",
+   "expected": {
+    "canonical": "E",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "E"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "meterboard/terminal:start_E",
+    "meterboard/terminal:start_Y",
+    1
+   ],
+   "claim_id": "ontop_E_Y_1",
+   "expected": {
+    "canonical": "E",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "E"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "meterboard/terminal:start_Y",
+    "*"
+   ],
+   "claim_id": "cross_Y",
+   "expected": {
+    "canonical": "2",
+    "tolerance": 0.0,
+    "type": "int",
+    "value": 2
+   },
+   "op": "CROSS"
+  },
+  {
+   "args": [
+    "meterboard/display:g1"
+   ],
+   "claim_id": "read_g1",
+   "expected": {
+    "canonical": "87.9",
+    "tolerance": 0.0,
+    "type": "float",
+    "value": 87.9
+   },
+   "op": "READ"
+  },
+  {
+   "args": [
+    "meterboard/display:g2"
+   ],
+   "claim_id": "read_g2",
+   "expected": {
+    "canonical": "40",
+    "tolerance": 0.0,
+    "type": "float",
+    "value": 40.0
+   },
+   "op": "READ"
+  }
+ ],
+ "plugin": "meterboard"
+}

@@ -11,6 +11,7 @@ from typing import Any
 import streamlit as st
 from PIL import Image
 
+from knotwork.arena.schemas import domain_label
 from knotwork.posttrain import vcot
 from knotwork.studio import demo_guard, factory, forensics, guide, present, working_set
 from knotwork.studio.present import AUTO
@@ -42,15 +43,14 @@ HOLDOUT_EXAMPLES = {
     "rack_patch": "strands=12:14",
     "gauge": "radius_px=200:240",
     "panel": "gauges=4",
+    "meterboard": "meters=4",
+    "pcb": "strands=11:12",
 }
 SAMPLE = ("tangle", "T1_TRACE", 1)
-PLUGIN_LABELS = {"rack_patch": "Rack patch-bay"}
 
 
 def plugin_label(name: str) -> str:
-    return PLUGIN_LABELS.get(
-        name, name.replace("_", " ").title()
-    )  # a seven-strand braid: the flagship domain on first load
+    return domain_label(name)
 
 
 # ------------------------------------------------------------------ state
@@ -102,6 +102,7 @@ def _view_of(made: factory.Generated, seed: int) -> dict[str, Any]:
         "family": c.question.family.value,
         "seed": seed,
         "attempts": made.attempts,
+        "difficulty": c.scene.payload.get("difficulty_spec"),
         "certificate": c.certificate.model_dump(mode="json"),
         "question": c.question.model_dump(mode="json"),
         "answer": c.answer.canonical,
@@ -437,7 +438,8 @@ def _bundle_zip(directory: str, certificate: str) -> bytes:
 
 
 def _add(item: dict[str, Any]) -> working_set.AddResult:
-    return active_set().add(Path(item["dir"]), "studio", item["seed"], item["attempts"])
+    return active_set().add(Path(item["dir"]), "studio", item["seed"], item["attempts"],
+                            item.get("difficulty"))  # fmt: skip
 
 
 def _workflow(item: dict[str, Any]) -> None:
@@ -464,7 +466,8 @@ def _workflow(item: dict[str, Any]) -> None:
                 on_click="ignore", key="st_zip", help=guide.tip("st_download"),
             )  # fmt: skip
         item_key = f"{bid}_{item['seed']}"
-        qa_review(ws, bid, item_key, Path(item["dir"]), item["seed"], item["attempts"])
+        qa_review(ws, bid, item_key, Path(item["dir"]), item["seed"], item["attempts"],
+                  item.get("difficulty"))  # fmt: skip
     if add:
         result = _add(item)
         unit = "item" if result.count == 1 else "items"

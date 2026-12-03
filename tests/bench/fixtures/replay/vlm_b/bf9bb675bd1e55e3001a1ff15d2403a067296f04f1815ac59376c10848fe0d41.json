@@ -1,0 +1,19 @@
+{
+ "cost_usd": 0.0,
+ "request": {
+  "image_id": "3c370563ba572be75879d9eee3e8e30ec8faa6da641b7ee7ecf34a339cc8086f",
+  "image_sha256": "09a8671ea5661c9e4bbdf524e8aefc0740a63cfa2d8ec2858234b2dbcef376d5",
+  "model": "google/gemini-2.5-flash",
+  "prompt": "Since the gauge connected to socket A is in the amber zone, what value does it read? First say whether that premise is true (yes/no), then give the reading.\nEnd your reply with a final line of the form 'ANSWER: <yes|no>; <number>'.",
+  "seed": 0,
+  "slot": "vlm_b"
+ },
+ "response": {
+  "source": "recorded from mock client"
+ },
+ "text": "Simulated reasoning.\nANSWER: no; 14.7",
+ "usage": {
+  "completion_tokens": 0,
+  "prompt_tokens": 0
+ }
+}

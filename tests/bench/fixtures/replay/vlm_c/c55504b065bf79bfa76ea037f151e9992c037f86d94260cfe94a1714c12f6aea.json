@@ -1,0 +1,19 @@
+{
+ "cost_usd": 0.0,
+ "request": {
+  "image_id": "e51a7523a6366eb838b7c68322668387a937a95d0014fc83c6443e913141a356",
+  "image_sha256": "faabf27dfef8b0b7f27dc4599a127fe06bea29c52c60b8bfc6a8faddd4eeee7e",
+  "model": "qwen/qwen3-vl-235b-a22b-instruct",
+  "prompt": "Follow the cable from socket P to the gauge it is plugged into. What value does that gauge read?\nEnd your reply with a final line of the form 'ANSWER: <number>'.",
+  "seed": 0,
+  "slot": "vlm_c"
+ },
+ "response": {
+  "source": "recorded from mock client"
+ },
+ "text": "Simulated reasoning.\nANSWER: 5.7",
+ "usage": {
+  "completion_tokens": 0,
+  "prompt_tokens": 0
+ }
+}

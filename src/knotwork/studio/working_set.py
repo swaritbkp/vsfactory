@@ -98,10 +98,15 @@ def certified(task: dict[str, Any] | None) -> bool:
     return bool(task) and (task or {}).get("certificate", {}).get("verdict") == "CERTIFIED"
 
 
-def index_row(task: dict[str, Any], source: str, seed: int | None = None) -> dict[str, Any]:
-    """The `index.jsonl` row of a certified bundle (the pipeline's own fields, plus provenance)."""
+def index_row(
+    task: dict[str, Any], source: str, seed: int | None = None,
+    difficulty: dict[str, Any] | None = None,
+) -> dict[str, Any]:  # fmt: skip
+    """The `index.jsonl` row of a certified bundle (the pipeline's own fields, plus provenance).
+    `seed` and `difficulty` (the Studio dials) let Forensics re-sample the scene for twins."""
     bid = str(task["bundle_id"])
-    return {
+    extra = {"difficulty": difficulty} if difficulty else {}
+    return extra | {
         "answer_canonical": str(task["answer"]["canonical"]), "base_id": None, "bundle_id": bid,
         "dir": f"{BUNDLES}/{bid}", "family": str(task["family"]), "plugin": str(task["plugin"]),
         "role": "base", "scene_id": str(task.get("scene_id", "")),
@@ -204,7 +209,7 @@ class WorkingSet:
         _write_atomic(self.index, text)
 
     def add(self, bundle: Path, source: str = "studio", seed: int | None = None,
-            attempts: int = 1) -> AddResult:  # fmt: skip
+            attempts: int = 1, difficulty: dict[str, Any] | None = None) -> AddResult:  # fmt: skip
         """Copy one certified bundle in (de-duplicated by bundle id) and count its attempts."""
         task = _task(Path(bundle))
         if task is None or not certified(task):
@@ -216,7 +221,7 @@ class WorkingSet:
             if any(r["bundle_id"] == bid for r in rows):
                 return AddResult(False, bid, len(rows), "Already in the Working Set.")
             self._copy_bundle(Path(bundle), bid)
-            rows.append(index_row(task, source, seed))
+            rows.append(index_row(task, source, seed, difficulty))
             self._write_index(rows)
             meta = self.meta()
             meta["candidates"] = int(meta.get("candidates") or 0) + max(1, attempts)

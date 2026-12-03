@@ -115,6 +115,18 @@ def difficulty_scores(
     elif plugin == "panel":
         load = (float(payload.get("k", 2)) - 2) / 2
         how = f"{payload.get('k')} gauges, {payload.get('n')} cables"
+    elif plugin == "pcb":
+        load = (float(payload.get("n", 5)) - 5) / 7
+        how = f"{payload.get('n')} traces"
+    elif plugin == "meterboard":
+        insts = [i for i in payload.get("instruments") or [] if isinstance(i, dict)]
+        kinds = {str(i.get("kind")) for i in insts}
+        units = {str(i.get("unit")) for i in insts if i.get("kind") != "dial"}
+        load = (float(payload.get("k", 2)) - 2) / 2 * 0.6
+        load += max(len(kinds) - 1, 0) / 2 * 0.2 + max(len(units) - 1, 0) / 2 * 0.2
+        nk, nu = len(kinds) or 1, len(units) or 1
+        how = (f"{payload.get('k')} meters of {nk} kind{'s' * (nk > 1)}, "
+               f"{nu} unit{'s' * (nu > 1)}")  # fmt: skip
     else:
         scale = str(params.get("scale", ""))
         load = 0.5 if scale == "offset" else 0.25
@@ -123,7 +135,7 @@ def difficulty_scores(
     parts = [float(surface.get("grain", 0.0)) / 6.0, float(surface.get("noise", 0.0))]
     parts.append((1.0 - float(surface.get("dpi_scale", 1.0))) * 2.0)
     stress = 0.5 * min(parts[0], 1.0) + parts[1] * 0.5 + parts[2] * 0.5
-    if plugin in ("tangle", "rack_patch"):
+    if plugin in ("tangle", "rack_patch", "pcb"):
         stress += (11.0 - float(payload.get("stroke", 9.0))) / 8.0 * 0.5
     reasoning = spec.get("reasoning_load")
     visual = spec.get("visual_stress")
@@ -168,34 +180,48 @@ FAULT_SAMPLE = REPO_ROOT / "samples" / "fault_matrix"
 
 
 def fault_coverage(root: Path = REPO_ROOT / "artifacts") -> dict[str, Any]:
-    """Faults caught with their exact code in the newest `knot mutate` report under `root`, else
-    in the committed sample report."""
-    found = _fault_coverage(root)
-    if found["caught"] is None and root != FAULT_SAMPLE and FAULT_SAMPLE.is_dir():
-        return _fault_coverage(FAULT_SAMPLE)
-    return found
+    """Faults caught with their exact code, from the `knot mutate` report that tests the most
+    current fault classes: candidates are every report under `root` plus the committed sample.
 
-
-def _fault_coverage(root: Path) -> dict[str, Any]:
+    Ranking is by fault classes tested, never by faults caught, so a stale report from an older
+    build (say M1-M14) never shadows the full committed sample, while a fresh full local run with a
+    real miss (15 / 16) is shown, not hidden. On a tie the local report wins, newest first."""
+    found = _mutate_reports(root, local=True)
+    if root != FAULT_SAMPLE and FAULT_SAMPLE.is_dir():
+        found += _mutate_reports(FAULT_SAMPLE, local=False)
     total = len(FaultCode)
-    found: list[tuple[float, Path, dict[str, Any]]] = []
+    if not found:
+        return {"caught": None, "total": total, "report": None, "tested": 0, "injected": 0,
+                "caught_exact": 0}  # fmt: skip
+    _, _, _, path, data = max(found, key=lambda f: f[:3] + (str(f[3]),))
+    rows = [data["faults"][code] for code in FaultCode if code in data["faults"]]
+    caught = sum(
+        1 for r in rows if r.get("injected") and r.get("caught_exact") == r.get("injected")
+    )
+    return {
+        "caught": caught,
+        "total": total,
+        "report": path,
+        "tested": len(rows),
+        "injected": sum(int(r.get("injected") or 0) for r in rows),
+        "caught_exact": sum(int(r.get("caught_exact") or 0) for r in rows),
+    }
+
+
+def _mutate_reports(root: Path, *, local: bool) -> list[tuple[int, bool, float, Path, Any]]:
+    """(fault classes tested, is local, mtime, path, report) for each `knot mutate` report."""
+    out: list[tuple[int, bool, float, Path, Any]] = []
     for pattern in ("*mutate*.json", "*/*mutate*.json", "mutate/*.json", "*/mutate/*.json"):
         for path in root.glob(pattern):
             try:
                 data = read_json(path)
             except (OSError, json.JSONDecodeError):
                 continue
-            if isinstance(data, dict) and "faults" in data and "exact_catch_rate" in data:
-                found.append((path.stat().st_mtime, path, data))
-    if not found:
-        return {"caught": None, "total": total, "report": None}
-    _, path, data = max(found, key=lambda f: (f[0], str(f[1])))
-    caught = sum(
-        1
-        for row in data["faults"].values()
-        if row.get("injected") and row.get("caught_exact") == row.get("injected")
-    )
-    return {"caught": caught, "total": total, "report": path}
+            if isinstance(data, dict) and isinstance(data.get("faults"), dict) and "exact_catch_rate" in data:  # fmt: skip
+                tested = sum(1 for code in FaultCode if code in data["faults"])
+                if tested:
+                    out.append((tested, local, path.stat().st_mtime, path, data))
+    return out
 
 
 def grade_twins(suite: dict[str, Any], replies: dict[str, str]) -> dict[str, bool]:

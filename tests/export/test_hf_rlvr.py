@@ -31,7 +31,7 @@ def test_parquet_columns_and_round_trip(exported: Path, export_data: Path) -> No
     t = pq.read_table(files[0])
     assert tuple(t.column_names) == COLUMNS
     rows = t.to_pylist()
-    assert len(rows) == 33
+    assert len(rows) == 36
     tasks = {}
     for ds in export_data.iterdir():
         for line in (ds / "index.jsonl").read_text().splitlines():
@@ -60,7 +60,7 @@ def test_dataset_card(exported: Path) -> None:
 
 def test_rlvr_oracle_and_wrong(exported: Path) -> None:
     lines = [json.loads(x) for x in (exported / "rlvr" / "tasks.jsonl").read_text().splitlines()]
-    assert len(lines) == 33
+    assert len(lines) == 36
     for ln in lines:
         assert ln["reward_fn"] == REWARD_FN and ln["canary"].startswith("KNOTWORK-CANARY-")
         assert (exported / "rlvr" / ln["image_path"]).is_file()

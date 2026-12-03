@@ -18,6 +18,12 @@ from knotwork.studio import calibration, fault_proofs, present
 REPO = Path(__file__).resolve().parents[2]
 
 
+def _open_studio(timeout: int) -> AppTest:
+    """The app as a user reaches Studio: it lands on Welcome, then switches to Studio."""
+    app = AppTest.from_file(str(REPO / "apps" / "inspector.py"), default_timeout=timeout).run()
+    return app.switch_page("app_pages/studio.py").run()
+
+
 def _walk(node: Any, out: list[Any]) -> list[Any]:
     for child in getattr(node, "children", {}).values():
         out.append(child)
@@ -29,7 +35,7 @@ def _app(monkeypatch: pytest.MonkeyPatch, root: Path) -> AppTest:
     monkeypatch.setenv(storage.ROOT_ENV, str(root))
     monkeypatch.setenv("KNOTWORK_NETWORK", "deny")
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
-    return AppTest.from_file(str(REPO / "apps" / "inspector.py"), default_timeout=120).run()
+    return _open_studio(120)
 
 
 # ------------------------------------------------------------------ Model Arena
@@ -38,7 +44,7 @@ def test_model_arena_opens_offline_with_sessions_rail(monkeypatch, tmp_path: Pat
     app.switch_page("app_pages/arena.py").run()
     assert not app.exception, app.exception
     assert app.session_state["arena_home_view"] == "Showcase · 531-Call Audit"
-    assert [b.label for b in app.sidebar.button][0] == "v2 4-domain live audit"
+    assert [b.label for b in app.sidebar.button][0] == "v2 4-domain live audit · Nov 27"
     assert any("No saved sessions yet" in c.value for c in app.sidebar.caption)
     app.button_group(key="arena_home_view").set_value("New Session").run()
     assert not app.exception, app.exception

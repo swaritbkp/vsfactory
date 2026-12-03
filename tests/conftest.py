@@ -45,6 +45,8 @@ TIERS: tuple[tuple[str, str], ...] = (
     # 10-render yield gate + Forensics loop: nightly; `test_rack_patch_fast.py` stays in tier1.
     ("tests/arena/test_rack_patch.py", "tier2"),
     ("tests/bench/test_stats_budget.py", "tier0"),
+    # file digests only, about a second: every push, so an edited fixture can't wait for nightly
+    ("tests/bench/test_fixture_integrity.py", "tier0"),
     ("tests/bench/", "tier2"),
     ("tests/conformance/test_contracts.py", "tier0"),
     ("tests/conformance/test_seeds.py", "tier0"),

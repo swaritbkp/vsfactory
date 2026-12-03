@@ -13,7 +13,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 SCHEMA_VERSION = 1
-Domain = Literal["rack_patch", "tangle", "gauge", "panel"]
+Domain = Literal["rack_patch", "tangle", "gauge", "panel", "meterboard", "pcb"]
 Preset = Literal["Clean", "Hard logic", "High stress", "CVD"]
 Mode = Literal["live", "mock"]
 #: who answers a live run: OpenRouter, or any OpenAI-compatible chat-completions server
@@ -34,7 +34,16 @@ DOMAIN_LABELS: dict[str, str] = {
     "tangle": "Tangle",
     "gauge": "Gauge",
     "panel": "Panel",
+    "meterboard": "Meter board",
+    "pcb": "PCB",
 }
+
+
+def domain_label(name: str) -> str:
+    """Display name of a domain or plugin: `pcb` reads "PCB", an unknown name is title-cased."""
+    return DOMAIN_LABELS.get(name, name.replace("_", " ").title())
+
+
 PRESETS: tuple[str, ...] = ("Clean", "Hard logic", "High stress", "CVD")
 MAX_BLOCK_ITEMS = 100_000
 MAX_SPEND_USD = 250.0

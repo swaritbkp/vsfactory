@@ -24,6 +24,7 @@ from knotwork.knotcore.contracts import (
     SceneIR,
 )
 from knotwork.knotcore.seeds import SeedTree
+from knotwork.plugins.balance import run_ordinal
 from knotwork.plugins.difficulty import adjust_profile, finalize_scene, restress, with_difficulty
 from knotwork.plugins.tangle import braid, geom, layout
 from knotwork.plugins.tangle.render import halo_mask, hex_rgb, render_tangle
@@ -32,7 +33,34 @@ from knotwork.render.canvas import make_canvas, render_cfg
 
 PALETTE = ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#882255",
            "#117733", "#332288", "#000000", "#8C510A", "#1111FF"]  # fmt: skip
+#: extra colours, used only when a scene has more cables than PALETTE (so seeds within the old
+#: limits draw exactly as before); chosen so the whole wheel keeps PALETTE's own worst simulated
+#: colour-blind CIELAB separation (12.0, the CVD floor is 8.0) and >= 0.25 luminance below the plates
+EXTRA_PALETTE = ["#3C69F0", "#1E2D00", "#00D25A", "#2DB4FF", "#2D1EC3", "#3C1E5A", "#00C3E1",
+                 "#FF0F69", "#FF8700", "#1E2D2D", "#D200B4", "#1E96FF", "#A54B87", "#3C4BFF",
+                 "#FF7896", "#872D87", "#F01E3C", "#5A3C2D", "#0FD22D", "#5A3C00", "#872DC3"]  # fmt: skip
 MONO = "#2F2F2F"
+
+
+def colour_wheel(n: int) -> list[str]:
+    """PALETTE, extended with EXTRA_PALETTE only when n cables need more colours than it has."""
+    wheel = PALETTE if n <= len(PALETTE) else PALETTE + EXTRA_PALETTE
+    if n > len(wheel):
+        raise ValueError(f"unique colours support at most {len(wheel)} cables, got {n}")
+    return wheel
+
+
+def label_pool(letters: str, n: int) -> list[str]:
+    """The profile's start letters, extended with two-letter labels only when n exceeds them."""
+    single = list(letters)
+    if n <= len(single):
+        return single
+    pool = single + [a + b for a in single for b in single if a != b]
+    if n > len(pool):
+        raise ValueError(f"start labels support at most {len(pool)} cables, got {n}")
+    return pool
+
+
 #: matte industrial backplates (light enough that every palette colour keeps >= 0.2 luminance contrast)
 PLATES = [(226, 226, 220), (222, 224, 226), (230, 226, 216), (218, 222, 218)]
 FORMAT = {AnswerType.LABEL: "ANSWER: <label>", AnswerType.INT: "ANSWER: <integer>"}
@@ -114,7 +142,7 @@ class TanglePlugin:
         prof, rng = profile["tangle"], seeds.rng()
         family = profile.get("_family")
         target = int(rng.integers(prof["t2_target_count"][0], prof["t2_target_count"][1] + 1))
-        o = profile.get("_ordinal")
+        o = run_ordinal(profile)
         lo_n, hi_n = int(prof["strands"][0]), int(prof["strands"][1])
         span_n = hi_n - lo_n + 1
         if o is not None and family == Family.T2_CROSS.value:  # exact T2 balance (D-34)
@@ -142,13 +170,14 @@ class TanglePlugin:
             pay["render"]["background_rgb"] = list(PLATES[int(rng.integers(len(PLATES)))])
             if geom.validate(lay_of(pay), n, stroke) is not None:
                 continue
-            letters = list(prof["start_labels"])
+            letters = label_pool(prof["start_labels"], n)
             pay["start_labels"] = [
                 letters[int(i)] for i in rng.choice(len(letters), size=n, replace=False)
             ]
             pay["end_labels"] = [str(j + 1) for j in range(n)]
             regime = _pick(rng, regimes)
-            pal = [PALETTE[int(i)] for i in rng.permutation(len(PALETTE))]
+            wheel = colour_wheel(n) if regime == "unique" else PALETTE
+            pal = [wheel[int(i)] for i in rng.permutation(len(wheel))]
             if regime == "unique":
                 cols = pal[:n]
             elif regime == "partial":

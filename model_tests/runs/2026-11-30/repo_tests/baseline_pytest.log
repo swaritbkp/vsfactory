@@ -1,0 +1,34 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 10%]
+........................................................................ [ 21%]
+........................................................................ [ 32%]
+........................................................................ [ 43%]
+...................................s.................................... [ 54%]
+........................................................................ [ 64%]
+........................................................................ [ 75%]
+........................................................................ [ 86%]
+........................................................................ [ 97%]
+..................                                                       [100%]
+=============================== warnings summary ===============================
+tests/conformance/test_kernel_isolation.py::test_knotcore_loc_telemetry
+  /home/claude/vsfactory/tests/conformance/test_kernel_isolation.py:47: UserWarning: knotcore executable LOC 1153 exceeds the 850 review budget
+    warnings.warn(message, stacklevel=1)
+
+tests/conformance/test_kernel_isolation.py::test_knotcore_loc_telemetry
+  /home/claude/vsfactory/tests/conformance/test_kernel_isolation.py:47: UserWarning: knotcore total LOC 1576 exceeds the 1350 review budget
+    warnings.warn(message, stacklevel=1)
+
+tests/pipeline/test_io_certify.py::test_quarantine_stage_and_primary
+tests/pipeline/test_contact_sheet.py::test_contact_sheet
+tests/plugins/test_tangle_plugin.py::test_95pct_of_40_clean_scenes_certify
+tests/plugins/test_tangle_plugin.py::test_fault_hooks_raise_expected_code[M6]
+  /home/claude/vsfactory/.venv/lib/python3.11/site-packages/numpy/lib/_function_base_impl.py:1529: RuntimeWarning: invalid value encountered in subtract
+    a = op(a[slice1], a[slice2])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/conformance/test_offline_guard.py:67: address family not available on this host
+665 passed, 1 skipped, 6 warnings in 851.88s (0:14:11)

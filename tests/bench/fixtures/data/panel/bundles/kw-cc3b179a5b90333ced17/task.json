@@ -1,0 +1,1694 @@
+{
+ "answer": {
+  "canonical": "27",
+  "tolerance": 1.6,
+  "type": "float",
+  "value": 27.0
+ },
+ "bundle_id": "kw-cc3b179a5b90333ced17",
+ "canary": "KNOTWORK-CANARY-b1fd61ccddf609e2f03dd3d188844356",
+ "certificate": {
+  "agree": true,
+  "bundle_id": "kw-cc3b179a5b90333ced17",
+  "checks": [
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.5015581150534032,
+    "name": "contrast",
+    "obj_id": 79,
+    "passed": true,
+    "threshold": 0.12
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.4786483535444935,
+    "name": "contrast",
+    "obj_id": 80,
+    "passed": true,
+    "threshold": 0.12
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.46469720386439634,
+    "name": "contrast",
+    "obj_id": 81,
+    "passed": true,
+    "threshold": 0.12
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.46301362444893257,
+    "name": "contrast",
+    "obj_id": 82,
+    "passed": true,
+    "threshold": 0.12
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.4909801949249844,
+    "name": "contrast",
+    "obj_id": 83,
+    "passed": true,
+    "threshold": 0.12
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.4635006426703906,
+    "name": "contrast",
+    "obj_id": 84,
+    "passed": true,
+    "threshold": 0.12
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.46515638184279184,
+    "name": "contrast",
+    "obj_id": 85,
+    "passed": true,
+    "threshold": 0.12
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.6156327746121404,
+    "name": "contrast",
+    "obj_id": 17,
+    "passed": true,
+    "threshold": 0.12
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.6399819599142031,
+    "name": "contrast",
+    "obj_id": 35,
+    "passed": true,
+    "threshold": 0.12
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.6497819093309314,
+    "name": "contrast",
+    "obj_id": 53,
+    "passed": true,
+    "threshold": 0.12
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.5570356842160163,
+    "name": "contrast",
+    "obj_id": 71,
+    "passed": true,
+    "threshold": 0.12
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.014272877457321864,
+    "name": "crossing_color",
+    "obj_id": 79,
+    "passed": true,
+    "threshold": 0.1
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.02509109428485795,
+    "name": "crossing_color",
+    "obj_id": 80,
+    "passed": true,
+    "threshold": 0.1
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.024506251933511303,
+    "name": "crossing_color",
+    "obj_id": 83,
+    "passed": true,
+    "threshold": 0.1
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.029096773865290748,
+    "name": "crossing_color",
+    "obj_id": 81,
+    "passed": true,
+    "threshold": 0.1
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.03724282199592671,
+    "name": "crossing_color",
+    "obj_id": 85,
+    "passed": true,
+    "threshold": 0.1
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.02731720095311918,
+    "name": "crossing_color",
+    "obj_id": 83,
+    "passed": true,
+    "threshold": 0.1
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.03023383654070899,
+    "name": "crossing_color",
+    "obj_id": 84,
+    "passed": true,
+    "threshold": 0.1
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.03318704160376984,
+    "name": "crossing_color",
+    "obj_id": 85,
+    "passed": true,
+    "threshold": 0.1
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.00018130413805900192,
+    "name": "needle_tip_color",
+    "obj_id": 17,
+    "passed": true,
+    "threshold": 0.1
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.001613544891640839,
+    "name": "needle_tip_color",
+    "obj_id": 35,
+    "passed": true,
+    "threshold": 0.1
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.0034039568395405895,
+    "name": "needle_tip_color",
+    "obj_id": 53,
+    "passed": true,
+    "threshold": 0.1
+   },
+   {
+    "code": "E_BEAUTY_MISMATCH",
+    "metric": 0.0016071855942376978,
+    "name": "needle_tip_color",
+    "obj_id": 71,
+    "passed": true,
+    "threshold": 0.1
+   },
+   {
+    "code": "E_UNEXPLAINED_INK",
+    "metric": 0.0,
+    "name": "unexplained_ink",
+    "obj_id": null,
+    "passed": true,
+    "threshold": 30.0
+   },
+   {
+    "code": "E_OOB",
+    "metric": 0.0,
+    "name": "oob_mask",
+    "obj_id": null,
+    "passed": true,
+    "threshold": 0.0
+   },
+   {
+    "code": "E_OOB",
+    "metric": 0.0,
+    "name": "oob_box",
+    "obj_id": null,
+    "passed": true,
+    "threshold": 0.0
+   },
+   {
+    "code": "E_CVD_AMBIGUOUS",
+    "metric": 15.145491252114983,
+    "name": "cvd_zones",
+    "obj_id": null,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_CVD_AMBIGUOUS",
+    "metric": 15.180734316909245,
+    "name": "cvd_zones",
+    "obj_id": null,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_CVD_AMBIGUOUS",
+    "metric": 15.38001531865525,
+    "name": "cvd_zones",
+    "obj_id": null,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_CVD_AMBIGUOUS",
+    "metric": 14.909353405186812,
+    "name": "cvd_zones",
+    "obj_id": null,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_ILLEGIBLE_RES",
+    "metric": 6.0,
+    "name": "stroke_768",
+    "obj_id": 79,
+    "passed": true,
+    "threshold": 2.0
+   },
+   {
+    "code": "E_ILLEGIBLE_RES",
+    "metric": 6.0,
+    "name": "stroke_768",
+    "obj_id": 80,
+    "passed": true,
+    "threshold": 2.0
+   },
+   {
+    "code": "E_ILLEGIBLE_RES",
+    "metric": 6.0,
+    "name": "stroke_768",
+    "obj_id": 81,
+    "passed": true,
+    "threshold": 2.0
+   },
+   {
+    "code": "E_ILLEGIBLE_RES",
+    "metric": 6.0,
+    "name": "stroke_768",
+    "obj_id": 82,
+    "passed": true,
+    "threshold": 2.0
+   },
+   {
+    "code": "E_ILLEGIBLE_RES",
+    "metric": 6.0,
+    "name": "stroke_768",
+    "obj_id": 83,
+    "passed": true,
+    "threshold": 2.0
+   },
+   {
+    "code": "E_ILLEGIBLE_RES",
+    "metric": 6.0,
+    "name": "stroke_768",
+    "obj_id": 84,
+    "passed": true,
+    "threshold": 2.0
+   },
+   {
+    "code": "E_ILLEGIBLE_RES",
+    "metric": 6.0,
+    "name": "stroke_768",
+    "obj_id": 85,
+    "passed": true,
+    "threshold": 2.0
+   },
+   {
+    "code": "E_ILLEGIBLE_RES",
+    "metric": 9.0,
+    "name": "stroke_768",
+    "obj_id": 17,
+    "passed": true,
+    "threshold": 2.0
+   },
+   {
+    "code": "E_ILLEGIBLE_RES",
+    "metric": 9.604686356149273,
+    "name": "stroke_768",
+    "obj_id": 35,
+    "passed": true,
+    "threshold": 2.0
+   },
+   {
+    "code": "E_ILLEGIBLE_RES",
+    "metric": 9.486832980505138,
+    "name": "stroke_768",
+    "obj_id": 53,
+    "passed": true,
+    "threshold": 2.0
+   },
+   {
+    "code": "E_ILLEGIBLE_RES",
+    "metric": 8.746427842267952,
+    "name": "stroke_768",
+    "obj_id": 71,
+    "passed": true,
+    "threshold": 2.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 55.533916997828655,
+    "name": "crossing_angle",
+    "obj_id": 79,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_CROSSING_SPACING",
+    "metric": 1000000000.0,
+    "name": "crossing_spacing",
+    "obj_id": 79,
+    "passed": true,
+    "threshold": 32.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 55.665305938613166,
+    "name": "crossing_angle",
+    "obj_id": 80,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_CROSSING_SPACING",
+    "metric": 1000000000.0,
+    "name": "crossing_spacing",
+    "obj_id": 80,
+    "passed": true,
+    "threshold": 32.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 55.36092028356327,
+    "name": "crossing_angle",
+    "obj_id": 81,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 55.40816763685175,
+    "name": "crossing_angle",
+    "obj_id": 81,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 55.533916997828655,
+    "name": "crossing_angle",
+    "obj_id": 81,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_CROSSING_SPACING",
+    "metric": 72.22539674441634,
+    "name": "crossing_spacing",
+    "obj_id": 81,
+    "passed": true,
+    "threshold": 32.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 55.40816763685175,
+    "name": "crossing_angle",
+    "obj_id": 82,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 55.533916997828655,
+    "name": "crossing_angle",
+    "obj_id": 82,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 55.66530593861322,
+    "name": "crossing_angle",
+    "obj_id": 82,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_CROSSING_SPACING",
+    "metric": 72.22539674441606,
+    "name": "crossing_spacing",
+    "obj_id": 82,
+    "passed": true,
+    "threshold": 32.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 55.40816763685175,
+    "name": "crossing_angle",
+    "obj_id": 83,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 55.36092028356327,
+    "name": "crossing_angle",
+    "obj_id": 83,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 55.665305938613166,
+    "name": "crossing_angle",
+    "obj_id": 83,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 55.533916997828655,
+    "name": "crossing_angle",
+    "obj_id": 83,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_CROSSING_SPACING",
+    "metric": 72.81118318204295,
+    "name": "crossing_spacing",
+    "obj_id": 83,
+    "passed": true,
+    "threshold": 32.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 55.533916997828655,
+    "name": "crossing_angle",
+    "obj_id": 84,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 55.40816763685175,
+    "name": "crossing_angle",
+    "obj_id": 84,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_CROSSING_SPACING",
+    "metric": 71.81118318204325,
+    "name": "crossing_spacing",
+    "obj_id": 84,
+    "passed": true,
+    "threshold": 32.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 55.66530593861322,
+    "name": "crossing_angle",
+    "obj_id": 85,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_TANGENT_CROSSING",
+    "metric": 55.533916997828655,
+    "name": "crossing_angle",
+    "obj_id": 85,
+    "passed": true,
+    "threshold": 25.0
+   },
+   {
+    "code": "E_CROSSING_SPACING",
+    "metric": 72.22539674441668,
+    "name": "crossing_spacing",
+    "obj_id": 85,
+    "passed": true,
+    "threshold": 32.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 8.0,
+    "name": "terminal_clearance",
+    "obj_id": 83,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 8.0,
+    "name": "terminal_clearance",
+    "obj_id": 79,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 8.0,
+    "name": "terminal_clearance",
+    "obj_id": 80,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 8.0,
+    "name": "terminal_clearance",
+    "obj_id": 82,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 18.0,
+    "name": "terminal_clearance",
+    "obj_id": 79,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 18.0,
+    "name": "terminal_clearance",
+    "obj_id": 80,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 18.0,
+    "name": "terminal_clearance",
+    "obj_id": 81,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 18.0,
+    "name": "terminal_clearance",
+    "obj_id": 82,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 18.0,
+    "name": "terminal_clearance",
+    "obj_id": 83,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 18.0,
+    "name": "terminal_clearance",
+    "obj_id": 84,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 18.0,
+    "name": "terminal_clearance",
+    "obj_id": 85,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 15.811388300841896,
+    "name": "terminal_clearance",
+    "obj_id": 84,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 18.0,
+    "name": "terminal_clearance",
+    "obj_id": 85,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_TERMINAL_CLEARANCE",
+    "metric": 18.0,
+    "name": "terminal_clearance",
+    "obj_id": 81,
+    "passed": true,
+    "threshold": 8.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 19,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 20,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 21,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 22,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 23,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 24,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 37,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 38,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 39,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 40,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 41,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 42,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 55,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 56,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 57,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 58,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 59,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 60,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 73,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 74,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 75,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 76,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 77,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 78,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 86,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 87,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 88,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_LABEL_MISMATCH",
+    "metric": 1.0,
+    "name": "ocr_768",
+    "obj_id": 89,
+    "passed": true,
+    "threshold": 1.0
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.9479166666666666,
+    "name": "oracle_path",
+    "obj_id": 79,
+    "passed": true,
+    "threshold": 0.7
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.9583333333333334,
+    "name": "oracle_path",
+    "obj_id": 80,
+    "passed": true,
+    "threshold": 0.7
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.9583333333333334,
+    "name": "oracle_path",
+    "obj_id": 81,
+    "passed": true,
+    "threshold": 0.7
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.9375,
+    "name": "oracle_path",
+    "obj_id": 82,
+    "passed": true,
+    "threshold": 0.7
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.9375,
+    "name": "oracle_path",
+    "obj_id": 83,
+    "passed": true,
+    "threshold": 0.7
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.9375,
+    "name": "oracle_path",
+    "obj_id": 84,
+    "passed": true,
+    "threshold": 0.7
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.9791666666666666,
+    "name": "oracle_path",
+    "obj_id": 85,
+    "passed": true,
+    "threshold": 0.7
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8125,
+    "name": "oracle_path",
+    "obj_id": 17,
+    "passed": true,
+    "threshold": 0.35
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8541666666666666,
+    "name": "oracle_path",
+    "obj_id": 35,
+    "passed": true,
+    "threshold": 0.35
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7395833333333334,
+    "name": "oracle_path",
+    "obj_id": 53,
+    "passed": true,
+    "threshold": 0.35
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.6875,
+    "name": "oracle_path",
+    "obj_id": 71,
+    "passed": true,
+    "threshold": 0.35
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.6264900679497474,
+    "name": "oracle_crossing",
+    "obj_id": 79,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.6247091442764002,
+    "name": "oracle_crossing",
+    "obj_id": 80,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.6233828425821084,
+    "name": "oracle_crossing",
+    "obj_id": 81,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.6257369814105002,
+    "name": "oracle_crossing",
+    "obj_id": 81,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.6259580369682571,
+    "name": "oracle_crossing",
+    "obj_id": 81,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.6289589565721765,
+    "name": "oracle_crossing",
+    "obj_id": 82,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.6262138062709205,
+    "name": "oracle_crossing",
+    "obj_id": 82,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.6248511269067287,
+    "name": "oracle_crossing",
+    "obj_id": 82,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.6777922372291215,
+    "name": "oracle_tip",
+    "obj_id": 17,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7015724376159432,
+    "name": "oracle_tip",
+    "obj_id": 35,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7224340959208828,
+    "name": "oracle_tip",
+    "obj_id": 53,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7690326932532185,
+    "name": "oracle_tip",
+    "obj_id": 71,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8196889222774473,
+    "name": "oracle_object",
+    "obj_id": 19,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.6902905331492157,
+    "name": "oracle_object",
+    "obj_id": 20,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7235784104574118,
+    "name": "oracle_object",
+    "obj_id": 21,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7749938949589251,
+    "name": "oracle_object",
+    "obj_id": 22,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8190181024925361,
+    "name": "oracle_object",
+    "obj_id": 23,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.6358436391450272,
+    "name": "oracle_object",
+    "obj_id": 24,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8370242138846681,
+    "name": "oracle_object",
+    "obj_id": 37,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7488548590429016,
+    "name": "oracle_object",
+    "obj_id": 38,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7774396671633,
+    "name": "oracle_object",
+    "obj_id": 39,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8070347251386139,
+    "name": "oracle_object",
+    "obj_id": 40,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8387237081043213,
+    "name": "oracle_object",
+    "obj_id": 41,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.5794498953277325,
+    "name": "oracle_object",
+    "obj_id": 42,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8636020522241424,
+    "name": "oracle_object",
+    "obj_id": 55,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7821368509280412,
+    "name": "oracle_object",
+    "obj_id": 56,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7706921333366943,
+    "name": "oracle_object",
+    "obj_id": 57,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7454336880150156,
+    "name": "oracle_object",
+    "obj_id": 58,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8572971577693846,
+    "name": "oracle_object",
+    "obj_id": 59,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.568411324983493,
+    "name": "oracle_object",
+    "obj_id": 60,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7790763555936956,
+    "name": "oracle_object",
+    "obj_id": 73,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.6994412029246897,
+    "name": "oracle_object",
+    "obj_id": 74,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7660213626501597,
+    "name": "oracle_object",
+    "obj_id": 75,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7668257226704496,
+    "name": "oracle_object",
+    "obj_id": 76,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7822906508821859,
+    "name": "oracle_object",
+    "obj_id": 77,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.5894054554487007,
+    "name": "oracle_object",
+    "obj_id": 78,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.5686480258038429,
+    "name": "oracle_object",
+    "obj_id": 86,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.5902618351631556,
+    "name": "oracle_object",
+    "obj_id": 87,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.5947619740469234,
+    "name": "oracle_object",
+    "obj_id": 88,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.6047153852600344,
+    "name": "oracle_object",
+    "obj_id": 89,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8166845829136458,
+    "name": "oracle_object",
+    "obj_id": 11,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8062185653818181,
+    "name": "oracle_object",
+    "obj_id": 12,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8157930652845471,
+    "name": "oracle_object",
+    "obj_id": 13,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7829496396799015,
+    "name": "oracle_object",
+    "obj_id": 14,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.817380343819657,
+    "name": "oracle_object",
+    "obj_id": 15,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8390926166036075,
+    "name": "oracle_object",
+    "obj_id": 29,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8124177788687541,
+    "name": "oracle_object",
+    "obj_id": 30,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8322052738904759,
+    "name": "oracle_object",
+    "obj_id": 31,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8028038444015896,
+    "name": "oracle_object",
+    "obj_id": 32,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8249422235472492,
+    "name": "oracle_object",
+    "obj_id": 33,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8463581997454995,
+    "name": "oracle_object",
+    "obj_id": 47,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8669096976490952,
+    "name": "oracle_object",
+    "obj_id": 48,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8449839284242711,
+    "name": "oracle_object",
+    "obj_id": 49,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8394031141604945,
+    "name": "oracle_object",
+    "obj_id": 50,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8516931370359353,
+    "name": "oracle_object",
+    "obj_id": 51,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7918264514134731,
+    "name": "oracle_object",
+    "obj_id": 65,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7850586956909875,
+    "name": "oracle_object",
+    "obj_id": 66,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.8214764140456243,
+    "name": "oracle_object",
+    "obj_id": 67,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7704854921883088,
+    "name": "oracle_object",
+    "obj_id": 68,
+    "passed": true,
+    "threshold": 0.08
+   },
+   {
+    "code": "E_ORACLE_GHOST",
+    "metric": 0.7757343974304436,
+    "name": "oracle_object",
+    "obj_id": 69,
+    "passed": true,
+    "threshold": 0.08
+   }
+  ],
+  "claims_checked": 30,
+  "claims_failed": 0,
+  "codes": [],
+  "d1": {
+   "canonical": "27",
+   "tolerance": 0.0,
+   "type": "float",
+   "value": 27.0
+  },
+  "d2": null,
+  "d3": {
+   "canonical": "27.0352",
+   "tolerance": 0.9420475977369006,
+   "type": "float",
+   "value": 27.035247834388827
+  },
+  "kernel_sha256": "f9b569f985e4a59403864064adc90d4931734e9bd0916bfcaffeb7545e17d89c",
+  "kernel_version": "1.0.0",
+  "ocr_engine": "rapidocr",
+  "steps": [
+   {
+    "codes": [],
+    "evidence": {
+     "end_terminal": "panel/terminal:port_g2",
+     "ocr_text": "G2",
+     "path_px": 5475
+    },
+    "inputs": [
+     "panel/terminal:start_T"
+    ],
+    "op": "TRACE",
+    "output": "G2",
+    "step_id": "s0"
+   },
+   {
+    "codes": [],
+    "evidence": {
+     "port": "panel/terminal:port_g2"
+    },
+    "inputs": [
+     "G2"
+    ],
+    "op": "GAUGE_OF",
+    "output": "panel/gauge:g2",
+    "step_id": "s1"
+   },
+   {
+    "codes": [],
+    "evidence": {
+     "R": 130.45473569332916,
+     "axis_offset": 0.16823742612577064,
+     "center": [
+      865.0,
+      365.0
+     ],
+     "hi": 40,
+     "length": 128.0312809383585,
+     "limit": 3.9136420707998747,
+     "lo": 20,
+     "phi_needle": 91.040441235837,
+     "theta_needle": 133.86315541232045,
+     "ticks": [
+      {
+       "ocr": "00",
+       "phi": 0.0,
+       "r": 100.86185403808521,
+       "theta": 224.90359664815745,
+       "v": 0
+      },
+      {
+       "ocr": "20",
+       "phi": 67.39226914461261,
+       "r": 100.78411035475781,
+       "theta": 157.51132750354483,
+       "v": 20
+      },
+      {
+       "ocr": "40",
+       "phi": 134.61995649239964,
+       "r": 101.00123761617974,
+       "theta": 90.28364015575782,
+       "v": 40
+      },
+      {
+       "ocr": "60",
+       "phi": 202.32621719668418,
+       "r": 100.68705633848853,
+       "theta": 22.577379451473266,
+       "v": 60
+      },
+      {
+       "ocr": "80",
+       "phi": 269.97600376178286,
+       "r": 100.81694464025809,
+       "theta": 314.9275928863746,
+       "v": 80
+      }
+     ],
+     "tip": [
+      797.9932931966146,
+      295.52283886213775
+     ],
+     "tol": 0.9420475977369006
+    },
+    "inputs": [
+     "panel/gauge:g2"
+    ],
+    "op": "READ",
+    "output": [
+     27.035247834388827,
+     0.9420475977369006
+    ],
+    "step_id": "s2"
+   }
+  ],
+  "verdict": "CERTIFIED"
+ },
+ "family": "P1_READ_TRACE",
+ "files": {
+  "beauty.png": "526e24293c60a17e1251b24de0d15203d89fa4816c31b355c0fe9999d0d58b65",
+  "claims.json": "b729a60059284e8e40560c9a1b4fb49d1d9c935bd0116fc287d1138fe7db8d2e",
+  "id_buffer.png": "be4d28c60a24238c335e29f3f98ea80c2e98645154536d494026427f744ba8f9",
+  "manifest.json": "7b6a378db792a6c88a5b977490475150a8a3b671d2e0efd4864176b4b18b7f85",
+  "masks/obj_00001.png": "a88b9e24e74c8ce98fbffc29e69d14bd4af26977832d5a58811635466ec6e1ab",
+  "masks/obj_00002.png": "ad37035ca69718201751bde3c326b424a8867abf3ec6bf0cfc66c62ad887363d",
+  "masks/obj_00003.png": "923490b307953fca3d100c6e9c9c4a10dca125799b26e59bd8b2393a32a8b250",
+  "masks/obj_00004.png": "526dbb84ed9378000c07b41ad6bcea4874519d296be18b8806ae82da8a143036",
+  "masks/obj_00005.png": "c607fdbe7dc75470acf1cc5eb32cef407065250f76bff458b89a9d4cb09be887",
+  "masks/obj_00006.png": "543e85ccbf51cafef6015c73f7fd9ec8c732e8e97af9e83ffe3a7a42fab0ee95",
+  "masks/obj_00007.png": "6e1b3f79b43644afaf0015bb3d653b5c2d7a55f30ff04d44f646e68e949d7f9a",
+  "masks/obj_00008.png": "a864147dab859593a643f1b5ba55c053b0cc68130e38f2294130338fd7c42878",
+  "masks/obj_00009.png": "9fe720b792d157911922e47ef584d5b2700c8a3b7df31bd459f0323f6b1343b9",
+  "masks/obj_00010.png": "219855f23090f320994428283d39c549c1a71356fb2b51140612e198cca08779",
+  "masks/obj_00011.png": "ebaa9aae9d7282094e478ba205cc0cd17b5e08921a15fe0ca9cdfc19125e1327",
+  "masks/obj_00012.png": "5cac9701c30ea079688c9096342f66e0626b7f7c326104081acbec351a39f9eb",
+  "masks/obj_00013.png": "7c3e6088840b47c97b8f05b0582e0046af446ad0d742b6193af41355b240864d",
+  "masks/obj_00014.png": "fad3fe7f3fed216af7345a7b7e424f7bcf516599e87db11ff8972d5575858d2a",
+  "masks/obj_00015.png": "b0bf41501cacdea105129f579f4ac067fc79a896fa5829c182199651117b9d08",
+  "masks/obj_00016.png": "dfa9c935c2d2035051b97126cc3dfdaf4138909412ca45db12e5cdc4bbad9dd6",
+  "masks/obj_00017.png": "64ddebaddba7af9540709e660aae6c38d7548bb74e03738221cf22cf4b887552",
+  "masks/obj_00018.png": "de1f82e85916a8e687873278283c47ec253837b06ad889f813f1d765e13a542a",
+  "masks/obj_00019.png": "3f5ab172d6700604f9d403668b399ccbeb5b388b19eda9c24266a1ee00da0412",
+  "masks/obj_00020.png": "78e33f7e29f12819b8a76aad8024d9c91fe2125bd5ebb9ceb0a2e7c098aa7eda",
+  "masks/obj_00021.png": "25465405729d8f232f3401b4f454e49751881362ef59495951021b1ebed265e3",
+  "masks/obj_00022.png": "3b643c6f33b09183412836d1a6103133b520546e3536dc6555788ca65d6bc8a6",
+  "masks/obj_00023.png": "58bf61a8293b7431e5773008a16a0d366dfe9aef1c43a5da0da4bbedd8364cc4",
+  "masks/obj_00024.png": "5a55ec0f4f5f0cfba8237f0679b769770fe89ca127a3ea041d8400a175dba594",
+  "masks/obj_00025.png": "68ad8c260bf9201f39c51ee5eb0b7c6613b6b8ed99cd2460e81210e3d9c25ef1",
+  "masks/obj_00026.png": "0113989d0863b47a9b1fbe220d10ea6894869ba9863c61ad5044d591ad9daa9c",
+  "masks/obj_00027.png": "160d2f6e965b4941c606f686f8232033db66602615003cfd3dccb0d485292178",
+  "masks/obj_00028.png": "83439a599ad9b2defe3e1b98945f863357887c9be6096e747f3cb41807fb66f2",
+  "masks/obj_00029.png": "6d04ea032490ffc35decc83ca5ee96e6783ef53ee175b8c378b27e3abcf5e2ea",
+  "masks/obj_00030.png": "34195b69e24c22f25c30d10baf87b9e24639faedecf18636e1c17a5cf9d835ba",
+  "masks/obj_00031.png": "ac1cf772a82e1489c49591d1dbc19d9eeffdec879a7e149fc6a3ac9fa2cd4ed3",
+  "masks/obj_00032.png": "3f2131c4774a13d0d0170db3fb5b380eadf8488cafd1daf3c63b99aac3251f6e",
+  "masks/obj_00033.png": "b1b3cdd0b74ef2ef86da8db003c865de20cd9a9792b479a23d65e80a218149b3",
+  "masks/obj_00034.png": "8f0971f37d6c0a5eb764529547a0de69cc434d61e965f90674572b235545a06b",
+  "masks/obj_00035.png": "be39f90580f736c7969e6498bb14628bc41919199d72578fa535b38b4e271246",
+  "masks/obj_00036.png": "455492132501a52254290d1fc850b44ff072b72b0b7a444e1d2d186e7098c271",
+  "masks/obj_00037.png": "91eee459326778f82b5d3727a6e8ae9addc1dbea8e9cfce23f9b605dc5ba40f0",
+  "masks/obj_00038.png": "272f3d1f75058cd4c3178ba96efe966925619f85aba08643cd1e4b4a749702ea",
+  "masks/obj_00039.png": "9c3dd011175ff27e63ee5654913f22544a9541a420ab717f1f5be92454550c7d",
+  "masks/obj_00040.png": "5e47567c6992dfc1396d391c15c929c8bf27eb58bd8d3251f0a4bd7fc9b901b1",
+  "masks/obj_00041.png": "a9be220c9f6e9ccc6272f0c084056793be8c0e66c117c484b20a206124c2e2bf",
+  "masks/obj_00042.png": "f9e4d06bbf657188306193adfbbf89a122e13811f9f62dd97ae01775e2c8c63d",
+  "masks/obj_00043.png": "df06be9623a145425af69336fd1761b021a9646836b891333c4d43127db1b3dd",
+  "masks/obj_00044.png": "70f97fdb04b9285bab0983d07cd93d6ede9b488c2a4838493ddf30631d032db3",
+  "masks/obj_00045.png": "64e2d66fb5abd483639d3df88c903415213cc02b404b6924022b2eefb700af03",
+  "masks/obj_00046.png": "3a0cfff893ea3a43c12c6e171cff8c099591ecd21743966edf15f17c989eb628",
+  "masks/obj_00047.png": "b3ba1f685fccbd58653c29624932d1fb6a8f5ab344e581cbdf41f586c7a6676a",
+  "masks/obj_00048.png": "7219d4d0e18f690b483b6ff0a749dcdf5943e6d55b15d3f251c94087426f3bab",
+  "masks/obj_00049.png": "1d7acc2cffcc6040e8269d7e6fa176647f654efea239915bf9c46a9163eb0482",
+  "masks/obj_00050.png": "1daf5dbe3e51329eea5c41eaef7e82c847740955a2e3feb76589e711b50eb734",
+  "masks/obj_00051.png": "7bb82784981f46381acf7f2e3d77123f0f38ff469d7ea27714ead99999cedaee",
+  "masks/obj_00052.png": "082ba3229f21bbeccefcd652e16eed799d0ddde056e1d6a90ed98e817afedd6f",
+  "masks/obj_00053.png": "2e679b9aa42ee947335bac4255dccbe0663423aa47511131eeb766e00034949a",
+  "masks/obj_00054.png": "70313f012e45e4a710f163ab89f207572da7e8eff8dcd87630b1e7807f1cc72d",
+  "masks/obj_00055.png": "47e0dfb07ce3eb76fc580a0c6f98248fad923d0192a1b9558e325eb47fc9604e",
+  "masks/obj_00056.png": "b01b9fded71769aded6256fe9ef79ca561617931c0d5fd3c6abd2a5f243c12ad",
+  "masks/obj_00057.png": "8da5a63ddbbccdb53de865d3aa2a697e3ea4979e3d26975a51c667b11d3aff39",
+  "masks/obj_00058.png": "0a77edf0831744c7f35fa99985c825fc13d887662330dafa9e6f4a9426069418",
+  "masks/obj_00059.png": "14cf1b179f872d2dbd1b32bc2e342400f82b446471e3c2a58bad7c184e907848",
+  "masks/obj_00060.png": "77af2b19c4a971006e4dc2029822d8ffba48ef16b52c8bee9c85169803feb8ec",
+  "masks/obj_00061.png": "ffd6b15e42aa52809a0c6ee810d564008fc4d9e37079351c2aca6b3cf0fa19fc",
+  "masks/obj_00062.png": "5d22b2c0f924495a8299c8c61f8f12eb505fd3f822dcf9d7bad5d7a0cc318772",
+  "masks/obj_00063.png": "0d368de2a8ff71a5144278f8570119624867dbf40ae3db77d9f4b84245fa1cc3",
+  "masks/obj_00064.png": "afe0ce419721ad8fcedcb7d23c815737e980ce0e26914f2e00c8446021d4bf43",
+  "masks/obj_00065.png": "6b573edc57d79bf48aabe965d7b12cf8df0a139020311587e0da6049c6605b11",
+  "masks/obj_00066.png": "efa376bca8c15f3da4bae7a25443599ba82c204b8ec5cf8ba5bee5c5149fb7cb",
+  "masks/obj_00067.png": "6a6639f37ed6f1bc53d56ddb8e6bb5c7801c1077bb3530acb6eb4071db7d47c3",
+  "masks/obj_00068.png": "ba3207a798e72fdeb9474518166e56d0058dba6ebd46bccdc515fdb7358b3597",
+  "masks/obj_00069.png": "6777db1a95fe4758efec80dbf00965c46124dff4a792f55768006a702697ba5d",
+  "masks/obj_00070.png": "1fdbd40d56a0eb999fb9d547be2dd2b100fe5a791aa9e39509d5b385798a3725",
+  "masks/obj_00071.png": "03c1a7b2a93546600400b5307818e7332185b0a5da4d665746acd4d507bb8413",
+  "masks/obj_00072.png": "31dd48e9c3dc098b7f6a1c130cb4d2e99250c50376ad8af9b145f46fa681609c",
+  "masks/obj_00073.png": "2b188508dcfb8887ea4ef910d54e77e202c30299fcb696aa67e40d2c8fd70aa6",
+  "masks/obj_00074.png": "8f6b1ba1362636eadeab61805b0e4c54aefb99fcf5fcfcad72672ef2126c5fdd",
+  "masks/obj_00075.png": "f5d0a11ec91e1aafde06089b8d69563f5a9eee7895c0175bc486097544ef4cad",
+  "masks/obj_00076.png": "ba15c63cfd4c4def2b651cbc91a31bd167fbf3b118653bfc01a13ea66e3fdb40",
+  "masks/obj_00077.png": "1fa87d8b879d7451c3e271246311953f725420d4a341a26d5a923a96e632a180",
+  "masks/obj_00078.png": "c76cf82b5014df977c5f4f7dc9210b08ac01df593303b2792fdce21f58258065",
+  "masks/obj_00079.png": "7584d04737363f02bcb5330fcbd0440cfa0480354c69984b476725bedc6af6c7",
+  "masks/obj_00080.png": "a7c2988707f18c0beaeba3bf414764bea74d374b33d486628ea4b74cd2b9716a",
+  "masks/obj_00081.png": "b3af3a66a5b34b1e5f28e2393f2bd399c88702908e5a41f2d8aba7956d165137",
+  "masks/obj_00082.png": "bf4336b4ec11f0c7998ba40177f1f9c44f52c6ad6fd0e70afc5b44c1d05e108e",
+  "masks/obj_00083.png": "405c3e14e8abe73e78c5ae3ae505276f621f62296c120c0c2f4613e5ee47cd3d",
+  "masks/obj_00084.png": "61f500e0064e763c71653f5280360d0b7e42aeccfa4e0af158698e21230b1212",
+  "masks/obj_00085.png": "fa0ee4ac148c2e8d8d8d13b538e82ca9812ec566167a3c57fef48fe82ed04990",
+  "masks/obj_00086.png": "78dc79616b82e81149ca3421a69d8699ced2359f2c14bde17965754d877cadcf",
+  "masks/obj_00087.png": "3f2aed75f1cfd1412d89df2b6d08345e12a0cb23b723ca8c0f3e49cc918e8cc1",
+  "masks/obj_00088.png": "30cbffe8be9b38f3035060d8ffec040f62649ef3c8589db83a2274bd9ef447fd",
+  "masks/obj_00089.png": "a30e0b004cbf767b12ae1f56380862afc5eb303469642fae338d117b70b5cfd1"
+ },
+ "freshness_receipt_id": "116bea6cc6f9560b5adc2558de85b45fdc056752f27998566c0b5cb49bd754d6",
+ "plugin": "panel",
+ "question": {
+  "answer_type": "float",
+  "difficulty": {
+   "n_gauges": 4.0,
+   "span": 80.0
+  },
+  "difficulty_spec": null,
+  "family": "P1_READ_TRACE",
+  "options": null,
+  "premise": null,
+  "program_id": "panel/P1_READ_TRACE/6694f00d94892e43",
+  "steps": [
+   {
+    "args": [
+     "panel/terminal:start_T"
+    ],
+    "op": "TRACE",
+    "step_id": "s0"
+   },
+   {
+    "args": [
+     "$s0"
+    ],
+    "op": "GAUGE_OF",
+    "step_id": "s1"
+   },
+   {
+    "args": [
+     "$s1"
+    ],
+    "op": "READ",
+    "step_id": "s2"
+   }
+  ],
+  "text": "Follow the cable from socket T to the gauge it is plugged into. What value does that gauge read?\nEnd your reply with a final line of the form 'ANSWER: <number>'."
+ },
+ "scene_id": "4f219666f1a1e9e8cd29223aa04f74f610191a63bdc171ccd744e9ea2d3e109f",
+ "schema_version": "1.1.0",
+ "seed_path": "s:panel/s:slot/i:4/s:attempt/i:0",
+ "split": "test",
+ "twins": {
+  "base_id": null,
+  "causal_id": null,
+  "edit": null,
+  "nuisance_id": null,
+  "pixel_diff_frac": null,
+  "role": "base"
+ }
+}

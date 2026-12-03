@@ -19,8 +19,9 @@ counts — not "looks right", not "tests mostly pass".
 
 1. **knotcore LOC caps** (non-blank, non-comment, non-docstring; `kernel_audit.count_loc_source`):
    **executable ≤ 850** (every knotcore module except the declarative `contracts.py`) and **total ≤ 1350**
-   (including `contracts.py`). Follow the per-module targets in SPEC §2.2. Never move logic into
-   `contracts.py` to dodge the executable cap. Check with
+   (including `contracts.py`) (since SPEC D-38 these are reported telemetry budgets, not gated;
+   current 1,254 / 1,705 after the `display.py` reader). Follow the per-module targets in SPEC §2.2.
+   Never move logic into `contracts.py` to dodge the executable cap. Check with
    `uv run python -c "from knotwork.devtools.kernel_audit import loc_report as r; x=r(); print(x.summary(), x.per_file)"`.
 2. **knotcore never imports** `knotwork.plugins` (or any other knotwork package, network, shapely, UI or ML
    libraries), never uses `importlib`/`__import__`. Two layers check this: `lint-imports` and

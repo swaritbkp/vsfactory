@@ -33,12 +33,23 @@ RANGE_PARAMS = {
     ),
     "gauge": ("radius_px",),
     "panel": ("gauges", "extra_strands"),
+    "meterboard": ("meters", "extra_strands"),
+    "pcb": (
+        "strands",
+        "braid_length",
+        "stroke_px",
+        "jitter_amp_px",
+        "identity_slots",
+        "r2_distractor_pairs",
+    ),
 }
 CHOICE_PARAMS = {
     "tangle": ("color_regimes", "styles", "layouts"),
     "rack_patch": ("color_regimes", "styles", "layouts"),
     "gauge": ("scale_mix",),
     "panel": (),
+    "meterboard": ("instrument_mix", "seg7_units"),
+    "pcb": ("color_regimes",),
 }
 
 
@@ -121,13 +132,13 @@ def resolve(
         name = name.removeprefix(f"{plugin}.")
         if not sep:
             raise ValueError(f"holdout parameter {item!r} must look like name=value")
-        if name in RANGE_PARAMS[plugin]:
+        if name in RANGE_PARAMS.get(plugin, ()):
             record["params"][name] = _apply_range(section, name, text, ood)
-        elif name in CHOICE_PARAMS[plugin]:
+        elif name in CHOICE_PARAMS.get(plugin, ()):
             record["params"][name] = _apply_choice(section, name, text, ood)
             if ood and name == "color_regimes":
                 section["benchmark_color_regimes"] = list(section[name])
         else:
-            allowed = sorted(RANGE_PARAMS[plugin] + CHOICE_PARAMS[plugin])
+            allowed = sorted(RANGE_PARAMS.get(plugin, ()) + CHOICE_PARAMS.get(plugin, ()))
             raise ValueError(f"unknown holdout parameter {name!r} for {plugin}; known {allowed}")
     return Holdout(out, chosen if held_families else families, record)

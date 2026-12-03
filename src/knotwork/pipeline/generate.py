@@ -52,7 +52,58 @@ def load_profile(path: Path | str) -> dict[str, Any]:
         from knotwork.plugins.rack_patch.plugin import rack_section
 
         data["rack_patch"] = rack_section(data)
+    if "tangle" in data:
+        from knotwork.plugins.meterboard.plugin import meter_section
+        from knotwork.plugins.pcb.plugin import pcb_section
+
+        data["meterboard"] = meter_section(data)  # defaults under the profile's own keys
+        data["pcb"] = pcb_section(data)
+    check_profile(data)
     return data
+
+
+def _span(section: dict[str, Any], key: str) -> tuple[int, int]:
+    lo, hi = (int(x) for x in section[key])
+    return lo, hi
+
+
+def check_profile(data: dict[str, Any]) -> None:
+    """Refuse a profile whose ranges the plugins cannot draw, with the limit in the message (instead
+    of an IndexError deep inside a worker): cable counts within the label and colour pools, 2 to
+    MAX_GAUGES instruments per panel or meter board."""
+    from knotwork.plugins.panel.compose import MAX_GAUGES
+    from knotwork.plugins.tangle.plugin import EXTRA_PALETTE, PALETTE, label_pool
+
+    colours = len(PALETTE) + len(EXTRA_PALETTE)
+    problems: list[str] = []
+
+    def cables(where: str, section: dict[str, Any], lo: int, hi: int) -> None:
+        if lo < 1 or hi < lo:
+            problems.append(f"{where}: range [{lo}, {hi}] is empty or below 1")
+        try:
+            label_pool(str(data["tangle"]["start_labels"]), hi)
+        except ValueError as exc:
+            problems.append(f"{where}: {exc}")
+        if float(section.get("color_regimes", {}).get("unique", 0.0)) > 0 and hi > colours:
+            problems.append(f"{where}: unique colours support at most {colours} cables, got {hi}")
+
+    for name in ("tangle", "rack_patch", "pcb"):
+        if name in data and "strands" in data[name]:
+            lo, hi = _span(data[name], "strands")
+            if lo < 2:
+                problems.append(f"{name}.strands: at least 2 cables, got {lo}")
+            cables(f"{name}.strands", data[name], lo, hi)
+    for name, key in (("panel", "gauges"), ("meterboard", "meters")):
+        if name in data and key in data[name]:
+            lo, hi = _span(data[name], key)
+            if lo < 2 or hi > MAX_GAUGES or hi < lo:
+                problems.append(
+                    f"{name}.{key}: supports 2 to {MAX_GAUGES} instruments, got [{lo}, {hi}]"
+                )
+            e_lo, e_hi = _span(data[name], "extra_strands")
+            cables(f"{name} cables", data.get("tangle", {}), lo + e_lo, hi + e_hi)
+    if problems:
+        raise ValueError("profile limits: " + "; ".join(problems))
 
 
 def schedule(
@@ -110,9 +161,16 @@ def run_slot(job: dict[str, Any]) -> dict[str, Any]:
         except (unavailable, RuntimeError) as exc:
             quarantine.append({"skip": str(exc)[:200]})
             continue
+        except Exception as exc:  # a plugin bug skips this attempt, never the whole run
+            quarantine.append({"skip": f"{type(exc).__name__}: {str(exc)[:200]}", "error": True})
+            continue
         if job.get("burned") and json_digest(scene.model_dump(mode="json")) in job["burned"]:
             continue
-        base = run_candidate(plugin, scene, q, adir / "base", profile)
+        try:
+            base = run_candidate(plugin, scene, q, adir / "base", profile)
+        except Exception as exc:  # e.g. a render that fails on this scene: skip the attempt
+            quarantine.append({"skip": f"{type(exc).__name__}: {str(exc)[:200]}", "error": True})
+            continue
         n_cand += 1
         if not base.certified:
             quarantine.append(
@@ -257,6 +315,7 @@ def run_generate(
     certificates: dict[str, str] = {}
     n_bundles = n_certified = n_candidates = n_quarantined = 0
     failed: list[int] = []
+    errors: list[str] = []  # attempts skipped because the plugin raised (not kernel verdicts)
     for done, r in enumerate(iter_jobs(jobs, run_slot, size), 1):
         i = r["slot"]
         shard = f"shard-{i // shard_size:05d}/" if shard_size > 0 else ""
@@ -274,6 +333,7 @@ def run_generate(
                          "answer_canonical": task["answer"]["canonical"], "dir": rel,
                          "scene_id": task["scene_id"]})  # fmt: skip
             nodes += lineage.task_nodes(task, certificates)
+        errors += [str(q["skip"]) for q in r["quarantine"] if q.get("error")]
         quarantine = [q for q in r["quarantine"] if "codes" in q]
         for q in quarantine:
             by_code.update(q["codes"])
@@ -299,6 +359,7 @@ def run_generate(
         "families_expected": sorted(set(plan)), "schedule": plan, "by_family": dict(sorted(by_family.items())),
         "by_code": dict(sorted(by_code.items())), "seconds": round(seconds, 1), "workers": workers,
         "split": split, "shard_size": shard_size, "difficulty": spec_data, "holdout": held.record,
+        "plugin_errors": {"n": len(errors), "examples": sorted(set(errors))[:5]},
         "profile_overrides": {plugin: prof[plugin], "tangle": prof["tangle"]} if held.record else None,
     }  # fmt: skip
     write_json(out / "stats.json", stats)

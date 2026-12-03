@@ -26,7 +26,7 @@ from pydantic import (
 if TYPE_CHECKING:
     from knotwork.knotcore.seeds import SeedTree
 
-SCHEMA_VERSION = "1.1.0"
+SCHEMA_VERSION = "1.2.0"
 KERNEL_VERSION = "1.0.0"
 CANVAS_PX = 1024
 CONSUMPTION_PX = 768
@@ -79,6 +79,7 @@ class FaultCode(StrEnum):
     M1, M2, M3, M4, M5 = "M1", "M2", "M3", "M4", "M5"
     M6, M7, M8, M9, M10 = "M6", "M7", "M8", "M9", "M10"
     M11, M12, M13, M14 = "M11", "M12", "M13", "M14"  # panel faults
+    M15, M16 = "M15", "M16"  # meter-board faults
 
 
 _E = ErrorCode
@@ -101,6 +102,8 @@ FAULT_EXPECTED: dict[FaultCode, ErrorCode] = dict(
             _E.E_OCCLUDED_CROSSING,  # M12 occluded panel crossing
             _E.E_SCALE_MISMATCH,  # M13 target gauge needle moved
             _E.E_LABEL_MISMATCH,  # M14 gauge port labels swapped
+            _E.E_SCALE_MISMATCH,  # M15 one segment of the queried LCD dropped
+            _E.E_LABEL_MISMATCH,  # M16 a meter's printed unit differs from the manifest
         ),
         strict=True,
     )
@@ -111,6 +114,7 @@ FAULT_PLUGIN: dict[FaultCode, str] = {
     **dict.fromkeys(FaultCode, "tangle"),
     **dict.fromkeys((FaultCode.M8, FaultCode.M9), "gauge"),
     **dict.fromkeys((FaultCode.M11, FaultCode.M12, FaultCode.M13, FaultCode.M14), "panel"),
+    **dict.fromkeys((FaultCode.M15, FaultCode.M16), "meterboard"),
 }
 
 
@@ -130,6 +134,7 @@ class Op(StrEnum):
     ZONE = "ZONE"
     READ_ALL = "READ_ALL"
     GAUGE_OF = "GAUGE_OF"
+    BYPASS = "BYPASS"
 
 
 #: Exact op sequence of premise programs (P5_PREMISE_CONTROL, T_GASLIGHT); see SPEC 7.12 / 8.3.
@@ -156,6 +161,7 @@ class Family(StrEnum):
     P4_COUNT_ZONE = "P4_COUNT_ZONE"
     P5_PREMISE_CONTROL = "P5_PREMISE_CONTROL"
     T_GASLIGHT = "T_GASLIGHT"
+    P6_BYPASS = "P6_BYPASS"
 
 
 class Kind(StrEnum):
@@ -169,6 +175,7 @@ class Kind(StrEnum):
     ZONE_ARC = "zone_arc"
     OCCLUDER = "occluder"
     DECOR = "decor"
+    DISPLAY = "display"
 
 
 class ZoneName(StrEnum):
@@ -250,10 +257,30 @@ class GaugeEntry(_Model):
     port_terminal: str | None = None
     claimed_center: tuple[float, float]
     claimed_radius: float = Field(gt=0)
+    unit_obj: int | None = Field(default=None, ge=1, le=65535)  # printed power unit (READ_ALL)
+
+
+class DisplayStyle(StrEnum):
+    SEG7 = "seg7"
+    BAR = "bar"
+
+
+class DisplayEntry(_Model):
+    """A digital instrument: `window_obj` is the whole housing; `cells` are the digit cells (seg7) or
+    LED cells (bar) whose lit state the kernel reads from beauty luminance (SPEC D-52)."""
+
+    display_id: str = Field(pattern=r"^[a-z_]+/display:[A-Za-z0-9_]+$")
+    window_obj: int = Field(ge=1, le=65535)
+    style: DisplayStyle
+    cells: list[PixelBox] = Field(min_length=1, max_length=32)
+    low_obj: int | None = Field(default=None, ge=1, le=65535)
+    high_obj: int | None = Field(default=None, ge=1, le=65535)
+    unit_obj: int | None = Field(default=None, ge=1, le=65535)
+    port_terminal: str | None = None
 
 
 class RenderManifest(_Model):
-    schema_version: Literal["1.0.0", "1.1.0"] = "1.1.0"
+    schema_version: Literal["1.0.0", "1.1.0", "1.2.0"] = "1.2.0"
     plugin: str
     canvas: tuple[int, int] = (CANVAS_PX, CANVAS_PX)
     supersample: int = SUPERSAMPLE
@@ -264,6 +291,7 @@ class RenderManifest(_Model):
     objects: list[ObjectEntry] = Field(min_length=1)
     terminals: list[TerminalEntry] = Field(default_factory=list)
     gauges: list[GaugeEntry] = Field(default_factory=list)
+    displays: list[DisplayEntry] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def _referential_integrity(self) -> RenderManifest:
@@ -279,8 +307,15 @@ class RenderManifest(_Model):
         for g in self.gauges:
             refs += [g.dial_obj, g.needle_obj, *(t.tick_obj for t in g.ticks)]
             refs += [t.label_obj for t in g.ticks] + [z.zone_obj for z in g.zones]
+            refs += [g.unit_obj] if g.unit_obj is not None else []
             if g.port_terminal is not None and g.port_terminal not in tids:
                 raise ValueError(f"unknown port_terminal {g.port_terminal}")
+        for d in self.displays:
+            refs += [d.window_obj] + [
+                o for o in (d.low_obj, d.high_obj, d.unit_obj) if o is not None
+            ]
+            if d.port_terminal is not None and d.port_terminal not in tids:
+                raise ValueError(f"unknown port_terminal {d.port_terminal}")
         missing = sorted(set(refs) - known)
         if missing:
             raise ValueError(f"manifest references unknown obj_ids {missing}")

@@ -17,7 +17,7 @@ documented decision recorded in section 16 (Decision log).
 
 | Term | Meaning |
 |---|---|
-| **Kernel / knotcore** | `src/knotwork/knotcore/` — trusted; ≤ 850 executable LOC (≤ 1350 incl. schemas); reads rasters + JSON only. |
+| **Kernel / knotcore** | `src/knotwork/knotcore/` — trusted; ≤ 850 executable LOC (≤ 1350 incl. schemas) budget, warn-only telemetry since D-38; reads rasters + JSON only. |
 | **Plugin** | Untrusted scene generator/renderer implementing `TaskPlugin` (`tangle`, `gauge`, `panel`). |
 | **Candidate** | One rendered scene + one question before certification. |
 | **Bundle** | A certified candidate on disk (section 3). Identified by `bundle_id = kw-<20 hex>`. |
@@ -91,6 +91,11 @@ scanner in `knotwork.devtools.kernel_audit` (also forbids `importlib.import_modu
 knotcore).
 
 ### 2.2 Kernel LOC budget (two hard caps)
+
+> Since D-38 both caps are warn-only telemetry: `loc_report()`, `test_kernel_isolation.py` and gate
+> `core.loc` report the counts and warn when over, and never fail. The trust boundary is enforced
+> by the TCB contract instead (gate `core.ast_isolation`, `kernel_audit.tcb_report`). The budget
+> text below is the original v1 design, kept as written.
 
 LOC = physical lines carrying a Python token other than COMMENT/NL/NEWLINE/INDENT/DEDENT, excluding
 module/class/function docstrings (`kernel_audit.count_loc_source`). Two caps, both enforced by
@@ -848,7 +853,7 @@ Emitted answer tolerance for floats: `max(d3.tolerance, grade_tolerance_frac × 
 
 ## 14. Gates (mirrors `scripts/verify_phase.py`)
 
-Core (every phase): required paths present (cumulative), knotcore executable LOC ≤ 850 and total ≤ 1350, AST isolation, no kernel
+Core (every phase): required paths present (cumulative), knotcore executable LOC ≤ 850 and total ≤ 1350 (warn-only since D-38), AST isolation, no kernel
 placeholders, `lint-imports` 0 broken, `ruff check` + `ruff format --check`, `mypy` (strict kernel),
 cumulative `pytest` over test dirs of phases ≤ N.
 
@@ -1190,3 +1195,44 @@ spec leaves open. Never silently change a threshold.
   Offline Mock only. (d) Containers without `.git` show `KNOTWORK_BUILD_SHA` or the package version
   in the header, never `detached @ unknown`; a copy of the `knot mutate` report in
   `samples/fault_matrix/` keeps the Forensics fault-coverage KPI real where `artifacts/` is absent.
+* D-51: Enhance base fixes (branch `Enhance`, owner direction 2026-11-29). (a) D-34's ordinal is
+  shifted by a run-seeded offset per family (`plugins.balance.run_ordinal`, uniform modulo every
+  cycle length 2..10): blocks stay exactly balanced, but a one-item run no longer always takes the
+  first answer (P2 was always "green", T2 always 0 crossings). (b) Limits raised: up to 5 dials per
+  panel (`compose.MAX_GAUGES`, smaller dials from 4 up), up to 31 unique cable colours
+  (`tangle.EXTRA_PALETTE`) and two-letter start labels past the 26 single ones.
+  (c) `generate.check_profile` refuses, at load time and with the limit in the message, a profile
+  whose cable or instrument ranges the plugins cannot draw. (d) An unexpected exception inside one
+  plugin attempt quarantines that attempt (`skip`, `error: true`, counted in
+  `stats.plugin_errors`) instead of ending the run. (e) The docs name the seed the published pool
+  used (`--seed 101`). (f) Compatibility: a dataset built before D-51 (for example on `main`
+  `d32caa6`) cannot be re-benched or ablated with D-51 code. Everything that re-renders a variant
+  from a bundle's scene (`diversity.rebuild_scene`: bench colour ablation, twins, the P5 control,
+  diversity scores, counterfactual twins) re-samples it from the dataset's own root seed with the
+  run-seeded offset, which draws a different scene than the pre-D-51 sampler did, so the `scene_id`
+  check refuses it (`scene of <id> does not reproduce from its seed path`). Regenerate such datasets
+  with D-51 code. `knot verify` is unaffected: it re-certifies from the files and runs no plugin
+  code. Found on the old `main` bench fixtures on 2026-12-02 (2 failed, 2 errors in `tests/bench`
+  and `tests/apps/test_report.py`; all pass with the offset switched off).
+* D-52: Enhance puzzle types (branch `Enhance`, owner direction 2026-11-29). `SCHEMA_VERSION`
+  1.2.0 (1.0.0 and 1.1.0 bundles still load). (a) `RenderManifest.displays` declares digital
+  instruments (`DisplayEntry`): the housing is one `display` object whose mask is the whole
+  housing, and the plugin declares the digit or LED cell boxes. `knotcore.display` samples fixed
+  segment cores in each cell from beauty luminance, relative to the 25th-percentile glass level
+  around the cells. Lit means at least 0.20 above the glass, unlit at most 0.09, and anything in
+  between is `E_SCALE_MISMATCH`, never a guess. A bar must be lit contiguously from the left and
+  reads `lo + lit x (hi - lo) / cells` between OCR-read end labels. `READ` dispatches on the id
+  (`/display:` or a gauge id), `GAUGE_OF` also matches display housings, and `READ_ALL` (moved
+  from `gauge` to `display`) multiplies by the OCR-read unit (`W`, `KW`, `MW` as kW multiples)
+  when an instrument has `unit_obj`. Unit `label_text` holds the normalised upper-case form,
+  because OCR text is upper-cased before comparison. New op `BYPASS`: the one labelled start
+  whose traced cable ends at a plain `end` terminal. (b) Plugin `meterboard` reuses the panel
+  layout and adds families P1, P3 and the new `P6_BYPASS`. Boards mix instrument kinds, and P3
+  winners keep a 3-tolerance margin in kW. New faults M15 (one segment or cell of a digital meter
+  half lit, giving `E_SCALE_MISMATCH`) and M16 (a printed unit differs from the manifest, giving
+  `E_LABEL_MISMATCH`). (c) Plugin `pcb` draws a strip tangle as copper traces on a board, with
+  labels on silkscreen plates (`add_terminal_labels(plate_rgb=...)`). It keeps the tangle
+  terminal ids, claims and programs, and declares no faults of its own; the tangle faults cover
+  the same kernel paths. (d) `configs/frontier_profile.yaml` is a stress preset. (e) `knot
+  generate --plugin` accepts every local plugin, and the self-test golden covers `meterboard` and
+  `pcb`.

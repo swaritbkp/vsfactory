@@ -187,7 +187,7 @@ def mock_reply(
     rng = SeedTree(0).child(*path).rng()
     skill = 0.30 + 0.5 * SeedTree(0).child("arena-skill", model).rng().random()
     skill += {"Clean": 0.12, "Hard logic": -0.15, "High stress": -0.10}.get(item.preset, 0.0)
-    skill -= 0.05 if item.domain == "rack_patch" else 0.0
+    skill -= 0.05 if item.domain in ("rack_patch", "pcb") else 0.0
     roll = float(rng.random())
     truth = item.truth
     wrong = truth

@@ -1,0 +1,368 @@
+{
+ "claims": [
+  {
+   "args": [
+    "tangle/terminal:start_W"
+   ],
+   "claim_id": "trace_W",
+   "expected": {
+    "canonical": "1",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "1"
+   },
+   "op": "TRACE"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_W",
+    "*"
+   ],
+   "claim_id": "cross_W",
+   "expected": {
+    "canonical": "4",
+    "tolerance": 0.0,
+    "type": "int",
+    "value": 4
+   },
+   "op": "CROSS"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_D"
+   ],
+   "claim_id": "trace_D",
+   "expected": {
+    "canonical": "2",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "2"
+   },
+   "op": "TRACE"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_D",
+    "*"
+   ],
+   "claim_id": "cross_D",
+   "expected": {
+    "canonical": "12",
+    "tolerance": 0.0,
+    "type": "int",
+    "value": 12
+   },
+   "op": "CROSS"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_T"
+   ],
+   "claim_id": "trace_T",
+   "expected": {
+    "canonical": "4",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "4"
+   },
+   "op": "TRACE"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_T",
+    "*"
+   ],
+   "claim_id": "cross_T",
+   "expected": {
+    "canonical": "5",
+    "tolerance": 0.0,
+    "type": "int",
+    "value": 5
+   },
+   "op": "CROSS"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_A"
+   ],
+   "claim_id": "trace_A",
+   "expected": {
+    "canonical": "3",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "3"
+   },
+   "op": "TRACE"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_A",
+    "*"
+   ],
+   "claim_id": "cross_A",
+   "expected": {
+    "canonical": "13",
+    "tolerance": 0.0,
+    "type": "int",
+    "value": 13
+   },
+   "op": "CROSS"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_W",
+    "tangle/terminal:start_D",
+    0
+   ],
+   "claim_id": "ontop_WD_0",
+   "expected": {
+    "canonical": "D",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "D"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_W",
+    "tangle/terminal:start_D",
+    1
+   ],
+   "claim_id": "ontop_WD_1",
+   "expected": {
+    "canonical": "W",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "W"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_W",
+    "tangle/terminal:start_D",
+    2
+   ],
+   "claim_id": "ontop_WD_2",
+   "expected": {
+    "canonical": "W",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "W"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_W",
+    "tangle/terminal:start_D",
+    3
+   ],
+   "claim_id": "ontop_WD_3",
+   "expected": {
+    "canonical": "W",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "W"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_D",
+    "tangle/terminal:start_A",
+    0
+   ],
+   "claim_id": "ontop_DA_0",
+   "expected": {
+    "canonical": "D",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "D"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_D",
+    "tangle/terminal:start_A",
+    1
+   ],
+   "claim_id": "ontop_DA_1",
+   "expected": {
+    "canonical": "A",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "A"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_D",
+    "tangle/terminal:start_A",
+    2
+   ],
+   "claim_id": "ontop_DA_2",
+   "expected": {
+    "canonical": "D",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "D"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_D",
+    "tangle/terminal:start_A",
+    3
+   ],
+   "claim_id": "ontop_DA_3",
+   "expected": {
+    "canonical": "A",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "A"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_D",
+    "tangle/terminal:start_A",
+    4
+   ],
+   "claim_id": "ontop_DA_4",
+   "expected": {
+    "canonical": "D",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "D"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_D",
+    "tangle/terminal:start_A",
+    5
+   ],
+   "claim_id": "ontop_DA_5",
+   "expected": {
+    "canonical": "A",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "A"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_D",
+    "tangle/terminal:start_A",
+    6
+   ],
+   "claim_id": "ontop_DA_6",
+   "expected": {
+    "canonical": "D",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "D"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_D",
+    "tangle/terminal:start_A",
+    7
+   ],
+   "claim_id": "ontop_DA_7",
+   "expected": {
+    "canonical": "A",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "A"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_T",
+    "tangle/terminal:start_A",
+    0
+   ],
+   "claim_id": "ontop_TA_0",
+   "expected": {
+    "canonical": "T",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "T"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_T",
+    "tangle/terminal:start_A",
+    1
+   ],
+   "claim_id": "ontop_TA_1",
+   "expected": {
+    "canonical": "A",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "A"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_T",
+    "tangle/terminal:start_A",
+    2
+   ],
+   "claim_id": "ontop_TA_2",
+   "expected": {
+    "canonical": "A",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "A"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_T",
+    "tangle/terminal:start_A",
+    3
+   ],
+   "claim_id": "ontop_TA_3",
+   "expected": {
+    "canonical": "T",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "T"
+   },
+   "op": "ONTOP"
+  },
+  {
+   "args": [
+    "tangle/terminal:start_T",
+    "tangle/terminal:start_A",
+    4
+   ],
+   "claim_id": "ontop_TA_4",
+   "expected": {
+    "canonical": "A",
+    "tolerance": 0.0,
+    "type": "label",
+    "value": "A"
+   },
+   "op": "ONTOP"
+  }
+ ],
+ "plugin": "tangle"
+}

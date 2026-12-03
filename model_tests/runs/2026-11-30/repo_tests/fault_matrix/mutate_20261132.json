@@ -1,0 +1,390 @@
+{
+ "catch_rate": 1.0,
+ "clean": {
+  "codes_seen": {
+   "E_UNEXPLAINED_INK": 1
+  },
+  "false_quarantine_rate": 0.015625,
+  "n": 64,
+  "quarantined": 1
+ },
+ "exact_catch_rate": 1.0,
+ "faults": {
+  "M1": {
+   "caught": 4,
+   "caught_exact": 4,
+   "codes_seen": {
+    "E_CLAIM_MISMATCH": 1,
+    "E_D1_D3_MISMATCH": 1,
+    "E_OCR_FAIL": 4,
+    "E_OOB": 4,
+    "E_TRACE_NO_TERMINAL": 4
+   },
+   "examples": [
+    {
+     "bundle_id": "kw-f7ee2793c368e802f42d",
+     "codes": [
+      "E_OOB",
+      "E_OCR_FAIL",
+      "E_TRACE_NO_TERMINAL"
+     ],
+     "dir": "model_tests/runs/2026-11-30/repo_tests/fault_matrix/.mutate_20261132_work/M1_0/faulty"
+    }
+   ],
+   "expected": "E_OOB",
+   "injected": 4,
+   "plugin": "tangle",
+   "primary_match": 4
+  },
+  "M10": {
+   "caught": 4,
+   "caught_exact": 4,
+   "codes_seen": {
+    "E_BEAUTY_MISMATCH": 4,
+    "E_ORACLE_GHOST": 4
+   },
+   "examples": [
+    {
+     "bundle_id": "kw-2657595d5d2752db10ce",
+     "codes": [
+      "E_BEAUTY_MISMATCH",
+      "E_ORACLE_GHOST"
+     ],
+     "dir": "model_tests/runs/2026-11-30/repo_tests/fault_matrix/.mutate_20261132_work/M10_0/faulty"
+    }
+   ],
+   "expected": "E_BEAUTY_MISMATCH",
+   "injected": 4,
+   "plugin": "tangle",
+   "primary_match": 4
+  },
+  "M11": {
+   "caught": 4,
+   "caught_exact": 4,
+   "codes_seen": {
+    "E_CLAIM_MISMATCH": 4,
+    "E_D1_D3_MISMATCH": 3
+   },
+   "examples": [
+    {
+     "bundle_id": "kw-c46028b9987f3c0f539a",
+     "codes": [
+      "E_CLAIM_MISMATCH",
+      "E_D1_D3_MISMATCH"
+     ],
+     "dir": "model_tests/runs/2026-11-30/repo_tests/fault_matrix/.mutate_20261132_work/M11_0/faulty"
+    }
+   ],
+   "expected": "E_CLAIM_MISMATCH",
+   "injected": 4,
+   "plugin": "panel",
+   "primary_match": 4
+  },
+  "M12": {
+   "caught": 4,
+   "caught_exact": 4,
+   "codes_seen": {
+    "E_OCCLUDED_CROSSING": 4,
+    "E_ORACLE_GHOST": 4,
+    "E_WITNESS_OCCLUDED": 4
+   },
+   "examples": [
+    {
+     "bundle_id": "kw-0124a0c2fd56c1cbb032",
+     "codes": [
+      "E_ORACLE_GHOST",
+      "E_OCCLUDED_CROSSING",
+      "E_WITNESS_OCCLUDED"
+     ],
+     "dir": "model_tests/runs/2026-11-30/repo_tests/fault_matrix/.mutate_20261132_work/M12_0/faulty"
+    }
+   ],
+   "expected": "E_OCCLUDED_CROSSING",
+   "injected": 4,
+   "plugin": "panel",
+   "primary_match": 0
+  },
+  "M13": {
+   "caught": 4,
+   "caught_exact": 4,
+   "codes_seen": {
+    "E_CLAIM_MISMATCH": 3,
+    "E_D1_D3_MISMATCH": 3,
+    "E_SCALE_MISMATCH": 4,
+    "E_ZONE_UNRESOLVED": 1
+   },
+   "examples": [
+    {
+     "bundle_id": "kw-0b97bed01c886f5f850b",
+     "codes": [
+      "E_SCALE_MISMATCH",
+      "E_CLAIM_MISMATCH",
+      "E_D1_D3_MISMATCH"
+     ],
+     "dir": "model_tests/runs/2026-11-30/repo_tests/fault_matrix/.mutate_20261132_work/M13_0/faulty"
+    }
+   ],
+   "expected": "E_SCALE_MISMATCH",
+   "injected": 4,
+   "plugin": "panel",
+   "primary_match": 4
+  },
+  "M14": {
+   "caught": 4,
+   "caught_exact": 4,
+   "codes_seen": {
+    "E_D1_D3_MISMATCH": 3,
+    "E_LABEL_MISMATCH": 4,
+    "E_UNEXPLAINED_INK": 1
+   },
+   "examples": [
+    {
+     "bundle_id": "kw-bd6d16122060e0754630",
+     "codes": [
+      "E_LABEL_MISMATCH",
+      "E_D1_D3_MISMATCH"
+     ],
+     "dir": "model_tests/runs/2026-11-30/repo_tests/fault_matrix/.mutate_20261132_work/M14_0/faulty"
+    }
+   ],
+   "expected": "E_LABEL_MISMATCH",
+   "injected": 4,
+   "plugin": "panel",
+   "primary_match": 4
+  },
+  "M15": {
+   "caught": 4,
+   "caught_exact": 4,
+   "codes_seen": {
+    "E_D1_D3_MISMATCH": 3,
+    "E_SCALE_MISMATCH": 4
+   },
+   "examples": [
+    {
+     "bundle_id": "kw-284495360b416dda2873",
+     "codes": [
+      "E_SCALE_MISMATCH",
+      "E_D1_D3_MISMATCH"
+     ],
+     "dir": "model_tests/runs/2026-11-30/repo_tests/fault_matrix/.mutate_20261132_work/M15_0/faulty"
+    }
+   ],
+   "expected": "E_SCALE_MISMATCH",
+   "injected": 4,
+   "plugin": "meterboard",
+   "primary_match": 4
+  },
+  "M16": {
+   "caught": 4,
+   "caught_exact": 4,
+   "codes_seen": {
+    "E_D1_D3_MISMATCH": 1,
+    "E_LABEL_MISMATCH": 4
+   },
+   "examples": [
+    {
+     "bundle_id": "kw-b410013ae556050c1a4b",
+     "codes": [
+      "E_LABEL_MISMATCH"
+     ],
+     "dir": "model_tests/runs/2026-11-30/repo_tests/fault_matrix/.mutate_20261132_work/M16_0/faulty"
+    }
+   ],
+   "expected": "E_LABEL_MISMATCH",
+   "injected": 4,
+   "plugin": "meterboard",
+   "primary_match": 4
+  },
+  "M2": {
+   "caught": 4,
+   "caught_exact": 4,
+   "codes_seen": {
+    "E_ZORDER": 4
+   },
+   "examples": [
+    {
+     "bundle_id": "kw-3283b878229c2b778a77",
+     "codes": [
+      "E_ZORDER"
+     ],
+     "dir": "model_tests/runs/2026-11-30/repo_tests/fault_matrix/.mutate_20261132_work/M2_0/faulty"
+    }
+   ],
+   "expected": "E_ZORDER",
+   "injected": 4,
+   "plugin": "tangle",
+   "primary_match": 4
+  },
+  "M3": {
+   "caught": 4,
+   "caught_exact": 4,
+   "codes_seen": {
+    "E_LABEL_MISMATCH": 4
+   },
+   "examples": [
+    {
+     "bundle_id": "kw-f64ddfffad2f615d76fb",
+     "codes": [
+      "E_LABEL_MISMATCH"
+     ],
+     "dir": "model_tests/runs/2026-11-30/repo_tests/fault_matrix/.mutate_20261132_work/M3_0/faulty"
+    }
+   ],
+   "expected": "E_LABEL_MISMATCH",
+   "injected": 4,
+   "plugin": "tangle",
+   "primary_match": 4
+  },
+  "M4": {
+   "caught": 4,
+   "caught_exact": 4,
+   "codes_seen": {
+    "E_BEAUTY_MISMATCH": 1,
+    "E_CLAIM_MISMATCH": 3,
+    "E_CROSSING_SPACING": 4,
+    "E_OCCLUDED_CROSSING": 1,
+    "E_TANGENT_CROSSING": 4,
+    "E_ZORDER": 2
+   },
+   "examples": [
+    {
+     "bundle_id": "kw-a46aae25120f618dae6f",
+     "codes": [
+      "E_BEAUTY_MISMATCH",
+      "E_TANGENT_CROSSING",
+      "E_ZORDER",
+      "E_CROSSING_SPACING",
+      "E_CLAIM_MISMATCH"
+     ],
+     "dir": "model_tests/runs/2026-11-30/repo_tests/fault_matrix/.mutate_20261132_work/M4_0/faulty"
+    }
+   ],
+   "expected": "E_TANGENT_CROSSING",
+   "injected": 4,
+   "plugin": "tangle",
+   "primary_match": 2
+  },
+  "M5": {
+   "caught": 4,
+   "caught_exact": 4,
+   "codes_seen": {
+    "E_BEAUTY_MISMATCH": 4,
+    "E_CROSSING_SPACING": 4,
+    "E_D1_D3_MISMATCH": 2,
+    "E_ILLEGIBLE_RES": 4,
+    "E_TRACE_AMBIGUOUS": 1,
+    "E_TRACE_NO_TERMINAL": 4,
+    "E_UNEXPLAINED_INK": 1
+   },
+   "examples": [
+    {
+     "bundle_id": "kw-74aaef178e38f3fc2eec",
+     "codes": [
+      "E_BEAUTY_MISMATCH",
+      "E_ILLEGIBLE_RES",
+      "E_CROSSING_SPACING",
+      "E_TRACE_NO_TERMINAL",
+      "E_TRACE_AMBIGUOUS",
+      "E_D1_D3_MISMATCH"
+     ],
+     "dir": "model_tests/runs/2026-11-30/repo_tests/fault_matrix/.mutate_20261132_work/M5_0/faulty"
+    }
+   ],
+   "expected": "E_ILLEGIBLE_RES",
+   "injected": 4,
+   "plugin": "tangle",
+   "primary_match": 0
+  },
+  "M6": {
+   "caught": 4,
+   "caught_exact": 4,
+   "codes_seen": {
+    "E_OCCLUDED_CROSSING": 4,
+    "E_ORACLE_GHOST": 4,
+    "E_WITNESS_OCCLUDED": 4
+   },
+   "examples": [
+    {
+     "bundle_id": "kw-c07446b08d1c71ddf037",
+     "codes": [
+      "E_ORACLE_GHOST",
+      "E_OCCLUDED_CROSSING",
+      "E_WITNESS_OCCLUDED"
+     ],
+     "dir": "model_tests/runs/2026-11-30/repo_tests/fault_matrix/.mutate_20261132_work/M6_0/faulty"
+    }
+   ],
+   "expected": "E_OCCLUDED_CROSSING",
+   "injected": 4,
+   "plugin": "tangle",
+   "primary_match": 0
+  },
+  "M7": {
+   "caught": 4,
+   "caught_exact": 4,
+   "codes_seen": {
+    "E_UNEXPLAINED_INK": 4
+   },
+   "examples": [
+    {
+     "bundle_id": "kw-2ac7d827f2a19a3506fa",
+     "codes": [
+      "E_UNEXPLAINED_INK"
+     ],
+     "dir": "model_tests/runs/2026-11-30/repo_tests/fault_matrix/.mutate_20261132_work/M7_0/faulty"
+    }
+   ],
+   "expected": "E_UNEXPLAINED_INK",
+   "injected": 4,
+   "plugin": "tangle",
+   "primary_match": 4
+  },
+  "M8": {
+   "caught": 4,
+   "caught_exact": 4,
+   "codes_seen": {
+    "E_CLAIM_MISMATCH": 1,
+    "E_D1_D3_MISMATCH": 2,
+    "E_SCALE_MISMATCH": 4
+   },
+   "examples": [
+    {
+     "bundle_id": "kw-5bf35969bf346e32f842",
+     "codes": [
+      "E_SCALE_MISMATCH",
+      "E_CLAIM_MISMATCH",
+      "E_D1_D3_MISMATCH"
+     ],
+     "dir": "model_tests/runs/2026-11-30/repo_tests/fault_matrix/.mutate_20261132_work/M8_0/faulty"
+    }
+   ],
+   "expected": "E_SCALE_MISMATCH",
+   "injected": 4,
+   "plugin": "gauge",
+   "primary_match": 4
+  },
+  "M9": {
+   "caught": 4,
+   "caught_exact": 4,
+   "codes_seen": {
+    "E_D1_D3_MISMATCH": 4,
+    "E_NEEDLE_OFFCENTER": 4
+   },
+   "examples": [
+    {
+     "bundle_id": "kw-89ee56f5e1b842225777",
+     "codes": [
+      "E_NEEDLE_OFFCENTER",
+      "E_D1_D3_MISMATCH"
+     ],
+     "dir": "model_tests/runs/2026-11-30/repo_tests/fault_matrix/.mutate_20261132_work/M9_0/faulty"
+    }
+   ],
+   "expected": "E_NEEDLE_OFFCENTER",
+   "injected": 4,
+   "plugin": "gauge",
+   "primary_match": 4
+  }
+ },
+ "n_per_fault": 4
+}

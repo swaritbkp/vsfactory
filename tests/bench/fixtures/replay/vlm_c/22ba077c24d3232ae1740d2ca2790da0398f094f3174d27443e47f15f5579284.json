@@ -1,0 +1,19 @@
+{
+ "cost_usd": 0.0,
+ "request": {
+  "image_id": "4c54f19ddd4b3dd7f7b08900c1c577345385abf12de4ebea1a0ae36a9db1de97",
+  "image_sha256": "f97f009e43236cd422250ce3a9ad8e173a04d2c442fea470e37ac92ae703cda5",
+  "model": "qwen/qwen3-vl-235b-a22b-instruct",
+  "prompt": "What value does gauge G2 read?\nEnd your reply with a final line of the form 'ANSWER: <number>'.",
+  "seed": 0,
+  "slot": "vlm_c"
+ },
+ "response": {
+  "source": "recorded from mock client"
+ },
+ "text": "Simulated reasoning.\nANSWER: 31.1",
+ "usage": {
+  "completion_tokens": 0,
+  "prompt_tokens": 0
+ }
+}

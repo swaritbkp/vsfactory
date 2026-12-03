@@ -1,0 +1,51 @@
+{
+ "by_code": {},
+ "by_family": {
+  "P1_READ_TRACE": 3,
+  "P2_ZONE_TRACE": 2,
+  "P3_ARGMAX_PORT": 2,
+  "P4_COUNT_ZONE": 1,
+  "P5_PREMISE_CONTROL": 2,
+  "T_GASLIGHT": 2
+ },
+ "difficulty": null,
+ "false_quarantine_rate": 0.0,
+ "families_expected": [
+  "P1_READ_TRACE",
+  "P2_ZONE_TRACE",
+  "P3_ARGMAX_PORT",
+  "P4_COUNT_ZONE",
+  "P5_PREMISE_CONTROL",
+  "T_GASLIGHT"
+ ],
+ "holdout": {},
+ "n_base_certified": 12,
+ "n_bundles": 12,
+ "n_candidates": 12,
+ "n_quarantined": 0,
+ "n_requested": 12,
+ "plugin": "panel",
+ "plugin_errors": {
+  "examples": [],
+  "n": 0
+ },
+ "profile_overrides": null,
+ "schedule": [
+  "T_GASLIGHT",
+  "P4_COUNT_ZONE",
+  "T_GASLIGHT",
+  "P1_READ_TRACE",
+  "P1_READ_TRACE",
+  "P5_PREMISE_CONTROL",
+  "P3_ARGMAX_PORT",
+  "P2_ZONE_TRACE",
+  "P5_PREMISE_CONTROL",
+  "P3_ARGMAX_PORT",
+  "P2_ZONE_TRACE",
+  "P1_READ_TRACE"
+ ],
+ "seconds": 89.8,
+ "shard_size": 0,
+ "split": "test",
+ "workers": 1
+}

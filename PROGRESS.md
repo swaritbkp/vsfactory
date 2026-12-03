@@ -4,6 +4,10 @@ Repository: https://github.com/swaritbkp/vsfactory (public). Environment: Window
 Python 3.11.15 (`.venv`), offline only (no `OPENROUTER_API_KEY` set; paid runs capped at $5 by the owner
 until the Phase 5 budget review).
 
+> Dec 1 note (branch `Enhance`): the log now ends with an "After v2" section covering the meter
+> board and PCB plugins, the fresh-seed test report, the six-domain Studio and the review note.
+> Earlier entries are kept as written.
+
 > v2 note (2026-11-27): this is a historical build log. Since SPEC D-38 the 850 / 1350 knotcore LOC
 > budgets are informational telemetry and the trust boundary is enforced by the TCB contract; the
 > fault matrix is now M1–M14 (56 / 56 caught, 0 / 56 clean rejected). Current results live in
@@ -85,3 +89,23 @@ Gate re-run: PASSED, knotcore untouched (819 / 850 executable LOC).
 * CI fix for Ubuntu (D-35): platform-neutral replay keys, shipped derived fixture renders,
   platform-tagged golden. `report/summary.py`, `report/figures.py` (6 of the 11 required figures),
   `knot report` (self-contained HTML). Not done yet: 6.1 (11 figures), 6.2 inspector, 6.4-6.6 docs/deck.
+
+## After v2 (2026-11-27 to 2026-12-01)
+The v2 submission lock (`d32caa6` on `main`) added `rack_patch`, Model Arena, the post-training
+engine, the Studio pages and the v2 live audit. Its results are in `README.md` section 5 and
+`docs/evidence/v2_live_audit/`. Work since then is on branch `Enhance`, not yet merged to `main`:
+
+* `0c9c857`: run-seeded answer balance, raised profile limits with a load-time profile check, and
+  generation that skips a failing candidate instead of crashing.
+* `01a1230`: two new plugins. `meterboard` mixes analogue dials, 7-segment LCDs and LED bars with
+  W / kW / MW units and adds the family `P6_BYPASS`; `pcb` draws the tangle as copper traces. The
+  kernel gained a display reader (segments and bar cells) and faults M15 / M16. Golden: 102 bundles.
+* `11a5bad`, `13a72c5`: the Dec 1 test report `model_tests/test_2026-12-01_0140IST.md`: fault matrix
+  256 / 256 on fresh seeds, 384 / 385 certified, Claude model test on six domains (Opus 5.5 79.2 %,
+  Sonnet 5.5 54.2 %, Haiku 5.5 43.8 %, first try, 96 items).
+* `a5522ed`: counterfactual twins fixed for `meterboard` and `pcb` datasets.
+* `f665510`: `ERIC.md`, the step-by-step user guide.
+* Dec 1 (this commit): the Studio, Forensics, Human Eval, Export and Model Arena pages take all six
+  domains; Model Arena shows the Dec 1 Claude test beside the Nov 27 audit; Working Set items get
+  counterfactual twins; the starter Working Set has one item per domain; 716 offline tests. Review
+  note: `docs/REVIEW_ENHANCE.md`.

@@ -1,11 +1,13 @@
 {
- "by_code": {},
+ "by_code": {
+  "E_UNEXPLAINED_INK": 1
+ },
  "by_family": {
   "P1_READ_TRACE": 5,
   "T_GASLIGHT": 1
  },
  "difficulty": null,
- "false_quarantine_rate": 0.0,
+ "false_quarantine_rate": 0.142857,
  "families_expected": [
   "P1_READ_TRACE",
   "T_GASLIGHT"
@@ -13,20 +15,24 @@
  "holdout": {},
  "n_base_certified": 6,
  "n_bundles": 6,
- "n_candidates": 6,
- "n_quarantined": 0,
+ "n_candidates": 7,
+ "n_quarantined": 1,
  "n_requested": 6,
  "plugin": "panel",
+ "plugin_errors": {
+  "examples": [],
+  "n": 0
+ },
  "profile_overrides": null,
  "schedule": [
   "P1_READ_TRACE",
   "P1_READ_TRACE",
   "P1_READ_TRACE",
+  "T_GASLIGHT",
   "P1_READ_TRACE",
-  "P1_READ_TRACE",
-  "T_GASLIGHT"
+  "P1_READ_TRACE"
  ],
- "seconds": 147.2,
+ "seconds": 25.8,
  "shard_size": 0,
  "split": "test",
  "workers": 0

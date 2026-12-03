@@ -23,6 +23,7 @@ from knotwork.knotcore.contracts import (
     SceneIR,
 )
 from knotwork.knotcore.seeds import SeedTree
+from knotwork.plugins.balance import run_ordinal
 from knotwork.plugins.difficulty import adjust_profile, finalize_scene, restress, with_difficulty
 from knotwork.plugins.gauge import geom
 from knotwork.plugins.gauge.render import M8_SWEEP, M9_SHIFT, bezel_width, draw_dial
@@ -78,8 +79,9 @@ def pick_value(rng: np.random.Generator, d: dict[str, Any], tol_units: float, zo
 
 
 def ordinal(profile: dict[str, Any], k: int = 1) -> int | None:
-    """This slot's index among same-family slots of the run (generator hint, D-34), or None."""
-    o = profile.get("_ordinal")
+    """This slot's index among same-family slots of the run (generator hint, D-34), shifted by the
+    run-seeded offset (`balance.run_ordinal`), or None."""
+    o = run_ordinal(profile)
     return None if o is None else int(o) // k
 
 

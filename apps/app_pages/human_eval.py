@@ -11,6 +11,7 @@ import pandas as pd
 import streamlit as st
 
 from knotwork.arena import showcase
+from knotwork.arena.schemas import domain_label
 from knotwork.pipeline.io import read_json, read_jsonl
 from knotwork.studio import calibration, factory, guide, present, review
 from studio_ui import dataset_select, review_controls
@@ -64,7 +65,7 @@ def _verdict(row: dict[str, Any], item: dict[str, Any]) -> None:
             st.badge("Correct", color="green", icon=":material/check_circle:")
         else:
             st.badge("Incorrect", color="red", icon=":material/cancel:")
-        st.caption(f"{item['plugin'].title()} · {item['family']}", width="content")
+        st.caption(f"{domain_label(item['plugin'])} · {item['family']}", width="content")
     a, b, c = st.columns(3)
     a.metric("Your answer", row["response"])
     b.metric("Certified answer", row["truth"])

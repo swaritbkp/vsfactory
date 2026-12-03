@@ -1,12 +1,12 @@
 {
  "beacon_url": null,
- "canary": "KNOTWORK-CANARY-1c811935a08fccf7e715d0bfcb48deb7",
- "emission_mask_commit": "82bb7bac7beae5b588afe1355a62fa965b700e022eab84001358a1a31479499b",
+ "canary": "KNOTWORK-CANARY-b1fd61ccddf609e2f03dd3d188844356",
+ "emission_mask_commit": "e2d08449c5b32ee123dcb8fb58789c4fc8ce3277ade073692a3c7bad0350b77e",
  "fetched_at_utc": null,
- "protocol_commit": "fa5e79ac4475d3f788a6f691dfee34441137f1d4c0eedf9e36ac189c42cf4d5f",
+ "protocol_commit": "366b687f15e148f0c1ed97ab878d58c701f9537f599c7a12aee33812e3872e1f",
  "randomness_hex": "0e5648c67dd3696545d143ca40ed085f7108fd5535379286526d9e2b44aae79f",
- "receipt_id": "49a5a40c675d018927095b6bfa89d49b02b8e0fddbf8d39ecd8f20118693a117",
- "root_seed": 103192788367666567823302578089412187077,
+ "receipt_id": "116bea6cc6f9560b5adc2558de85b45fdc056752f27998566c0b5cb49bd754d6",
+ "root_seed": 283827761189200342963192994134035315060,
  "round": 3,
  "source": "offline"
 }

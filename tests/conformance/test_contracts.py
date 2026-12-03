@@ -81,13 +81,14 @@ def _cert(**kw: object) -> C.Certificate:
 
 
 def test_fault_map_is_complete_and_exact() -> None:
-    assert [f.value for f in C.FaultCode] == [f"M{i}" for i in range(1, 15)]
+    assert [f.value for f in C.FaultCode] == [f"M{i}" for i in range(1, 17)]
     assert set(C.FAULT_EXPECTED) == set(C.FaultCode)
     first_ten = [C.FAULT_EXPECTED[f] for f in list(C.FaultCode)[:10]]
     assert len(set(first_ten)) == 10
     assert C.FAULT_EXPECTED[C.FaultCode.M10] is C.ErrorCode.E_BEAUTY_MISMATCH
     assert {C.FAULT_PLUGIN[f] for f in (C.FaultCode.M8, C.FaultCode.M9)} == {"gauge"}
-    assert {C.FAULT_PLUGIN[f] for f in list(C.FaultCode)[10:]} == {"panel"}
+    assert {C.FAULT_PLUGIN[f] for f in list(C.FaultCode)[10:14]} == {"panel"}
+    assert {C.FAULT_PLUGIN[f] for f in list(C.FaultCode)[14:]} == {"meterboard"}
     assert set(C.FAULT_PLUGIN) == set(C.FaultCode)
 
 

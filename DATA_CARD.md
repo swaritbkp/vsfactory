@@ -2,8 +2,8 @@
 
 ## Summary
 
-Knotwork produces procedurally generated `(image, question, answer, evidence)` bundles in four
-domains of industrial scenes. Every released bundle carries a certificate from an import-isolated
+Knotwork produces procedurally generated `(image, question, answer, evidence)` bundles in six
+domains of industrial scenes (four at the v2 lock; `meterboard` and `pcb` were added on 2026-12-01). Every released bundle carries a certificate from an import-isolated
 verification kernel. The kernel re-derived the answer from the rendered object masks,
 cross-checked it against the visible image, and found it equal to the generator's symbolic answer.
 The same bundles feed evaluation (Model Arena, Harbor tasks) and post-training (grounded
@@ -17,8 +17,10 @@ chain-of-thought SFT, DPO pairs, GRPO data with a deterministic reward).
 | `tangle` | Cables woven from braid words in strip or horseshoe layouts; answers depend on over/under crossings | `T1_TRACE`, `T2_CROSS`, `T3_ONTOP` |
 | `gauge` | Analog dials with varied bezels, faces, tints, grime and glass glare; linear scales; green / amber / red zones | `G1_READ`, `G2_ZONE` |
 | `panel` | Lettered sockets cabled through a tangle to labelled gauges | `P1_READ_TRACE`, `P2_ZONE_TRACE`, `P3_ARGMAX_PORT`, `P4_COUNT_ZONE`, `P5_PREMISE_CONTROL`, `T_GASLIGHT` |
+| `meterboard` | Lettered feeders cabled through a tangle to a mix of analogue dials, 7-segment LCDs and LED bar meters, each printing its own unit (W, kW or MW). The kernel reads LCD digits from lit segments, bars from lit cells and units by OCR. | `P1_READ_TRACE`, `P3_ARGMAX_PORT`, `P6_BYPASS` |
+| `pcb` | The tangle drawn as tinned or gold copper traces on a solder-mask board, with lettered connector pins, numbered chip pins, vias and silkscreen | `T1_TRACE`, `T2_CROSS`, `T3_ONTOP` |
 
-Eleven families in total:
+Twelve families in total (eleven at the v2 lock):
 
 - `T1`: trace a cable to its end.
 - `T2`: count the crossings on a cable.
@@ -30,6 +32,10 @@ Eleven families in total:
 - `P4`: count the gauges in a zone.
 - `P5`: a true premise about a traced gauge, to confirm and read.
 - `T_GASLIGHT`: the matched false premise, to reject and read.
+- `P6`: name the feeder that bypasses metering and ends at a blank pad (meter board only).
+
+On the meter board, `P1` answers in the meter's own unit, and `P3` compares power across units (for
+example 0.048 MW against 9.6 kW).
 
 ## How labels are guaranteed
 
@@ -48,8 +54,8 @@ passes. Every other bundle is quarantined with an exact `E_*` code.
 
 The kernel's behaviour is pinned two ways:
 
-- a fault-injection matrix of 14 renderer bug classes, 4 injections each: 56 / 56 caught, 0 / 56
-  clean controls rejected (all 14 classes and 56 injections were self-designed by the team as
+- a fault-injection matrix of 16 renderer bug classes, 4 injections each: 64 / 64 caught, 1 / 64
+  clean controls rejected (all 16 classes and 64 injections were self-designed by the team as
   adversarial corruptions; this is not an external mutation-testing framework);
 - a golden set of 66 bundles regenerated and re-verified on every `knot selftest`.
 
@@ -58,7 +64,10 @@ The kernel's behaviour is pinned two ways:
 | Set | Size | Notes |
 |---|---|---|
 | Benchmark pool (`split=test`, seed 101) | 600 base items per plugin for `tangle`, `gauge` and `panel` | Monochrome cables. Rejection rate 0.5 % `tangle`, 0.7 % `gauge`, 6.1 % `panel`. |
-| Golden self test (seed 1234) | 66 bundles: 18 `tangle`, 12 `gauge`, 36 `panel` | 2 base items per family plus twins. `rack_patch` is not in the golden set. |
+| Golden self test (seed 1234) | 102 bundles: 18 `tangle`, 12 `gauge`, 36 `panel`, 18 `meterboard`, 18 `pcb` (66 at the v2 lock, before the last two) | 2 base items per family plus twins. `rack_patch` is not in the golden set. |
+| Dec 1 test pool (seed 20261201) | 96 items, 16 per domain over 12 families | Used for the Claude model test; rebuilt offline by `model_tests/build_pool.py`, not committed |
+| Dec 1 certification run | 385 candidates, 64 per plugin over the pool seed and four fresh seeds | 384 certified; `meterboard` and `pcb` 64 / 64 each |
+| Studio starter Working Set | 6 certified items, one per domain | `samples/starter_working_set/`, rebuilt by `scripts/build_starter_set.py` |
 | `rack_patch` yield gate | 10 renders | 10 / 10 certified, 8 / 10 on the first attempt (`tests/arena/test_rack_patch.py`) |
 | Committed samples | twin triples, live failures, fault proof, demo forensics | [`samples/`](samples/README.md); 768-px JPEG previews |
 
@@ -161,6 +170,15 @@ Saturated block × model cells), with training seeds 10,000–10,599 disjoint fr
 table and provenance attestation are in
 [`docs/evidence/v2_live_audit/posttrain_summary.json`](docs/evidence/v2_live_audit/posttrain_summary.json).
 
+### Claude model test, six domains (2026-12-01)
+
+Three Claude models (Opus 5.5, Sonnet 5.5, Haiku 5.5) answered the 96-item Dec 1 pool, each item
+twice, seeing only the image and the question. First-try accuracy: Opus 79.2 % (76/96), Sonnet
+54.2 % (52/96), Haiku 43.8 % (42/96), against 24.4 % for uniform guessing. Rack patch-bay and PCB
+tracing are among the hardest domains for all three; gauge reading is near the ceiling. These items,
+models and settings differ from the v2 audit, so the two result sets are reported side by side and
+never merged. Full report: [`model_tests/test_2026-12-01_0140IST.md`](model_tests/test_2026-12-01_0140IST.md).
+
 ## Intended use
 
 - Evaluating and diagnosing vision-language models on cable tracing, crossing counting, gauge
@@ -188,6 +206,9 @@ defects) is consolidated in [`README.md` section 10, Failure cases](README.md#10
   against a 0.164 limit. All other probe, balance and duplicate checks pass.
 - **`rack_patch` coverage.** Its live results come from one small audit (12 items per block). It is
   not in the golden set, and its shortcut probes have not been run on a full split.
+- **`meterboard` and `pcb` coverage.** Both are in the golden set and the Dec 1 fault matrix, but
+  their model results come from one 16-item-per-domain test, they have no paid live run through
+  Model Arena yet, and their shortcut probes and diversity scores have not been run.
 - **Gauge scales.** All gauge scales are linear.
 - **Reproducibility.** Raster bits reproduce on the platform that recorded the golden. On other
   platforms answers and verdicts reproduce, but bundle ids may differ (SPEC D-35).

@@ -67,6 +67,6 @@ samples/starter_working_set --out <file>` re-certifies it from files alone (SPEC
 
 ## `fault_matrix/`: the committed `knot mutate` report
 
-`mutate_report.json` is the full fault-matrix report (14 / 14 fault types, 56 / 56 injections caught
+`mutate_report.json` is the full fault-matrix report (16 / 16 fault types, 64 / 64 injections caught
 with their exact code). Forensics reads it for the fault-coverage KPI where `artifacts/` is absent,
 such as the Cloud Run image; a fresh `knot mutate` under `artifacts/` takes precedence.
