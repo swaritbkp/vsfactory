@@ -128,7 +128,13 @@ def header(page: str | None) -> None:
         with col_status, st.container(horizontal=True, vertical_alignment="center", gap="small"):
             ws_pill()
             if demo_guard.is_public_demo():
-                if demo_guard.byok_allowed():
+                if demo_guard.server_live_allowed():
+                    st.badge(
+                        "Live Demo Sandbox · <=5 items · $0.50/run · capped demo key",
+                        icon=":material/shield:",
+                        color="blue",
+                    )
+                elif demo_guard.byok_allowed():
                     st.badge(
                         "BYOK Sandbox · <=5 items · $0.50 cap · RAM-only key",
                         icon=":material/shield:",

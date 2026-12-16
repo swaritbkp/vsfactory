@@ -87,7 +87,8 @@ gcloud run deploy knotwork-demo --image asia-south1-docker.pkg.dev/PROJECT_ID/kn
   --set-env-vars KNOTWORK_PUBLIC_DEMO=1,KNOTWORK_NETWORK=deny --allow-unauthenticated
 ```
 
-Do not pass `OPENROUTER_API_KEY` to the service. The sandbox ignores it.
+Do not pass `OPENROUTER_API_KEY` to the service unless you also turn on Live Demo Runs
+(section 2b); otherwise the sandbox ignores it.
 
 ## 2. Smoke check
 
@@ -119,6 +120,52 @@ The same check runs locally against the image:
 ```bash
 docker run --rm -p 8080:8080 -e PORT=8080 -e KNOTWORK_PUBLIC_DEMO=1 knotwork:v2
 ```
+
+## 2b. Optional: Live Demo Runs on a capped server key (finale demo)
+
+`KNOTWORK_DEMO_SERVER_LIVE=1` (together with `KNOTWORK_PUBLIC_DEMO=1`) lets anyone on the page run
+a small live campaign on **our** OpenRouter key, with no key field anywhere. Every other sandbox
+rule above still holds. What the server enforces (`demo_guard.server_live_problems`,
+`live_budget.admit`, both called from `planning.start` / `planning.resume`):
+
+| Guard | Value | Where to change it |
+|---|---|---|
+| Items per run | 5, in 1 block, *k* = 1 | `demo_guard.SERVER_LIVE_LIMITS` |
+| Models | at most 3, only `openai/gpt-5.4`, `google/gemini-2.5-flash`, `qwen/qwen3-vl-235b-a22b-instruct` | `demo_guard.SERVER_LIVE_MODELS` |
+| Spend per run | $0.50 (the runner stops at the cap) | `demo_guard.SERVER_LIVE_LIMITS` |
+| Provider | OpenRouter only; the custom-endpoint mode is hidden so the key never goes elsewhere | — |
+| Total budget | $20, checked before every launch against OpenRouter's own spend counter for the key (`GET /api/v1/key`, field `usage`); if the counter cannot be read, the run is refused | env `KNOTWORK_DEMO_SPEND_CAP_USD` |
+| Runs per hour | 3 per browser session, 12 per server instance | env `KNOTWORK_DEMO_LIVE_RUNS_PER_HOUR` (instance) |
+
+The total budget reads OpenRouter's counter, so it covers every instance and survives restarts,
+but only if the key is used for nothing else: **create a separate key for the demo**, and give
+it its own credit limit on OpenRouter (Keys → the key → credit limit, for example $20) as a
+second guard. The hourly run limits are kept per instance in `/tmp` and reset on restart; they
+slow down abuse, the dollar budget stops it.
+
+Store the key in Secret Manager rather than as a plain variable, so it never shows in the
+service's settings page:
+
+```bash
+printf '%s' 'sk-or-v1-…' | gcloud secrets create knotwork-demo-openrouter --data-file=-
+gcloud secrets add-iam-policy-binding knotwork-demo-openrouter \
+  --member="serviceAccount:$(gcloud run services describe knotwork-demo --region asia-south1 \
+            --format 'value(spec.template.spec.serviceAccountName)')" \
+  --role=roles/secretmanager.secretAccessor
+gcloud run services update knotwork-demo --region asia-south1 \
+  --set-secrets OPENROUTER_API_KEY=knotwork-demo-openrouter:latest \
+  --update-env-vars KNOTWORK_DEMO_SERVER_LIVE=1,KNOTWORK_DEMO_SPEND_CAP_USD=20
+```
+
+If `serviceAccountName` prints nothing, the service runs as the default compute service account
+(`PROJECT_NUMBER-compute@developer.gserviceaccount.com`); use that. Keep `KNOTWORK_NETWORK=deny`:
+the page process still makes no network calls except the budget check, and each live runner is
+allowed only `openrouter.ai`.
+
+Smoke check after the update: open Model Arena → New Session → `Live · OpenRouter`, click
+**Use the live demo preset**, launch, and confirm the run finishes with real replies. To close
+live runs at once, set `KNOTWORK_DEMO_SERVER_LIVE=0` (or remove it) and the page is back to
+Offline Mock only.
 
 ## 3. Cost and teardown
 

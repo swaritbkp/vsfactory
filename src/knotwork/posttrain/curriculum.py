@@ -226,6 +226,22 @@ def _trials_of(item: ItemRecord, trials: dict[str, TrialRecord]) -> list[TrialRe
                   key=lambda t: t.trial_id)  # fmt: skip
 
 
+def _grpo_row(item: ItemRecord, image: str, boxes: list[list[int]], info: dict[str, Any],
+              kernel_sha: str, split: str) -> dict[str, Any]:  # fmt: skip
+    """One verl GRPO record (verl's native schema) of a certified item with a grounded trace."""
+    extra = {"bundle_id": item.bundle_id, "block_id": item.block_id, "domain": item.domain,
+             "family": item.family, "seed": item.seed, "kernel_sha256": kernel_sha,
+             "vcot_boxes_1000": boxes, "regime": info.get("regime") or "",
+             "sampling_weight": float(info.get("weight") or 0.0), "split": split}  # fmt: skip
+    return {
+        "data_source": f"knotwork/{item.domain}", "ability": "visual_reasoning",
+        "prompt": [{"role": "user", "content": "<image>" + prompt_text(item.question)}],
+        "images": [{"image": image}],
+        "reward_model": {"style": "rule", "ground_truth": json.dumps(item.answer, sort_keys=True)},
+        "extra_info": extra,
+    }  # fmt: skip
+
+
 def build_records(
     cfg: SessionConfig,
     items: list[ItemRecord],
@@ -247,16 +263,7 @@ def build_records(
         prompt = prompt_text(item.question)
         info = block_info.get(item.block_id, {})
         truth = json.dumps(item.answer, sort_keys=True)
-        extra = {"bundle_id": item.bundle_id, "block_id": item.block_id, "domain": item.domain,
-                 "family": item.family, "seed": item.seed, "kernel_sha256": kernel_sha,
-                 "vcot_boxes_1000": trace.boxes_1000, "regime": info.get("regime") or "",
-                 "sampling_weight": float(info.get("weight") or 0.0), "split": "eval_mined"}  # fmt: skip
-        grpo.append({
-            "data_source": f"knotwork/{item.domain}", "ability": "visual_reasoning",
-            "prompt": [{"role": "user", "content": "<image>" + prompt}],
-            "images": [{"image": image}], "reward_model": {"style": "rule", "ground_truth": truth},
-            "extra_info": extra,
-        })  # fmt: skip
+        grpo.append(_grpo_row(item, image, trace.boxes_1000, info, kernel_sha, "eval_mined"))
         mine = _trials_of(item, trials)
         failed = [t for t in mine if not t.correct]
         if failed or info.get("regime") == "cold_start":
@@ -326,14 +333,33 @@ def kit_reward_source() -> str:
 VERL_SH = """#!/usr/bin/env bash
 # GRPO with verl on the Knotwork pack; the reward is the self-contained Knotwork verifier.
 # Requires a verl install (https://github.com/volcengine/verl); nothing here downloads data.
+#
+# Validation never uses the training items. It reads fresh OOD items rendered on the seed range
+# the curriculum reserved for evaluation (disjoint from every evaluated and training seed):
+#   uv run knot posttrain-generate --spec curriculum_spec.json --split ood --out ood_eval_data
+# Training uses seed-disjoint training items when present, else the evaluation-mined pack items:
+#   uv run knot posttrain-generate --spec curriculum_spec.json --split train --out train_data
+# (run both from this pack folder; the exact commands are under "cli" in curriculum_spec.json).
+# TRAIN_FILES / VAL_FILES override either path; they must differ.
 set -euo pipefail
 PACK="$(cd "$(dirname "$0")/.." && pwd)"
-cd "$PACK"  # image paths in the parquet are relative to the pack
+cd "$PACK"  # image paths in the parquet files are relative to the pack
 MODEL="${MODEL:-Qwen/Qwen2.5-VL-7B-Instruct}"
+TRAIN="${TRAIN_FILES:-$PACK/train_data/grpo_rlvr_verl.parquet}"
+[ -f "$TRAIN" ] || TRAIN="$PACK/grpo_rlvr_verl.parquet"
+VAL="${VAL_FILES:-$PACK/ood_eval_data/grpo_rlvr_verl.parquet}"
+if [ ! -f "$VAL" ]; then
+  echo "No OOD validation file at $VAL. Render it first (see the comment at the top)." >&2
+  exit 2
+fi
+if [ "$(realpath "$TRAIN")" = "$(realpath "$VAL")" ]; then
+  echo "Refusing: training and validation files are the same ($TRAIN)." >&2
+  exit 2
+fi
 python3 -m verl.trainer.main_ppo \\
   algorithm.adv_estimator=grpo \\
-  data.train_files="$PACK/grpo_rlvr_verl.parquet" \\
-  data.val_files="$PACK/grpo_rlvr_verl.parquet" \\
+  data.train_files="$TRAIN" \\
+  data.val_files="$VAL" \\
   data.image_key=images \\
   data.max_prompt_length=2048 \\
   data.max_response_length=1024 \\
@@ -369,8 +395,15 @@ from trl import GRPOConfig, GRPOTrainer  # noqa: E402
 from knotwork_verl_reward import trl_reward  # noqa: E402
 
 
+def train_file() -> Path:
+    """Seed-disjoint training items (posttrain-generate --split train --out train_data) when
+    present, else the evaluation-mined pack items."""
+    fresh = PACK / "train_data" / "grpo_rlvr_verl.jsonl"
+    return fresh if fresh.is_file() else PACK / "grpo_rlvr_verl.jsonl"
+
+
 def rows():
-    with (PACK / "grpo_rlvr_verl.jsonl").open(encoding="utf-8") as f:
+    with train_file().open(encoding="utf-8") as f:
         for line in f:
             r = json.loads(line)
             yield {
@@ -561,8 +594,32 @@ def generate_from_spec(spec_path: Path, out: Path, split: str = "train", workers
     items = [ItemRecord.model_validate(r) for r in done]
     storage.write_manifest(out, items, {"split": split, "curriculum": spec.get("slug", "")})
     certified = sum(i.certified for i in items)
-    print(f"{split}: {certified}/{len(items)} certified items written to {out}")
+    from knotwork.arena.report import provenance
+
+    rows = write_verl_split(out, items, spec, provenance().get("kernel_sha256", "unknown"), split)
+    print(f"{split}: {certified}/{len(items)} certified items written to {out}; "
+          f"{rows} verl rows in {out / 'grpo_rlvr_verl.parquet'}")  # fmt: skip
     return 0 if certified else 1
+
+
+def write_verl_split(data: Path, items: list[ItemRecord], spec: dict[str, Any], kernel_sha: str,
+                     split: str) -> int:  # fmt: skip
+    """`<data>/grpo_rlvr_verl.parquet` + `.jsonl` for freshly rendered train or OOD items, in the
+    pack's verl schema (`extra_info.split` = "train" or "ood"). Image paths are written relative
+    to `data`'s parent folder (`<data name>/images/<bundle>.png`), so the verl launcher, which
+    runs from the pack folder, resolves them when `data` is a folder inside the pack."""
+    block_info = {b["block_id"]: b for b in spec.get("blocks", [])}
+    rows = []
+    for item in sorted((i for i in items if i.certified), key=lambda i: (i.block_id, i.item_index)):
+        trace = vcot.try_extract(data / item.dir)
+        if trace is None:
+            continue
+        local = _image(data, item, data)
+        rows.append(_grpo_row(item, f"{data.name}/{local}", trace.boxes_1000,
+                              block_info.get(item.block_id, {}), kernel_sha, split))  # fmt: skip
+    _jsonl(data / "grpo_rlvr_verl.jsonl", rows)
+    _parquet(data / "grpo_rlvr_verl.parquet", rows)
+    return len(rows)
 
 
 __all__ = [
@@ -573,4 +630,5 @@ __all__ = [
     "plan",
     "regime",
     "seeds_disjoint",
+    "write_verl_split",
 ]

@@ -125,6 +125,9 @@ def _api_key(provider: str = "openrouter") -> tuple[str | None, str]:
     if provider == "openai_compat":
         return (str(ss.get(CUSTOM_KEY) or "").strip() or None), "session"
     if demo_guard.is_public_demo():
+        if demo_guard.server_live_allowed():  # the server's capped demo key, never shown
+            key = demo_guard.server_api_key()
+            return key, ("the demo server" if key else "")
         if demo_guard.byok_allowed() and ss.get(SECRET_KEY):
             return str(ss[SECRET_KEY]).strip(), "your session"
         return None, ""
@@ -501,7 +504,23 @@ def _mode_card() -> dict[str, Any]:
         ))]  # fmt: skip
         mode = "mock" if provider == "mock" else "live"
         byok = demo_guard.byok_allowed()
-        if byok and mode == "live":
+        server_live = demo_guard.server_live_allowed()
+        if server_live and mode == "live":
+            run = demo_guard.SERVER_LIVE_LIMITS
+            st.info(f"Live Demo Run on our capped demo key: up to {run.total_items} items in "
+                    f"{run.max_blocks} block, k = 1, up to {run.max_models} models "
+                    f"({', '.join(demo_guard.SERVER_LIVE_MODELS)}), at most "
+                    f"${run.spend_cap_usd:.2f} per run. No key needed.",
+                    icon=":material/shield:")  # fmt: skip
+            st.button(
+                "Use the live demo preset",
+                icon=":material/bolt:",
+                key="ar_live_preset",
+                on_click=_live_preset,
+                type="secondary",
+                help="One block of 5 items, the three demo models, k = 1, $0.50 cap.",
+            )
+        elif byok and mode == "live":
             small = demo_guard.BYOK_LIMITS
             st.info(f"Small Live BYOK Test: up to {small.total_items} items in "
                     f"{small.max_blocks} block, k = 1, spend cap at most "
@@ -509,6 +528,8 @@ def _mode_card() -> dict[str, Any]:
                     icon=":material/shield:")  # fmt: skip
         if provider == "openai_compat":
             _custom_endpoint_fields()
+        elif provider == "openrouter" and server_live:
+            pass  # the server's key: no field, no badge, nothing to paste
         elif provider == "openrouter" and byok:
             st.text_input("OpenRouter API key", type="password", key=SECRET_KEY,
                           placeholder="sk-or-…", help=guide.tip("ar_key"))  # fmt: skip
@@ -526,7 +547,7 @@ def _mode_card() -> dict[str, Any]:
         else:
             st.caption("Simulated models answer the certified items offline: no key, no network, "
                        "no charges. Costs shown are what a live run would cost.")  # fmt: skip
-            if demo_guard.is_public_demo() and not byok:
+            if demo_guard.is_public_demo() and not demo_guard.live_allowed():
                 st.caption("This public sandbox runs Offline Mock only. Run Knotwork locally or "
                            "in your own Docker container for live OpenRouter campaigns.")  # fmt: skip
         a, b, c = st.columns(3)
@@ -551,6 +572,25 @@ def _mode_card() -> dict[str, Any]:
             else "", "cap": float(ss.ar_cap), "conc": int(ss.ar_conc),
             "rpm": int(ss.ar_rpm), "delay": delay, "repeats": int(ss.ar_repeats),
             "temperature": float(ss.ar_temperature)}  # fmt: skip
+
+
+def _live_preset() -> None:
+    """The Live Demo Run preset: one 5-item block of the first default block's domain and preset,
+    the three demo models, k = 1 and the per-run cap. Its widget state is reset as well, so a
+    second click restores the preset after edits."""
+    ss = st.session_state
+    run = demo_guard.SERVER_LIVE_LIMITS
+    first = planning.default_blocks()[0]
+    ss.ar_blocks = [first.model_copy(update={"block_id": "live", "n": run.total_items,
+                                             "models": None}).model_dump(mode="json")]  # fmt: skip
+    for suffix in ("domain", "preset", "seed", "pick", "models"):
+        ss.pop(f"blk_live_{suffix}", None)  # widgets re-read the preset block on the next run
+    ss["blk_live_n"] = run.total_items
+    ss["blk_live_default"] = True
+    ss.ar_models = list(demo_guard.SERVER_LIVE_MODELS)
+    ss.ar_repeats = run.max_repeats
+    ss.ar_cap = run.spend_cap_usd
+    ss.ar_source = "Generate new blocks"
 
 
 def _custom_endpoint_fields() -> None:

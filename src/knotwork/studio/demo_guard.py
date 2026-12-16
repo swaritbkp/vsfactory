@@ -22,6 +22,15 @@ that passes `ssrf_guard`. It is capped server-side at `BYOK_LIMITS` (5 items in 
 at most $0.50). The server's own `OPENROUTER_API_KEY` and `.env` are still never read, the
 visitor's key lives only in their Streamlit session (RAM) and the runner's environment, and every
 other demo rule above still holds. Unset or `0`, the demo is exactly the Offline Mock sandbox.
+
+Opt-in third tier, `KNOTWORK_DEMO_SERVER_LIVE=1` (only meaningful with the demo on; it replaces
+the BYOK tier when both are set): a visitor may run a **Live Demo Run** on the server's own
+OpenRouter key, with no key field anywhere. Capped server-side at `SERVER_LIVE_LIMITS` (5 items in
+1 block, k = 1, at most 3 models from `SERVER_LIVE_MODELS`, at most $0.50 per run, OpenRouter
+only), and every launch must pass `knotwork.studio.live_budget.admit` (a total budget read from
+OpenRouter's own spend counter for the key, plus hourly run limits). The key is read only from the
+process environment (never `.env`), handed to the runner through its environment like any other
+live run, and never shown, logged or written.
 """
 
 from __future__ import annotations
@@ -36,6 +45,7 @@ from typing import Any
 
 ENV = "KNOTWORK_PUBLIC_DEMO"
 BYOK_ENV = "KNOTWORK_DEMO_ALLOW_BYOK"
+SERVER_LIVE_ENV = "KNOTWORK_DEMO_SERVER_LIVE"
 SESSION_ENV = "KNOTWORK_DEMO_SESSION_ID"
 SESSION_ID_RE = re.compile(r"^s_[0-9a-f]{8}$")
 SANDBOX_ROOT = Path("/tmp/knotwork_demo")
@@ -47,7 +57,17 @@ BYOK_BANNER = (
     "Live Interactive Sandbox (Offline Mock, or a Small Live BYOK Test of up to 5 items with your "
     "own key · ephemeral sandbox storage, isolated per browser session)"
 )
+SERVER_LIVE_BANNER = (
+    "Live Interactive Sandbox (Offline Mock, or a capped Live Demo Run of up to 5 items on our "
+    "demo key · ephemeral sandbox storage, isolated per browser session)"
+)
 PRIVACY_NOTE = "Key stays in browser session RAM only · never logged or saved"
+#: the only models a Live Demo Run may call (same as `knotwork.arena.catalog.DEFAULT_MODELS`)
+SERVER_LIVE_MODELS = (
+    "openai/gpt-5.4",
+    "google/gemini-2.5-flash",
+    "qwen/qwen3-vl-235b-a22b-instruct",
+)
 OFFLINE_MODE = "mock"
 _DEMO_SESSION_ID: ContextVar[str | None] = ContextVar("_knotwork_demo_session_id", default=None)
 
@@ -77,6 +97,20 @@ class ByokLimits:
 BYOK_LIMITS = ByokLimits()
 
 
+@dataclass(frozen=True)
+class ServerLiveLimits:
+    """Server-side caps of one Live Demo Run on the server's key in the public demo."""
+
+    total_items: int = 5
+    max_blocks: int = 1
+    max_repeats: int = 1
+    max_models: int = 3
+    spend_cap_usd: float = 0.50
+
+
+SERVER_LIVE_LIMITS = ServerLiveLimits()
+
+
 class SandboxViolation(ValueError):
     """A path outside the demo sandbox."""
 
@@ -85,12 +119,25 @@ def is_public_demo() -> bool:
     return os.environ.get(ENV) == "1"
 
 
+def server_live_allowed() -> bool:
+    """Whether the public demo offers a Live Demo Run on the server's key (both variables "1")."""
+    return is_public_demo() and os.environ.get(SERVER_LIVE_ENV) == "1"
+
+
 def byok_allowed() -> bool:
-    """Whether the public demo offers a Small Live BYOK Test (both variables exactly "1")."""
-    return is_public_demo() and os.environ.get(BYOK_ENV) == "1"
+    """Whether the public demo offers a Small Live BYOK Test (both variables exactly "1"). The
+    server-live tier replaces it: never both, so a visitor never sees a key field there."""
+    return is_public_demo() and os.environ.get(BYOK_ENV) == "1" and not server_live_allowed()
+
+
+def live_allowed() -> bool:
+    """Whether the public demo offers any live tier."""
+    return byok_allowed() or server_live_allowed()
 
 
 def banner() -> str:
+    if server_live_allowed():
+        return SERVER_LIVE_BANNER
     return BYOK_BANNER if byok_allowed() else BANNER
 
 
@@ -244,8 +291,9 @@ def display_path(path: Path | str, root: Path | None = None) -> str:
 
 
 def server_api_key(name: str = "OPENROUTER_API_KEY") -> str | None:
-    """The server's own key from the environment; always None in the public demo."""
-    if is_public_demo():
+    """The server's own key from the environment. In the public demo: None, except the OpenRouter
+    key in the server-live tier (environment only, never `.env`)."""
+    if is_public_demo() and not (server_live_allowed() and name == "OPENROUTER_API_KEY"):
         return None
     return os.environ.get(name, "").strip() or None
 
@@ -253,16 +301,24 @@ def server_api_key(name: str = "OPENROUTER_API_KEY") -> str | None:
 def execution_modes(modes: dict[str, str]) -> dict[str, str]:
     """The Arena execution modes a visitor may pick: Offline Mock only in the public demo, unless
     the BYOK tier is on. Values are `mock` or a live provider (`live` / `openrouter` /
-    `openai_compat`); anything other than `mock` counts as live."""
+    `openai_compat`); anything other than `mock` counts as live. The server-live tier offers
+    OpenRouter only, never a custom endpoint (the server's key must not travel elsewhere)."""
     if not is_public_demo() or byok_allowed():
         return dict(modes)
+    if server_live_allowed():
+        return {
+            label: mode for label, mode in modes.items() if mode in (OFFLINE_MODE, "openrouter")
+        }
     return {label: mode for label, mode in modes.items() if mode == OFFLINE_MODE}
 
 
 def offline_only(cfg: Any) -> Any:
     """In the public demo, the session config forced to Offline Mock (server-side enforcement of
-    what the UI hides) unless the BYOK tier is on; unchanged otherwise."""
+    what the UI hides) unless a live tier allows it; unchanged otherwise. The server-live tier
+    keeps OpenRouter live runs only."""
     if byok_allowed():
+        return cfg
+    if server_live_allowed() and getattr(cfg, "provider", "openrouter") == "openrouter":
         return cfg
     if is_public_demo() and getattr(cfg, "mode", OFFLINE_MODE) != OFFLINE_MODE:
         return cfg.model_copy(update={"mode": OFFLINE_MODE})
@@ -290,6 +346,30 @@ def byok_problems(cfg: Any) -> list[str]:
     return problems
 
 
+def server_live_problems(cfg: Any) -> list[str]:
+    """Why a live session breaks the Live Demo Run caps (empty list = fine)."""
+    lim = SERVER_LIVE_LIMITS
+    problems = []
+    if getattr(cfg, "provider", "openrouter") != "openrouter":
+        problems.append("A Live Demo Run uses OpenRouter only.")
+    if len(cfg.blocks) > lim.max_blocks:
+        problems.append(f"A Live Demo Run runs {lim.max_blocks} block.")
+    if sum(b.n for b in cfg.blocks) > lim.total_items:
+        problems.append(f"A Live Demo Run runs at most {lim.total_items} items.")
+    if cfg.repeats > lim.max_repeats:
+        problems.append("A Live Demo Run asks each item once (k = 1).")
+    if cfg.spend_cap_usd > lim.spend_cap_usd:
+        problems.append(f"A Live Demo Run spend cap is at most ${lim.spend_cap_usd:.2f}.")
+    models = {m for b in cfg.blocks for m in cfg.models_for(b)}
+    if any(len(cfg.models_for(b)) > lim.max_models for b in cfg.blocks):
+        problems.append(f"A Live Demo Run asks at most {lim.max_models} models.")
+    extra = sorted(models - set(SERVER_LIVE_MODELS))
+    if extra:
+        problems.append("A Live Demo Run uses only " + ", ".join(SERVER_LIVE_MODELS)
+                        + f" (not {', '.join(extra)}).")  # fmt: skip
+    return problems
+
+
 def campaign_import_allowed() -> bool:
     """Whether Model Arena shows the `Import campaign.yaml` uploader (never in the public demo)."""
     return not is_public_demo()
@@ -302,7 +382,9 @@ def config_problems(cfg: Any, root: Path | None = None) -> list[str]:
         return []
     problems = []
     if getattr(cfg, "mode", OFFLINE_MODE) != OFFLINE_MODE:
-        if byok_allowed():
+        if server_live_allowed():
+            problems += server_live_problems(cfg)
+        elif byok_allowed():
             problems += byok_problems(cfg)
         else:
             problems.append("The sandbox runs Offline Mock only.")
@@ -323,9 +405,12 @@ def config_problems(cfg: Any, root: Path | None = None) -> list[str]:
 
 __all__ = [
     "BANNER", "BYOK_BANNER", "BYOK_ENV", "BYOK_LIMITS", "DEMO_LIMITS", "ENV", "OFFLINE_MODE",
-    "PRIVACY_NOTE", "SANDBOX_ROOT", "SESSION_ENV", "SESSION_ID_RE", "ByokLimits", "Limits",
-    "SandboxViolation", "banner", "base_sandbox_root", "byok_allowed", "byok_problems",
-    "campaign_import_allowed", "cap", "config_problems", "confine", "display_path",
-    "execution_modes", "get_demo_session_id", "is_public_demo", "limits", "offline_only",
-    "path_problem", "prune_old_sessions", "sandbox_root", "server_api_key", "set_demo_session_id",
+    "PRIVACY_NOTE", "SANDBOX_ROOT", "SERVER_LIVE_BANNER", "SERVER_LIVE_ENV",
+    "SERVER_LIVE_LIMITS", "SERVER_LIVE_MODELS", "SESSION_ENV", "SESSION_ID_RE", "ByokLimits",
+    "Limits", "SandboxViolation", "ServerLiveLimits", "banner", "base_sandbox_root",
+    "byok_allowed", "byok_problems", "campaign_import_allowed", "cap", "config_problems",
+    "confine", "display_path", "execution_modes", "get_demo_session_id", "is_public_demo",
+    "limits", "live_allowed", "offline_only", "path_problem", "prune_old_sessions",
+    "sandbox_root", "server_api_key", "server_live_allowed", "server_live_problems",
+    "set_demo_session_id",
 ]  # fmt: skip
