@@ -90,7 +90,7 @@ def test_server_live_replaces_byok_and_offers_openrouter_only(
 
 def test_server_live_caps_and_model_allowlist(live: Path) -> None:
     assert G.SERVER_LIVE_MODELS == catalog.DEFAULT_MODELS  # the allowlist tracks the defaults
-    assert "google/gemini-3.6-flash" in G.SERVER_LIVE_MODELS  # 2.5 Flash is deprecated
+    assert "google/gemini-3.8-flash" in G.SERVER_LIVE_MODELS  # 2.5 Flash is deprecated
     assert set(G.SERVER_LIVE_MODELS) <= set(catalog.curated().ids())  # priced offline
     assert G.config_problems(_run(live)) == []
     two = _run(live, blocks=[BlockSpec(block_id=f"b{i}", domain="tangle", preset="Clean", n=2,

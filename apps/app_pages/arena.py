@@ -72,7 +72,7 @@ STATE_PILL = {
 FILTER_STATES = {"Running": {"running"}, "Paused": {"paused", "stopped", "budget_stop"},
                  "Done": {"done"}}  # fmt: skip
 IMAGE_PX = 500
-SYNTH_MODELS = ("google/gemini-3.6-flash", "openai/gpt-5.4", "anthropic/claude-sonnet-4.5")
+SYNTH_MODELS = ("google/gemini-3.8-flash", "openai/gpt-5.4", "anthropic/claude-sonnet-4.5")
 SECRET_KEY = "ar_api_key"  # session-only widget state; never written anywhere
 CUSTOM_KEY = "ar_custom_key"  # the custom endpoint's optional key: session-only as well
 WS_MAX_PICK = 5
