@@ -115,6 +115,8 @@ def start(
         problems = demo_guard.config_problems(cfg)
         if problems:
             return problems, None
+        if cfg.mode == "live" and demo_guard.server_live_allowed():
+            api_key = demo_guard.server_api_key()  # never the page's: admitted below
     if not cfg.run_id:
         cfg = cfg.model_copy(update={"run_id": uuid.uuid4().hex[:12]})
     if not cfg.created_utc:
@@ -124,6 +126,10 @@ def start(
         problems.append("Live mode needs an OpenRouter API key (from .env or the override field).")
     if problems:
         return problems, None
+    if cfg.mode == "live" and demo_guard.server_live_allowed():
+        api_key, refused = _admit_server_live(cfg)  # last check: a refusal spends nothing
+        if refused:
+            return [refused], None
     results = storage.resolve(cfg.results_dir)
     if not resume:
         storage.write_session(cfg)
@@ -136,6 +142,19 @@ def start(
     return [], process
 
 
+def _admit_server_live(cfg: SessionConfig) -> tuple[str | None, str | None]:
+    """(server key, None) when a Live Demo Run may start on the server's key, else (None, why).
+    Whatever key the page passed is ignored: this tier only ever uses the server's own."""
+    from knotwork.studio import demo_guard, live_budget
+
+    key = demo_guard.server_api_key()
+    if not key:
+        return None, "The live demo has no server key configured. Offline Mock still works."
+    refused = live_budget.admit(demo_guard.get_demo_session_id(), key, cfg.spend_cap_usd,
+                                demo_guard.base_sandbox_root())  # fmt: skip
+    return (None, refused) if refused else (key, None)
+
+
 def resume(
     results_dir: Path, workspace: storage.Workspace, api_key: str | None, retry_failed: bool = False
 ) -> tuple[list[str], object | None]:
@@ -145,7 +164,7 @@ def resume(
     from knotwork.studio import demo_guard
 
     if demo_guard.is_public_demo() and cfg.mode != demo_guard.OFFLINE_MODE:
-        if not demo_guard.byok_allowed():
+        if not demo_guard.live_allowed():
             return ["The public sandbox resumes Offline Mock sessions only."], None
         problems = demo_guard.config_problems(cfg)
         if problems:
@@ -153,6 +172,10 @@ def resume(
     status = storage.read_status(results_dir)
     if status.state == "running" and runner.pid_alive(status.pid):
         return ["This session is already running."], None
+    if demo_guard.server_live_allowed() and cfg.mode != demo_guard.OFFLINE_MODE:
+        api_key, refused = _admit_server_live(cfg)
+        if refused:
+            return [refused], None
     if cfg.mode == "live" and cfg.provider == "openrouter" and not api_key:
         return ["Live mode needs an OpenRouter API key (from .env or the override field)."], None
     workspace.register(cfg)
