@@ -1236,3 +1236,17 @@ spec leaves open. Never silently change a threshold.
   the same kernel paths. (d) `configs/frontier_profile.yaml` is a stress preset. (e) `knot
   generate --plugin` accepts every local plugin, and the self-test golden covers `meterboard` and
   `pcb`.
+* D-53: Finale demo hardening (branch `finale-live-demo`, team direction 2026-12-16). (a) Third
+  public-demo tier `KNOTWORK_DEMO_SERVER_LIVE=1`: a Live Demo Run on the server's own OpenRouter
+  key, no key field. Server-side caps (`demo_guard.SERVER_LIVE_LIMITS`): 5 items in 1 block,
+  k = 1, at most 3 models from `SERVER_LIVE_MODELS`, $0.50 per run, OpenRouter only. It replaces
+  the BYOK tier when both are set. Every live start and resume first passes
+  `studio.live_budget.admit`: 3 live runs per browser session and 12 per instance per hour, and a
+  total budget (default $20, `KNOTWORK_DEMO_SPEND_CAP_USD`) checked against OpenRouter's own
+  spend counter for the key (`GET /api/v1/key`), failing closed when it cannot be read. The key
+  is read from the process environment only. (b) The verl GRPO launcher validated on its training
+  file (`data.val_files` = `data.train_files`). `posttrain-generate` now also writes a verl file
+  of the rendered train or OOD items (`extra_info.split` = `train` / `ood`), and
+  `run_verl_grpo.sh` validates on `ood_eval_data/`, trains on `train_data/` when present, and
+  refuses to start without the OOD file or when train and validation are the same file. No gate,
+  threshold, contract or schema changed.

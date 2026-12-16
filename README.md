@@ -650,6 +650,9 @@ With `KNOTWORK_PUBLIC_DEMO=1` the same image becomes a public sandbox
   not loaded: only the four built-in plugins run.
 - Each browser session gets its own sandbox folder (`s_<8hex>`) under that root, with bounded
   pruning of old sessions.
+- `KNOTWORK_DEMO_SERVER_LIVE=1` opts into capped Live Demo Runs on a server key: 5 items, 3
+  allowlisted models, $0.50 per run, a $20 total budget read from OpenRouter's own counter and
+  hourly run limits ([`docs/DEPLOY_CLOUD_RUN.md`](docs/DEPLOY_CLOUD_RUN.md) section 2b, SPEC D-53).
 - `KNOTWORK_DEMO_ALLOW_BYOK=1` would opt into a capped Small Live BYOK Test (SPEC D-50). The
   deployed demo keeps it **off through judging**: strict Offline Mock only.
 - A sandbox banner shows on every page. With the variable unset or `0`, nothing changes.
