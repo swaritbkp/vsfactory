@@ -115,8 +115,9 @@ def test_server_key_comes_from_the_environment_only(
 ) -> None:
     dotenv = tmp_path / ".env"
     dotenv.write_text("OPENROUTER_API_KEY=sk-or-v1-from-dotenv\n", encoding="utf-8")
+    monkeypatch.setenv("KNOTWORK_CUSTOM_API_KEY", "sk-custom-endpoint-key")
     assert G.server_api_key() == KEY
-    assert G.server_api_key("KNOTWORK_CUSTOM_API_KEY") is None
+    assert G.server_api_key("KNOTWORK_CUSTOM_API_KEY") is None  # only the OpenRouter key
     assert keys.detect(dotenv) == (None, "")  # nothing on the page path reads .env or the env
     monkeypatch.delenv("OPENROUTER_API_KEY")
     assert G.server_api_key() is None
