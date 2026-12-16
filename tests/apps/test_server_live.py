@@ -90,6 +90,8 @@ def test_server_live_replaces_byok_and_offers_openrouter_only(
 
 def test_server_live_caps_and_model_allowlist(live: Path) -> None:
     assert G.SERVER_LIVE_MODELS == catalog.DEFAULT_MODELS  # the allowlist tracks the defaults
+    assert "google/gemini-3.6-flash" in G.SERVER_LIVE_MODELS  # 2.5 Flash is deprecated
+    assert set(G.SERVER_LIVE_MODELS) <= set(catalog.curated().ids())  # priced offline
     assert G.config_problems(_run(live)) == []
     two = _run(live, blocks=[BlockSpec(block_id=f"b{i}", domain="tangle", preset="Clean", n=2,
                                        seed=0) for i in range(2)])  # fmt: skip
@@ -302,6 +304,8 @@ def test_server_live_arena_page_has_no_key_field_and_a_working_preset(
     ss = app.session_state
     assert ss["ar_models"] == list(G.SERVER_LIVE_MODELS) and ss["ar_repeats"] == 1
     assert ss["ar_cap"] == 0.5 and [b["n"] for b in ss["ar_blocks"]] == [5]
+    block = ss["ar_blocks"][0]
+    assert (block["domain"], block["preset"], block["seed"]) == ("rack_patch", "Clean", 2611)
     assert not [w for w in app.warning if "Live Demo Run" in w.value or "API key" in w.value]
     files = " ".join(p.read_text("utf-8", "ignore") for p in live.rglob("*") if p.is_file()
                      and p.suffix in (".json", ".jsonl", ".yaml", ".log"))  # fmt: skip

@@ -65,7 +65,7 @@ PRIVACY_NOTE = "Key stays in browser session RAM only · never logged or saved"
 #: the only models a Live Demo Run may call (same as `knotwork.arena.catalog.DEFAULT_MODELS`)
 SERVER_LIVE_MODELS = (
     "openai/gpt-5.4",
-    "google/gemini-2.5-flash",
+    "google/gemini-3.6-flash",
     "qwen/qwen3-vl-235b-a22b-instruct",
 )
 OFFLINE_MODE = "mock"

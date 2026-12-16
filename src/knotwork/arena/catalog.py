@@ -19,10 +19,11 @@ MODELS_URL = (
 )
 TIMEOUT_S = 6.0
 ROUTING_SUFFIXES = (":nitro", ":floor", ":exacto", ":online", ":thinking", ":beta")
-#: the committed live benchmark's three models first: they are the default comparison
+#: the default comparison. The Gemini slot moved to 3.6 Flash when OpenRouter deprecated 2.5 Flash;
+#: the committed live benchmark and audit keep the 2.5 Flash slug they were measured with
 DEFAULT_MODELS = (
     "openai/gpt-5.4",
-    "google/gemini-2.5-flash",
+    "google/gemini-3.6-flash",
     "qwen/qwen3-vl-235b-a22b-instruct",
 )
 
@@ -50,7 +51,8 @@ class CatalogModel:
 
 CURATED: tuple[CatalogModel, ...] = (
     CatalogModel("openai/gpt-5.4", "OpenAI GPT-5.4", 2.50, 15.00, 400_000),
-    CatalogModel("google/gemini-2.5-flash", "Google Gemini 2.5 Flash", 0.30, 2.50, 1_048_576),
+    # standard list price, so plans do not run low when the introductory rate ends
+    CatalogModel("google/gemini-3.6-flash", "Google Gemini 3.6 Flash", 1.50, 7.50, 1_048_576),
     CatalogModel("qwen/qwen3-vl-235b-a22b-instruct", "Qwen3-VL 235B", 0.30, 1.20, 262_144),
     CatalogModel("google/gemini-2.5-pro", "Google Gemini 2.5 Pro", 1.25, 10.00, 1_048_576),
     CatalogModel(

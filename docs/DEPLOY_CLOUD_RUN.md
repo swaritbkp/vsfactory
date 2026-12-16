@@ -131,7 +131,7 @@ rule above still holds. What the server enforces (`demo_guard.server_live_proble
 | Guard | Value | Where to change it |
 |---|---|---|
 | Items per run | 5, in 1 block, *k* = 1 | `demo_guard.SERVER_LIVE_LIMITS` |
-| Models | at most 3, only `openai/gpt-5.4`, `google/gemini-2.5-flash`, `qwen/qwen3-vl-235b-a22b-instruct` | `demo_guard.SERVER_LIVE_MODELS` |
+| Models | at most 3, only `openai/gpt-5.4`, `google/gemini-3.6-flash`, `qwen/qwen3-vl-235b-a22b-instruct` | `demo_guard.SERVER_LIVE_MODELS` |
 | Spend per run | $0.50 (the runner stops at the cap) | `demo_guard.SERVER_LIVE_LIMITS` |
 | Provider | OpenRouter only; the custom-endpoint mode is hidden so the key never goes elsewhere | — |
 | Total budget | $20, checked before every launch against OpenRouter's own spend counter for the key (`GET /api/v1/key`, field `usage`); if the counter cannot be read, the run is refused | env `KNOTWORK_DEMO_SPEND_CAP_USD` |
@@ -163,8 +163,8 @@ the page process still makes no network calls except the budget check, and each 
 allowed only `openrouter.ai`.
 
 Smoke check after the update: open Model Arena → New Session → `Live · OpenRouter`, click
-**Use the live demo preset**, launch, and confirm the run finishes with real replies. To close
-live runs at once, set `KNOTWORK_DEMO_SERVER_LIVE=0` (or remove it) and the page is back to
+**Use the live demo preset** (5 `Rack patch-bay · Clean` items, seed 2611, all three models),
+launch, and confirm the run finishes with real replies. To close live runs at once, set `KNOTWORK_DEMO_SERVER_LIVE=0` (or remove it) and the page is back to
 Offline Mock only.
 
 ## 3. Cost and teardown

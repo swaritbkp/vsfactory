@@ -72,7 +72,7 @@ STATE_PILL = {
 FILTER_STATES = {"Running": {"running"}, "Paused": {"paused", "stopped", "budget_stop"},
                  "Done": {"done"}}  # fmt: skip
 IMAGE_PX = 500
-SYNTH_MODELS = ("google/gemini-2.5-flash", "openai/gpt-5.4", "anthropic/claude-sonnet-4.5")
+SYNTH_MODELS = ("google/gemini-3.6-flash", "openai/gpt-5.4", "anthropic/claude-sonnet-4.5")
 SECRET_KEY = "ar_api_key"  # session-only widget state; never written anywhere
 CUSTOM_KEY = "ar_custom_key"  # the custom endpoint's optional key: session-only as well
 WS_MAX_PICK = 5
@@ -575,14 +575,14 @@ def _mode_card() -> dict[str, Any]:
 
 
 def _live_preset() -> None:
-    """The Live Demo Run preset: one 5-item block of the first default block's domain and preset,
-    the three demo models, k = 1 and the per-run cap. Its widget state is reset as well, so a
-    second click restores the preset after edits."""
+    """The Live Demo Run preset: the first 5 items of the live audit's Rack patch-bay Clean block
+    (seed 2611, where models both passed and failed), the three demo models, k = 1 and the per-run
+    cap. Its widget state is reset as well, so a second click restores the preset after edits."""
     ss = st.session_state
     run = demo_guard.SERVER_LIVE_LIMITS
-    first = planning.default_blocks()[0]
-    ss.ar_blocks = [first.model_copy(update={"block_id": "live", "n": run.total_items,
-                                             "models": None}).model_dump(mode="json")]  # fmt: skip
+    block = BlockSpec(block_id="live", domain="rack_patch", preset="Clean", n=run.total_items,
+                      seed=2611)  # fmt: skip
+    ss.ar_blocks = [block.model_dump(mode="json")]
     for suffix in ("domain", "preset", "seed", "pick", "models"):
         ss.pop(f"blk_live_{suffix}", None)  # widgets re-read the preset block on the next run
     ss["blk_live_n"] = run.total_items
