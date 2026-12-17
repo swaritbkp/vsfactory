@@ -102,7 +102,7 @@ def _ws_twins_card() -> None:
 
 
 def _source_popover() -> Path:
-    st.session_state.setdefault("cf_out", SAMPLE_REPORT)
+    st.session_state.setdefault("cf_out", st.session_state.get("cf_last", SAMPLE_REPORT))
     with st.popover("Source & build", icon=":material/construction:", width="stretch",
                     help=guide.tip("cf_build")):  # fmt: skip
         st.text_input("Report folder", key="cf_out", help=guide.tip("cf_out"))
@@ -211,11 +211,23 @@ def _diagnosis_card(suite: dict[str, Any], solved: dict[str, bool]) -> None:
             _solved_badge("text_ir_twin", text, solved)
 
 
+def _source_banner() -> None:
+    """Say plainly whose failure is on screen: the visitor's own Arena failure or a saved example."""
+    ss = st.session_state
+    if str(ss.get("cf_out", "")) == str(ss.get("cf_last")) and ss.get("cf_last_label"):
+        st.success(f"Your Arena failure: {ss.cf_last_label}", icon=":material/troubleshoot:")
+    elif str(ss.get("cf_out", "")) == SAMPLE_REPORT:
+        st.info("This is a saved example, not your run. To see your own: Model Arena → open your "
+                "run → Send failure to Forensics under the model that got it wrong.",
+                icon=":material/info:")  # fmt: skip
+
+
 def _twins() -> None:
     _ws_twins_card()
     item_col, src_col = st.columns([3.2, 1.0], vertical_alignment="center")
     with src_col:
         out = _source_popover()
+    _source_banner()
     report = out / "suites.json"
     if not report.is_file():
         st.caption(

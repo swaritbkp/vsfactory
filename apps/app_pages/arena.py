@@ -1390,6 +1390,14 @@ def _to_forensics(item: ItemRecord, trial: TrialRecord, cfg: SessionConfig) -> N
     )
     if got is not None:
         st.session_state.cf_out = relative(out)
+        # cf_out is a widget key that Streamlit drops when Forensics is left; cf_last is not, so
+        # Forensics keeps showing this failure (not the saved example) whenever it is reopened
+        st.session_state.cf_last = relative(out)
+        st.session_state.cf_last_label = (
+            f"{trial.model} answered {trial.extracted or '(nothing)'} on "
+            f"{domain_label(item.domain)} · {item.family} (certified {item.answer.get('canonical', '?')})"
+        )
+        st.session_state.pop("cf_item", None)
         st.session_state.fx_section = "Counterfactual twins"
         switch_factory_page("forensics")
 

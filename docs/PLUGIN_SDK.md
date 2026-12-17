@@ -21,8 +21,8 @@ dependencies = ["knotwork"]
 dials = "knotwork_dials.plugin:PLUGIN"   # or "knotwork_dials" if the module exports PLUGIN
 ```
 
-The entry-point name must equal `PLUGIN.name`. It must not collide with a built-in plugin
-(`rack_patch`, `tangle`, `gauge`, `panel`) or with another registration.
+The entry-point name must equal `PLUGIN.name`. It must not collide with a plugin that ships in the
+repo (`rack_patch`, `tangle`, `gauge`, `panel`, `meterboard`, `pcb`) or with another registration.
 
 ## 2. Implement the protocol
 
@@ -41,6 +41,22 @@ The entry-point name must equal `PLUGIN.name`. It must not collide with a built-
 Import only `knotwork.knotcore` (contracts, seeds) and `knotwork.render`. The fastest start is
 `uv run knot new-plugin dials --dest src/`. It writes a working skeleton with its conformance tests
 and adds no lines to `knotcore`.
+
+## What a plugin can add, and what needs the kernel
+
+Six plugins ship in the repo: four built in (`tangle`, `gauge`, `panel`, `rack_patch`, listed with
+`source = builtin`) and two added later through this same protocol (`meterboard`, `pcb`, listed
+with `source = local`). Those two, under `src/knotwork/plugins/`, are the worked examples: each is a
+new domain, with its own scenes, rendering, labels and question families, that added no kernel
+code for its scenes.
+
+A plugin builds its question programs from the kernel's existing step types (`Op` in
+`knotcore/contracts.py`: `TRACE`, `CROSS`, `ONTOP`, `READ`, `COUNT`, `CMP`, `ARGMAX`, `ZONE`,
+`READ_ALL`, `GAUGE_OF`, `BYPASS`). New domains and new question families that compose these steps
+need no kernel change. A new kind of step (a new way of reading the pixels) does need a kernel
+change and review, on purpose: the kernel is the only code a certificate trusts. The scene, claim
+and question formats are the pydantic models in `knotcore/contracts.py` (`SceneIR`, `Claim`,
+`QuestionProgram`); the skeleton from `knot new-plugin` fills each one.
 
 ## 3. Install and check
 
