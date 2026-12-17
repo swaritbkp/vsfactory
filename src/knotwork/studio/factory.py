@@ -170,6 +170,7 @@ WITNESS_AXIS = (236, 0, 140)  # needle principal axis: high-visibility magenta
 WITNESS_DIAL = (0, 170, 220)  # dial centre crosshair and rim: cyan
 WITNESS_OCR = (245, 158, 11)  # OCR'd tick labels: amber
 WITNESS_HALO = (255, 255, 255)
+WITNESS_TRACE = (0, 140, 60)
 
 
 def _gauge_witness(draw: ImageDraw.ImageDraw, read: dict[str, Any]) -> None:
@@ -206,8 +207,48 @@ def _ocr_boxes(draw: ImageDraw.ImageDraw, man: RenderManifest) -> None:
             draw.rectangle([b.x0 - 3, b.y0 - 3, b.x1 + 2, b.y1 + 2], outline=WITNESS_OCR, width=3)
 
 
+def _trace_marks(
+    draw: ImageDraw.ImageDraw,
+    terminals: dict[str, Any],
+    start: list[str],
+    evidence: dict[str, Any],
+) -> None:
+    """Thick boxes and IN / OUT badges on the terminal a TRACE started at and the one it reached,
+    plus a legend with the label the kernel read at the end. Badges say IN / OUT, never a letter,
+    so they cannot be mistaken for a terminal's own label."""
+    for terminal_id, tag in [*((s, "IN") for s in start), (evidence["end_terminal"], "OUT")]:
+        term = terminals.get(terminal_id)
+        if term is None:
+            continue
+        box = [term.box.x0 - 8, term.box.y0 - 8, term.box.x1 + 8, term.box.y1 + 8]
+        draw.rectangle(box, outline=WITNESS_HALO, width=8)
+        draw.rectangle(box, outline=WITNESS_TRACE, width=5)
+        tb = draw.textbbox((0, 0), tag, font_size=16)
+        w, h = tb[2] - tb[0] + 12, tb[3] - tb[1] + 8
+        x1, y1 = box[0] - 4, box[1] - 4  # the badge sits off the top-left corner, clear of labels
+        draw.rounded_rectangle([x1 - w, y1 - h, x1, y1], radius=h // 2, fill=WITNESS_TRACE,
+                               outline=WITNESS_HALO, width=2)  # fmt: skip
+        draw.text((x1 - w / 2, y1 - h / 2), tag, fill=WITNESS_HALO, anchor="mm", font_size=16)
+    legend = f"Traced IN to OUT; label read at OUT: {evidence.get('ocr_text', '')}"
+    tb = draw.textbbox((60, 8), legend, font_size=20)
+    draw.rectangle([tb[0] - 6, tb[1] - 4, tb[2] + 6, tb[3] + 4], fill=WITNESS_HALO,
+                   outline=WITNESS_TRACE, width=2)  # fmt: skip
+    draw.text((60, 8), legend, fill=WITNESS_TRACE, font_size=20)
+
+
+def _failed_legend(draw: ImageDraw.ImageDraw, codes: list[str]) -> None:
+    """One readable note at the top naming the failed checks, so code text never covers the
+    scene or runs off the edge (it used to be drawn beside each red box and got cut off)."""
+    text = "Failed: " + ", ".join(dict.fromkeys(codes)) + " (objects in red boxes)"
+    tb = draw.textbbox((60, 8), text, font_size=26)
+    draw.rectangle([tb[0] - 6, tb[1] - 4, tb[2] + 6, tb[3] + 6], fill=WITNESS_HALO,
+                   outline=(200, 0, 0), width=2)  # fmt: skip
+    draw.text((60, 8), text, fill=(200, 0, 0), font_size=26)
+
+
 def witness_overlay(bundle: Path, certificate: dict[str, Any]) -> Image.Image:
-    """Kernel evidence drawn on the beauty: crossing centres (cyan), terminals (green), for gauges
+    """Kernel evidence drawn on the beauty: crossing centres (cyan), terminals (green; the start and
+    the end a TRACE step reached are boxed thick with IN / OUT badges and the end label it read), for gauges
     the dial crosshair (cyan), the extended needle axis (magenta) and OCR'd tick labels (amber boxes), and
     the objects of failed checks (red boxes)."""
     img = beauty(bundle).copy()
@@ -221,23 +262,29 @@ def witness_overlay(bundle: Path, certificate: dict[str, Any]) -> Image.Image:
     for t in man.terminals:
         draw.rectangle([t.box.x0, t.box.y0, t.box.x1, t.box.y1], outline=(0, 150, 60), width=2)
     _ocr_boxes(draw, man)
+    terminals = {t.terminal_id: t for t in man.terminals}
     for step in certificate.get("steps", []):
         evidence = step.get("evidence", {})
+        if "end_terminal" in evidence:  # a TRACE: where the kernel started and the end it reached
+            _trace_marks(draw, terminals, step.get("inputs", [])[:1], evidence)
         for c in evidence.get("crossings", []):
             ring(c["center"], 14, (0, 190, 210))
         if "top_obj" in evidence:
             ring(evidence["center"], 18, (0, 190, 210))
         if "tip" in evidence and "center" in evidence:
             _gauge_witness(draw, evidence)
+    failed: list[str] = []
     for check in certificate.get("checks", []):
         if check["passed"] or check.get("obj_id") is None:
             continue
         mask = np.asarray(Image.open(bundle / man.obj(check["obj_id"]).mask)) > 0
         ys, xs = np.nonzero(mask)
         if len(xs):
-            box = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
-            draw.rectangle(box, outline=(220, 20, 20), width=3)
-            draw.text((box[0] + 4, box[1] + 4), check["code"], fill=(220, 20, 20))
+            box = [int(xs.min()) - 6, int(ys.min()) - 6, int(xs.max()) + 6, int(ys.max()) + 6]
+            draw.rectangle(box, outline=(220, 20, 20), width=4)  # padded: the label stays readable
+            failed.append(str(check["code"]))
+    if failed:
+        _failed_legend(draw, failed)
     return img
 
 
