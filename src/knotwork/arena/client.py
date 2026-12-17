@@ -89,6 +89,10 @@ def body(endpoint: Endpoint, model: str, messages: list[dict[str, Any]], tempera
     if endpoint.provider == "openrouter":
         out["usage"] = {"include": True}
         out["provider"] = {"data_collection": "deny", "allow_fallbacks": True}
+        if model.startswith("anthropic/"):
+            # Claude's optional thinking otherwise spends a small max_tokens before any visible
+            # text, and the reply comes back empty (seen live: claude-sonnet-5.5 at 512 tokens).
+            out["reasoning"] = {"enabled": False}
     return out
 
 
