@@ -236,6 +236,16 @@ def _trace_marks(
     draw.text((60, 8), legend, fill=WITNESS_TRACE, font_size=20)
 
 
+def _failed_legend(draw: ImageDraw.ImageDraw, codes: list[str]) -> None:
+    """One readable note at the top naming the failed checks, so code text never covers the
+    scene or runs off the edge (it used to be drawn beside each red box and got cut off)."""
+    text = "Failed: " + ", ".join(dict.fromkeys(codes)) + " (objects in red boxes)"
+    tb = draw.textbbox((60, 8), text, font_size=26)
+    draw.rectangle([tb[0] - 6, tb[1] - 4, tb[2] + 6, tb[3] + 6], fill=WITNESS_HALO,
+                   outline=(200, 0, 0), width=2)  # fmt: skip
+    draw.text((60, 8), text, fill=(200, 0, 0), font_size=26)
+
+
 def witness_overlay(bundle: Path, certificate: dict[str, Any]) -> Image.Image:
     """Kernel evidence drawn on the beauty: crossing centres (cyan), terminals (green; the start and
     the end a TRACE step reached are boxed thick with IN / OUT badges and the end label it read), for gauges
@@ -263,15 +273,18 @@ def witness_overlay(bundle: Path, certificate: dict[str, Any]) -> Image.Image:
             ring(evidence["center"], 18, (0, 190, 210))
         if "tip" in evidence and "center" in evidence:
             _gauge_witness(draw, evidence)
+    failed: list[str] = []
     for check in certificate.get("checks", []):
         if check["passed"] or check.get("obj_id") is None:
             continue
         mask = np.asarray(Image.open(bundle / man.obj(check["obj_id"]).mask)) > 0
         ys, xs = np.nonzero(mask)
         if len(xs):
-            box = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
-            draw.rectangle(box, outline=(220, 20, 20), width=3)
-            draw.text((box[0] + 4, box[1] + 4), check["code"], fill=(220, 20, 20))
+            box = [int(xs.min()) - 6, int(ys.min()) - 6, int(xs.max()) + 6, int(ys.max()) + 6]
+            draw.rectangle(box, outline=(220, 20, 20), width=4)  # padded: the label stays readable
+            failed.append(str(check["code"]))
+    if failed:
+        _failed_legend(draw, failed)
     return img
 
 
