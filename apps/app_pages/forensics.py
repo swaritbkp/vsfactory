@@ -10,12 +10,21 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+from knotwork.arena import keys, twin_test
 from knotwork.arena.schemas import domain_label
 from knotwork.knotcore.contracts import FAULT_EXPECTED, FAULT_PLUGIN, FaultCode
 from knotwork.pipeline.counterfactual import run_counterfactual
-from knotwork.pipeline.io import read_json
+from knotwork.pipeline.io import read_json, read_jsonl
 from knotwork.render.canvas import REPO_ROOT
-from knotwork.studio import demo_guard, factory, fault_proofs, forensics, guide, present
+from knotwork.studio import (
+    demo_guard,
+    factory,
+    fault_proofs,
+    forensics,
+    guide,
+    live_budget,
+    present,
+)
 from studio_ui import dataset_select, relative, resolve, run_with_status, studio_out, verdict_badge
 from ui_chrome import sync_demo_session, working_set
 
@@ -211,6 +220,74 @@ def _diagnosis_card(suite: dict[str, Any], solved: dict[str, bool]) -> None:
             _solved_badge("text_ir_twin", text, solved)
 
 
+def _twin_key(model: str) -> tuple[str | None, str]:
+    """(key, None-or-reason) for a live twin test. Public demo: only the server-live tier, only an
+    allowlisted model, and only after `live_budget.admit` (it counts as a run). Elsewhere: the key
+    the Arena would use (environment or `.env`)."""
+    if demo_guard.is_public_demo():
+        if not demo_guard.server_live_allowed():
+            return None, "Live twin tests need the live demo tier; type replies below instead."
+        if model not in demo_guard.SERVER_LIVE_MODELS:
+            return None, f"{model} is not one of the live demo models."
+        return demo_guard.server_api_key(), ""
+    key, _ = keys.detect()
+    return key, ("" if key else "No OpenRouter key found; type replies below instead.")
+
+
+def _live_twin_test(suite: dict[str, Any], out: Path) -> None:
+    """Ask the model that failed this item its twin questions (at most four calls) and show the
+    verdict through the same card as typed replies."""
+    model = twin_test.failed_model(suite)
+    if suite.get("sample") or suite.get("source") != "model-arena" or model is None:
+        return
+    requests = twin_test.twin_requests(suite)
+    done = [
+        r for r in read_jsonl(out / "results.jsonl") if r.get("bundle_id") == suite["bundle_id"]
+    ]
+    with st.container(border=True):
+        st.markdown(f"**Live twin test: {model}**")
+        if done:
+            spent = sum(float(r.get("cost_usd") or 0.0) for r in done)
+            st.caption(f"Tested on {len(done)} twin(s) for ${spent:.4f}. The verdict above and the "
+                       "badges below come from these replies.")  # fmt: skip
+            with st.expander("What the model answered"):
+                for r in done:
+                    st.markdown(f"**{TWIN_TITLES.get(r['kind'], r['kind'])}**")
+                    st.code(str(r.get("reply") or "(empty)"), language=None, wrap_lines=True)
+        else:
+            st.caption(f"Sends the {len(requests)} certified twin(s) to the same model, one call "
+                       f"each (about a cent), and shows whether it failed to see or to reason.")  # fmt: skip
+        key, why = _twin_key(model)
+        pressed = st.button(
+            "Test again" if done else f"Test {model} on these twins",
+            key=f"twin_test_{suite['bundle_id']}", icon=":material/play_arrow:",
+            type="secondary" if done else "primary", disabled=not key or not requests,
+            help=guide.tip("cf_live_test"),
+        )  # fmt: skip
+        if why:
+            st.caption(why)
+        for error in st.session_state.get(f"twin_errors_{suite['bundle_id']}", []):
+            st.warning(f"A call failed, so that twin has no reply: {error}")
+        if not pressed or not key:
+            return
+        if demo_guard.server_live_allowed():
+            refused = live_budget.admit(demo_guard.get_demo_session_id(), key,
+                                        twin_test.RUN_CAP_USD, demo_guard.base_sandbox_root())  # fmt: skip
+            if refused:
+                st.warning(refused)
+                return
+        got = run_with_status(
+            f"Asking {model} the twin questions",
+            lambda: twin_test.run(suite, model, key, out),
+        )
+        if got is None:
+            return
+        for kind in present.DIAGNOSTIC_KINDS:  # typed replies would hide the fresh results
+            st.session_state.pop(f"reply_{suite['bundle_id']}_{kind}", None)
+        st.session_state[f"twin_errors_{suite['bundle_id']}"] = list(got.errors)
+        st.rerun()
+
+
 def _source_banner() -> None:
     """Say plainly whose failure is on screen: the visitor's own Arena failure or a saved example."""
     ss = st.session_state
@@ -277,6 +354,7 @@ def _twins() -> None:
         _reply_lines(suite)
     with right:
         _diagnosis_card(suite, solved)
+        _live_twin_test(suite, out)
     for column, (kind, title) in zip(st.columns(3, border=True), IMAGE_TWINS, strict=True):
         with column:
             _twin_card(kind, title, suite, solved)

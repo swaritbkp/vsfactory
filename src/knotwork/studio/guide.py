@@ -227,6 +227,9 @@ TOOLTIPS: Final[dict[str, str]] = {
     "cf_demo": "Generate a fresh item and build all its twins. No model failed it.",
     "cf_item": "Which failed item to diagnose.",
     "cf_reply": "Type what a model answered on this twin. The diagnosis updates as you type.",
+    "cf_live_test": "Sends each certified twin to the model that failed, one call per twin at "
+    "temperature 0, and grades the replies against each twin's own certified answer. In the live "
+    "demo it counts as one of your runs.",
     "q_record": "A quarantined candidate and its primary error code.",
     "q_replay": "Re-render this candidate from its seed and certify it again, with failed checks "
     "marked.",
