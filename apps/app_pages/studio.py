@@ -29,8 +29,9 @@ VIEW_SHORT = {
 }
 CAPTIONS = {
     "Beauty": "What a model sees (rendered at 1024 px).",
-    "Witness Overlay": "Kernel evidence: terminals (green), crossings (cyan), needle axis (magenta), "
-    "OCR labels (amber); failed checks in red.",
+    "Witness Overlay": "Kernel evidence: terminals (green; IN and OUT mark where a traced cable starts "
+    "and ends, with the end label it read), crossings (cyan), needle axis (magenta), OCR labels "
+    "(amber); failed checks in red.",
     "ID Buffer": "Modal object ids: the visible owner of every pixel.",
     "CVD Simulation": "The same image under simulated colour-vision deficiency.",
     "vCoT Steps": "Grounded reasoning steps, numbered in order, boxed on the object masks they read.",
@@ -565,13 +566,12 @@ with rail:
         workspace_mode = "Single Task"
     names = factory.plugin_names()
     plugin = str(
-        st.segmented_control(
+        st.pills(  # pills wrap onto a second row; six plugins overflowed a segmented control
             "Plugin",
             names,
             format_func=plugin_label,
             key="plugin",
             required=True,
-            width="stretch",
             help=guide.tip("plugin"),
         )
     )
