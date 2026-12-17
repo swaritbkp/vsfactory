@@ -54,6 +54,14 @@ CURATED: tuple[CatalogModel, ...] = (
     # standard list price, so plans do not run low when the introductory rate ends
     CatalogModel("google/gemini-3.8-flash", "Google Gemini 3.8 Flash", 1.50, 7.50, 1_048_576),
     CatalogModel("qwen/qwen3-vl-235b-a22b-instruct", "Qwen3-VL 235B", 0.30, 1.20, 262_144),
+    # Live Demo Run extras (OpenRouter list prices, Dec 2026; the Nemotron row is the dearest
+    # provider's rate so a plan never runs low whichever provider OpenRouter routes to)
+    CatalogModel(
+        "anthropic/claude-sonnet-5.5", "Anthropic Claude Sonnet 5.5", 2.00, 10.00, 1_000_000
+    ),
+    CatalogModel(
+        "nvidia/nemotron-3.5-super-vl", "NVIDIA Nemotron 3.5 Super VL", 0.30, 1.50, 1_048_576
+    ),
     CatalogModel("google/gemini-2.5-pro", "Google Gemini 2.5 Pro", 1.25, 10.00, 1_048_576),
     CatalogModel(
         "anthropic/claude-sonnet-4.5", "Anthropic Claude Sonnet 4.5", 3.00, 15.00, 200_000

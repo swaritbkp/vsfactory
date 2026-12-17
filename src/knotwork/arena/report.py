@@ -921,7 +921,12 @@ def brief_payload(metrics: dict[str, Any]) -> dict[str, Any]:
 
 def ai_brief(metrics: dict[str, Any], model: str, api_key: str, transport: Any = None) -> str:
     """A three-paragraph executive recommendation written strictly from the metrics JSON. Runs
-    only when a person clicks Synthesize with a live key; the key is never stored."""
+    only when a person clicks Synthesize with a live key; the key is never stored. Refused in
+    the public demo's server-live tier, whatever key is passed (see `demo_guard.ai_brief_allowed`)."""
+    from knotwork.studio import demo_guard
+
+    if not demo_guard.ai_brief_allowed():
+        raise PermissionError("The AI Executive Brief is off in the live demo.")
     facts = json.dumps(brief_payload(metrics), default=str)
     body = {
         "model": model,

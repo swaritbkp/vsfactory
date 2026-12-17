@@ -508,8 +508,8 @@ def _mode_card() -> dict[str, Any]:
         if server_live and mode == "live":
             run = demo_guard.SERVER_LIVE_LIMITS
             st.info(f"Live Demo Run on our capped demo key: up to {run.total_items} items in "
-                    f"{run.max_blocks} block, k = 1, up to {run.max_models} models "
-                    f"({', '.join(demo_guard.SERVER_LIVE_MODELS)}), at most "
+                    f"{run.max_blocks} block, k = 1, up to {run.max_models} of these models: "
+                    f"{', '.join(demo_guard.SERVER_LIVE_MODELS)}, at most "
                     f"${run.spend_cap_usd:.2f} per run. No key needed.",
                     icon=":material/shield:")  # fmt: skip
             st.button(
@@ -518,7 +518,8 @@ def _mode_card() -> dict[str, Any]:
                 key="ar_live_preset",
                 on_click=_live_preset,
                 type="secondary",
-                help="One block of 5 items, the three demo models, k = 1, $0.50 cap.",
+                help=f"One block of 5 items, {', '.join(demo_guard.SERVER_LIVE_PRESET_MODELS)}, "
+                "k = 1, $0.50 cap.",
             )
         elif byok and mode == "live":
             small = demo_guard.BYOK_LIMITS
@@ -555,7 +556,12 @@ def _mode_card() -> dict[str, Any]:
         a.number_input("Spend cap ($)", 0.0, lim.spend_cap_usd if lim else 250.0, 0.50, 0.25,
                        key="ar_cap", format="%.2f",
                        help=guide.tip("ar_cap"))  # fmt: skip
-        b.number_input("Max concurrency", 1, 8, 2, key="ar_conc", help=guide.tip("ar_conc"))
+        conc_max = (
+            demo_guard.SERVER_LIVE_LIMITS.max_concurrency if server_live and mode == "live" else 8
+        )
+        if int(ss.get("ar_conc", 2)) > conc_max:
+            ss.ar_conc = conc_max
+        b.number_input("Max concurrency", 1, conc_max, 2, key="ar_conc", help=guide.tip("ar_conc"))
         c.number_input("Rate limit (RPM)", 1, 1000, 60, key="ar_rpm", help=guide.tip("ar_rpm"))
         k, t = st.columns(2)
         k.number_input("Repeats per item (k)", 1, lim.max_repeats if lim else MAX_REPEATS, 1,
@@ -587,7 +593,8 @@ def _live_preset() -> None:
         ss.pop(f"blk_live_{suffix}", None)  # widgets re-read the preset block on the next run
     ss["blk_live_n"] = run.total_items
     ss["blk_live_default"] = True
-    ss.ar_models = list(demo_guard.SERVER_LIVE_MODELS)
+    ss.ar_models = list(demo_guard.SERVER_LIVE_PRESET_MODELS)
+    ss.ar_conc = min(int(ss.get("ar_conc", 2)), run.max_concurrency)
     ss.ar_repeats = run.max_repeats
     ss.ar_cap = run.spend_cap_usd
     ss.ar_source = "Generate new blocks"
@@ -661,6 +668,8 @@ def _models_card(provider: str) -> tuple[list[str], catalog.Catalog]:
                 st.rerun()
         if cat.note:
             st.caption(cat.note)
+        if live_mode and demo_guard.server_live_allowed():
+            return _server_live_models(cat), cat
         free_only = st.toggle("Free models only (:free)", key="ar_free_only",
                               help=guide.tip("ar_free_only"))  # fmt: skip
         options = list(dict.fromkeys([*cat.ids(free_only), *ss.ar_custom_models, *ss.ar_models]))
@@ -675,6 +684,23 @@ def _models_card(provider: str) -> tuple[list[str], catalog.Catalog]:
             st.button("Add model", icon=":material/add:", key="ar_custom_go", on_click=_add_custom,
                       help=guide.tip("ar_add_model"))  # fmt: skip
     return list(ss.ar_models), cat
+
+
+def _server_live_models(cat: catalog.Catalog) -> list[str]:
+    """The Live Demo Run model picker: only `SERVER_LIVE_MODELS`, at most `max_models` at once,
+    no free-text model id (the server's key never reaches a model outside the allowlist)."""
+    ss = st.session_state
+    allowed = list(demo_guard.SERVER_LIVE_MODELS)
+    run = demo_guard.SERVER_LIVE_LIMITS
+    kept = [m for m in ss.get("ar_models", []) if m in allowed][: run.max_models]
+    if kept != list(ss.get("ar_models", [])):
+        ss.ar_models = kept
+    labels = {m.id: m.label for m in cat.models}
+    labels.update({m.id: m.label for m in catalog.curated().models if m.id not in labels})
+    st.multiselect(f"Models (up to {run.max_models})", allowed, key="ar_models",
+                   max_selections=run.max_models, format_func=lambda m: labels.get(m, m),
+                   placeholder="Pick demo models", help=guide.tip("ar_models"))  # fmt: skip
+    return list(ss.ar_models)
 
 
 def _add_custom() -> None:
@@ -1433,11 +1459,21 @@ def _compare_cfg() -> tuple[SessionConfig, dict[str, TrialRecord]] | None:
     return cfg, storage.load_trials(Path(entry.results_dir))
 
 
+def _report_key() -> str | None:
+    """The key for the AI Executive Brief: never the server's demo key (the brief would bypass
+    `live_budget.admit`, the run limits and the model allowlist), so none in the server-live tier."""
+    if not demo_guard.ai_brief_allowed():
+        return None
+    return _api_key()[0]
+
+
 def _report_tab(cfg: SessionConfig, entry_dir: Path) -> None:
-    key, _ = _api_key()
+    key = _report_key()
     compare = _compare_cfg()
     st.caption("Deterministic statistics computed offline from this session's files: Wilson 95% "
                "intervals, cross-block z and Fisher tests, error taxonomy and timing.")  # fmt: skip
+    if not demo_guard.ai_brief_allowed():
+        st.caption("The AI Executive Brief is off in the live demo; the statistics report works.")
     with st.container(horizontal=True, vertical_alignment="bottom"):
         brief = st.checkbox("Include AI Executive Brief", key="ar_brief", disabled=not key,
                             help=guide.tip("ar_brief"))  # fmt: skip

@@ -40,7 +40,7 @@ def _run(root: Path, **extra: Any) -> Any:
     blocks = extra.pop("blocks", None) or [
         BlockSpec(block_id="b1", domain="tangle", preset="Clean", n=5, seed=0)
     ]
-    extra.setdefault("default_models", list(G.SERVER_LIVE_MODELS))
+    extra.setdefault("default_models", list(G.SERVER_LIVE_PRESET_MODELS))
     extra.setdefault("repeats", 1)
     extra.setdefault("spend_cap_usd", 0.5)
     return config(root, data_dir=root / "data", mode="live", blocks=blocks, **extra)
@@ -89,7 +89,7 @@ def test_server_live_replaces_byok_and_offers_openrouter_only(
 
 
 def test_server_live_caps_and_model_allowlist(live: Path) -> None:
-    assert G.SERVER_LIVE_MODELS == catalog.DEFAULT_MODELS  # the allowlist tracks the defaults
+    assert G.SERVER_LIVE_PRESET_MODELS == catalog.DEFAULT_MODELS  # the preset tracks the defaults
     assert "google/gemini-3.8-flash" in G.SERVER_LIVE_MODELS  # 2.5 Flash is deprecated
     assert set(G.SERVER_LIVE_MODELS) <= set(catalog.curated().ids())  # priced offline
     assert G.config_problems(_run(live)) == []
@@ -104,12 +104,60 @@ def test_server_live_caps_and_model_allowlist(live: Path) -> None:
     pricey = _run(live, default_models=["openai/gpt-5.4", "anthropic/claude-opus-4.5"])
     assert any("claude-opus" in p for p in G.config_problems(pricey))
     four = _run(live, blocks=[BlockSpec(block_id="b1", domain="tangle", preset="Clean", n=5,
-                                        seed=0, models=[*G.SERVER_LIVE_MODELS, "x/y"])])  # fmt: skip
+                                        seed=0, models=[*G.SERVER_LIVE_PRESET_MODELS, "x/y"])])  # fmt: skip
     found = " ".join(G.config_problems(four))
     assert "at most 3 models" in found and "x/y" in found
     mock = config(live, data_dir=live / "data", blocks=[
         BlockSpec(block_id="b1", domain="tangle", preset="Clean", n=10, seed=0)])  # fmt: skip
     assert G.config_problems(mock) == []  # Offline Mock keeps the ordinary demo caps
+
+
+def test_wider_allowlist_is_priced_capped_and_has_no_opus_class_model(live: Path) -> None:
+    assert 4 <= len(G.SERVER_LIVE_MODELS) <= 6
+    assert len(set(G.SERVER_LIVE_MODELS)) == len(G.SERVER_LIVE_MODELS)
+    assert {"anthropic/claude-sonnet-5.5", "nvidia/nemotron-3.5-super-vl"} <= set(
+        G.SERVER_LIVE_MODELS
+    )
+    curated = {m.id for m in catalog.CURATED}
+    assert set(G.SERVER_LIVE_MODELS) <= curated  # a real price, never the cautious default
+    assert not [m for m in G.SERVER_LIVE_MODELS if "opus" in m or m.endswith(":free")]
+    # the worst 3-model pick still fits many times inside the per-run cap at the estimate
+    worst = sorted((planning.call_estimate(m, catalog.curated(), 512)
+                    for m in G.SERVER_LIVE_MODELS), reverse=True)[:3]  # fmt: skip
+    assert sum(worst) * G.SERVER_LIVE_LIMITS.total_items < G.SERVER_LIVE_LIMITS.spend_cap_usd
+    picks = ["anthropic/claude-sonnet-5.5", "nvidia/nemotron-3.5-super-vl", "openai/gpt-5.4"]
+    assert G.config_problems(_run(live, default_models=picks)) == []
+    found = " ".join(G.config_problems(_run(live, default_models=list(G.SERVER_LIVE_MODELS[:4]))))
+    assert "at most 3 models" in found
+
+
+def test_server_live_caps_output_tokens_and_concurrency(live: Path) -> None:
+    assert G.config_problems(_run(live, max_tokens=512, max_concurrency=2)) == []
+    found = " ".join(G.config_problems(_run(live, max_tokens=8192, max_concurrency=8)))
+    assert "512 output tokens" in found and "2 calls at once" in found
+    resumed = planning.resume  # the same checks guard resume and retry (config_problems)
+    assert resumed is not None
+
+
+def test_ai_brief_never_runs_on_the_server_key(live: Path) -> None:
+    from knotwork.arena import report
+
+    assert not G.ai_brief_allowed()
+
+    def refuse(_: httpx.Request) -> httpx.Response:
+        raise AssertionError("the brief must not reach OpenRouter in the server-live tier")
+
+    with pytest.raises(PermissionError):
+        report.ai_brief({}, "openai/gpt-5.4", KEY, transport=httpx.MockTransport(refuse))
+
+
+def test_ai_brief_still_runs_outside_the_server_live_tier(
+    live: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv(G.SERVER_LIVE_ENV)
+    assert G.ai_brief_allowed()
+    monkeypatch.delenv(G.ENV)
+    assert G.ai_brief_allowed()
 
 
 def test_server_key_comes_from_the_environment_only(
@@ -132,7 +180,7 @@ def test_admit_reads_openrouters_counter_and_records_the_run(live: Path) -> None
                    transport=_counter(3.2, seen=seen)) is None  # fmt: skip
     assert seen == [f"Bearer {KEY}"]
     text = (live / B.LEDGER).read_text("utf-8")
-    assert json.loads(text) == {"sid": "s_aaaaaaaa", "t": 1000.0} and KEY not in text
+    assert json.loads(text) == {"cap": 0.5, "sid": "s_aaaaaaaa", "t": 1000.0} and KEY not in text
 
 
 @pytest.mark.parametrize("usage", [19.5, 19.51, 25.0])
@@ -180,6 +228,38 @@ def test_admit_rate_limits_per_session_and_per_server(
     assert B.admit("s_cccccccc", KEY, 0.5, live, now=later, transport=counter) is None
     found = B.admit("s_dddddddd", KEY, 0.5, live, now=later, transport=counter)
     assert found == B.REFUSED_RATE_SERVER.format(n=2)
+
+
+def test_admit_reserves_runs_still_in_flight(live: Path) -> None:
+    """OpenRouter's counter does not move while admitted runs are still running, so each one holds
+    its full cap: near the budget, parallel launches are refused instead of failing midway."""
+    counter = _counter(18.6)  # the counter stays put: nothing has been billed yet
+    assert B.admit("s_aaaaaaaa", KEY, 0.5, live, now=1000.0, transport=counter) is None  # 19.1
+    assert B.admit("s_bbbbbbbb", KEY, 0.5, live, now=1001.0, transport=counter) is None  # 19.6
+    found = B.admit("s_cccccccc", KEY, 0.5, live, now=1002.0, transport=counter)  # would be 20.1
+    assert found == B.REFUSED_BUDGET.format(budget=20.0)
+    later = 1001.0 + B.RESERVE_S + 1  # both reservations have expired
+    assert B.admit("s_cccccccc", KEY, 0.5, live, now=later, transport=counter) is None
+
+
+def test_parallel_admits_never_overbook_the_budget(live: Path) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+
+    counter = _counter(18.0)  # room for exactly 4 runs of $0.50
+    sids = [f"s_{k:08x}" for k in range(10)]
+    with ThreadPoolExecutor(10) as pool:
+        found = list(pool.map(lambda sid: B.admit(sid, KEY, 0.5, live, now=1000.0,
+                                                  transport=counter), sids))  # fmt: skip
+    assert sum(f is None for f in found) == 4
+    assert all(f == B.REFUSED_BUDGET.format(budget=20.0) for f in found if f is not None)
+
+
+def test_ledger_rows_without_a_cap_still_count_for_rates(live: Path) -> None:
+    (live / B.LEDGER).write_text('{"sid": "s_aaaaaaaa", "t": 990.0}\n', "utf-8")  # older format
+    counter = _counter(0.0)
+    assert B.admit("s_aaaaaaaa", KEY, 0.5, live, now=1000.0, transport=counter) is None
+    rows = [json.loads(x) for x in (live / B.LEDGER).read_text("utf-8").splitlines()]
+    assert [r.get("cap", 0.0) for r in rows] == [0.0, 0.5]
 
 
 def test_budget_and_rate_settings_fall_back_on_bad_values(
@@ -302,7 +382,7 @@ def test_server_live_arena_page_has_no_key_field_and_a_working_preset(
     app.button(key="ar_live_preset").click().run()
     assert not app.exception, app.exception
     ss = app.session_state
-    assert ss["ar_models"] == list(G.SERVER_LIVE_MODELS) and ss["ar_repeats"] == 1
+    assert ss["ar_models"] == list(G.SERVER_LIVE_PRESET_MODELS) and ss["ar_repeats"] == 1
     assert ss["ar_cap"] == 0.5 and [b["n"] for b in ss["ar_blocks"]] == [5]
     block = ss["ar_blocks"][0]
     assert (block["domain"], block["preset"], block["seed"]) == ("rack_patch", "Clean", 2611)
@@ -310,3 +390,126 @@ def test_server_live_arena_page_has_no_key_field_and_a_working_preset(
     files = " ".join(p.read_text("utf-8", "ignore") for p in live.rglob("*") if p.is_file()
                      and p.suffix in (".json", ".jsonl", ".yaml", ".log"))  # fmt: skip
     assert KEY not in files
+
+
+# ------------------------------------------------------------------ runner and report tab
+def _charging(cost: float, calls: list[str]) -> httpx.MockTransport:
+    def handle(request: httpx.Request) -> httpx.Response:
+        assert request.headers["Authorization"] == f"Bearer {KEY}"
+        calls.append(json.loads(request.content)["model"])
+        body = {
+            "choices": [{"message": {"content": "ANSWER: 1"}}],
+            "usage": {"prompt_tokens": 1300, "completion_tokens": 40, "cost": cost},
+        }
+        return httpx.Response(200, json=body)
+
+    return httpx.MockTransport(handle)
+
+
+def test_runner_really_stops_at_the_live_demo_cap(
+    live: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A real Runner on a Live Demo Run config (5 items x 3 models, $0.50): calls that each cost
+    $0.07 would total $1.05, so the run must stop with state budget_stop at or under $0.50."""
+    monkeypatch.setenv("KNOTWORK_NETWORK", "openrouter")
+    make_dataset(live / "data", {"b1": ("tangle", "Clean", 5)})
+    cfg = _run(live, max_concurrency=1)
+    assert G.config_problems(cfg) == []
+    results = storage.resolve(cfg.results_dir)
+    storage.write_session(cfg)
+    calls: list[str] = []
+    r = runner.Runner(cfg, results, sleep=lambda s: None, transport=_charging(0.07, calls))
+    assert r.run() == 0
+    assert r.status.state == "budget_stop"
+    spent = sum(t.cost_usd for t in storage.load_trials(results).values())
+    assert 0 < spent <= G.SERVER_LIVE_LIMITS.spend_cap_usd
+    assert len(calls) < cfg.total_trials
+
+
+def test_a_timed_out_call_is_counted_and_kept_through_retry(
+    live: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A timeout may still be billed upstream: the failed trial carries the estimate, and Retry
+    keeps it in the spend instead of dropping it."""
+    monkeypatch.setenv("KNOTWORK_NETWORK", "openrouter")
+    make_dataset(live / "data", {"b1": ("tangle", "Clean", 1)})
+    blocks = [BlockSpec(block_id="b1", domain="tangle", preset="Clean", n=1, seed=0)]
+    cfg = _run(live, blocks=blocks, default_models=["openai/gpt-5.4"])
+    results = storage.resolve(cfg.results_dir)
+    storage.write_session(cfg)
+
+    def timeout(request: httpx.Request) -> httpx.Response:
+        raise httpx.ReadTimeout("slow", request=request)
+
+    r = runner.Runner(cfg, results, sleep=lambda s: None, transport=httpx.MockTransport(timeout))
+    assert r.run() == 0
+    (failed,) = storage.load_trials(results).values()
+    estimate = r._estimate("openai/gpt-5.4")
+    assert failed.status == "api_error" and failed.cost_usd == pytest.approx(
+        estimate * (runner.MAX_RETRIES + 1)
+    )
+    assert storage.read_status(results).spend_usd == pytest.approx(failed.cost_usd, abs=1e-6)
+    retry = runner.Runner(cfg, results, sleep=lambda s: None, retry_failed=True,
+                          transport=_charging(0.002, []))  # fmt: skip
+    assert retry.run() == 0
+    (done,) = storage.load_trials(results).values()
+    assert done.status == "ok" and done.cost_usd == pytest.approx(failed.cost_usd + 0.002)
+
+
+def test_an_http_error_reply_is_not_counted_as_spend(
+    live: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("KNOTWORK_NETWORK", "openrouter")
+    make_dataset(live / "data", {"b1": ("tangle", "Clean", 1)})
+    blocks = [BlockSpec(block_id="b1", domain="tangle", preset="Clean", n=1, seed=0)]
+    cfg = _run(live, blocks=blocks, default_models=["openai/gpt-5.4"])
+    results = storage.resolve(cfg.results_dir)
+    storage.write_session(cfg)
+    refuse = httpx.MockTransport(lambda r: httpx.Response(400, json={"error": "bad request"}))
+    assert runner.Runner(cfg, results, sleep=lambda s: None, transport=refuse).run() == 0
+    (failed,) = storage.load_trials(results).values()
+    assert failed.status == "api_error" and failed.cost_usd == 0.0
+
+
+def test_report_tab_gives_the_brief_no_key_in_server_live_mode(
+    live: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The Report tab of a finished Offline Mock session in the server-live demo: the AI
+    Executive Brief and its model picker are disabled (no key), and Generate report still writes
+    the offline statistics without any call to OpenRouter."""
+    from streamlit.testing.v1 import AppTest
+
+    sid = "s_0123abcd"  # the browser session the page will use, so it sees this session
+    G.set_demo_session_id(sid)
+    root = storage.workspace_root()
+    monkeypatch.delenv(storage.ROOT_ENV, raising=False)
+    monkeypatch.setenv("KNOTWORK_NETWORK", "deny")
+    make_dataset(root / "data", {"b1": ("tangle", "Clean", 5)})
+    cfg = config(root, blocks=[BlockSpec(block_id="b1", domain="tangle", preset="Clean", n=5,
+                                         seed=0)])  # fmt: skip
+    storage.write_session(cfg)
+    runner.Runner(cfg, storage.resolve(cfg.results_dir), sleep=lambda s: None).run()
+    storage.Workspace().register(cfg)
+
+    def no_brief(*_: object, **__: object) -> str:
+        raise AssertionError("ai_brief must not be called in the server-live tier")
+
+    from knotwork.arena import report
+
+    monkeypatch.setattr(report, "ai_brief", no_brief)
+    repo = Path(__file__).resolve().parents[2]
+    app = AppTest.from_file(str(repo / "apps" / "inspector.py"), default_timeout=120)
+    app.session_state["_knotwork_demo_sid"] = sid
+    app.session_state["_knotwork_demo_pruned"] = True
+    app.run()
+    app.switch_page("app_pages/arena.py").run()
+    G.set_demo_session_id(None)
+    next(b for b in app.sidebar.button if b.label == cfg.session_name).click().run()
+    assert not app.exception, app.exception
+    assert app.session_state["ar_selected"] == cfg.slug
+    assert app.checkbox(key="ar_brief").disabled
+    assert app.selectbox(key="ar_brief_model").disabled
+    assert any("AI Executive Brief is off" in c.value for c in app.caption)
+    app.button(key="ar_report_go").click().run()
+    assert not app.exception, app.exception
+    assert (storage.resolve(cfg.results_dir) / "reports" / "report.html").is_file()

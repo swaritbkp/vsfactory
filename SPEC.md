@@ -1250,3 +1250,20 @@ spec leaves open. Never silently change a threshold.
   `run_verl_grpo.sh` validates on `ood_eval_data/`, trains on `train_data/` when present, and
   refuses to start without the OOD file or when train and validation are the same file. No gate,
   threshold, contract or schema changed.
+* D-54: Live demo review fixes (main 3581fb7 review, 2026-12-17). (a) The Report tab's AI
+  Executive Brief gets no key in the server-live tier (`demo_guard.ai_brief_allowed`), and
+  `report.ai_brief` refuses there whatever key it is handed: it ran on the server key outside
+  `admit`, the run limits and the model allowlist. (b) `live_budget.admit` also counts the cap of
+  every run admitted in the last `RESERVE_S` = 900 s (ledger rows gain `cap`), so parallel
+  launches near the budget are refused cleanly instead of failing midway. (c)
+  `ServerLiveLimits` gains `max_tokens` = 512 and `max_concurrency` = 2, checked by
+  `server_live_problems` (start, resume and retry). (d) The runner holds each live call at the
+  dearer of its catalog estimate and the dearest real call to that model so far, so the spend cap
+  holds when real costs run above the catalog (a $0.07-per-call run used to end at $0.56 on a
+  $0.50 cap). (e) A failed live call whose attempts timed out or dropped (they may still be billed
+  upstream) is recorded at the estimate per such attempt, and Retry carries that cost into the new
+  record. (f) `SERVER_LIVE_MODELS` widens to five (adds `anthropic/claude-sonnet-5.5` and
+  `nvidia/nemotron-3.5-super-vl`, both priced in `catalog.CURATED`, no Opus-class model); the
+  preset keeps `SERVER_LIVE_PRESET_MODELS` = `catalog.DEFAULT_MODELS`, and the live picker offers
+  only the allowlist, at most 3. Deploy with `--max-instances=1` so the hourly ledger is shared. No
+  gate, threshold, contract or schema changed.
