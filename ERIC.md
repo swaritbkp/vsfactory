@@ -511,6 +511,9 @@ Parquet shard size. Bundles in the `sealed` split are counted but never exported
 **Fix:** if the counts are lower than `n_bundles`, run `knot verify` on the source first: only
 bundles that pass are exported.
 
+Every field of every format, with sample records and which trainer or harness reads it:
+[docs/EXPORT_FORMATS.md](docs/EXPORT_FORMATS.md).
+
 ### C2. Benchmark models offline
 
 `bench` runs an adaptive staircase: it makes puzzles harder while a model keeps getting them right,
@@ -675,7 +678,8 @@ uv run knot posttrain-generate --spec artifacts/eric_arena/posttrain_pack/curric
 `posttrain-generate` prints `train: 2/2 certified items written to data/train`. It renders fresh
 training puzzles (`--split train`) or fresh out-of-distribution
 test puzzles (`--split ood`) from the curriculum the pack wrote. `--approved-only` on the pack
-keeps only the rows a person approved in the Studio.
+keeps only the rows a person approved in the Studio. What each pack file holds, the reward terms, and how verl, TRL and
+other trainers read them: [docs/EXPORT_FORMATS.md](docs/EXPORT_FORMATS.md), sections 4 and 5.
 
 ### C7. Score rollouts during RL training
 
