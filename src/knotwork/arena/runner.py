@@ -173,9 +173,14 @@ class Reply:
 
 
 class ApiError(RuntimeError):
-    def __init__(self, message: str, attempts: int) -> None:
+    """A call that failed after its retries. `maybe_billed` counts the attempts that may still
+    have been charged: a timeout or dropped connection after the request was sent can complete
+    (and bill) upstream, while an HTTP error reply is not charged."""
+
+    def __init__(self, message: str, attempts: int, maybe_billed: int = 0) -> None:
         super().__init__(message)
         self.attempts = attempts
+        self.maybe_billed = maybe_billed
 
 
 def mock_reply(
@@ -368,6 +373,10 @@ class Runner:
             todo = [t for t in planned if t[0] not in done]
         mine = [done[i] for i in ids if i in done]
         self._latest: dict[str, str] = {t.trial_id: t.status for t in mine}
+        # a retried call keeps what its failed attempt may have cost, so the spend never drops
+        self._carry: dict[str, float] = {
+            t.trial_id: t.cost_usd for t in mine if t.status == "api_error" and t.cost_usd
+        }
         self._save(phase="evaluate", total_trials=len(planned),
                    completed_trials=sum(t.status == "ok" for t in mine),
                    failed_trials=sum(t.status == "api_error" for t in mine),
@@ -388,9 +397,14 @@ class Runner:
         return 0
 
     def _estimate(self, model: str) -> float:
+        """What one call to `model` is held against the spend cap: the catalog estimate, or the
+        dearest call to that model seen so far in this run when real calls cost more (so the cap
+        holds even when catalog prices or token counts run low)."""
         p, c = self.prices.get(model) or catalog.prices(model)
         out = min(EST_COMPLETION_TOKENS, self.cfg.max_tokens)
-        return (EST_PROMPT_TOKENS * p + out * c) * COST_MARGIN
+        planned = (EST_PROMPT_TOKENS * p + out * c) * COST_MARGIN
+        seen: dict[str, float] = getattr(self, "_dearest", {})
+        return max(planned, seen.get(model, 0.0))
 
     def _dispatch(self, todo: list[tuple[str, str, ItemRecord, int]]) -> str | None:
         live = self.cfg.mode == "live"
@@ -432,18 +446,29 @@ class Runner:
         base: dict[str, Any] = {"trial_id": tid, "block_id": item.block_id, "item_index": item.item_index,
                 "bundle_id": item.bundle_id, "model": model, "repeat_idx": repeat_idx, "truth": item.truth,
                 "answer_type": str(item.answer.get("type", "")), "ts_utc": storage.utc_now()}  # fmt: skip
+        carry = getattr(self, "_carry", {}).pop(tid, 0.0)
         try:
             reply = fut.result()
         except ApiError as exc:
+            charged = self._estimate(model) * exc.maybe_billed if self.cfg.mode == "live" else 0.0
+            note = (
+                f" ({exc.maybe_billed} attempt(s) may have been billed; counted at the estimate)"
+                if charged
+                else ""
+            )
             trial = TrialRecord(**base, status="api_error", error_category="api_error",
-                                error=self._scrub(str(exc))[:300], attempts=exc.attempts)  # fmt: skip
+                                error=(self._scrub(str(exc)) + note)[:300], attempts=exc.attempts,
+                                cost_usd=round(charged + carry, 8))  # fmt: skip
         else:
+            dearest = self.__dict__.setdefault("_dearest", {})
+            dearest[model] = max(dearest.get(model, 0.0), reply.cost_usd)
             correct, extracted, category = grade(reply.text, item)
             trial = TrialRecord(
                 **base, status="ok", correct=correct, extracted=extracted,
                 reply=self._scrub(reply.text)[:4000], error_category=cast(Any, category),
                 latency_ms=round(reply.latency_ms, 1), prompt_tokens=reply.prompt_tokens,
-                completion_tokens=reply.completion_tokens, cost_usd=round(reply.cost_usd, 8),
+                completion_tokens=reply.completion_tokens,
+                cost_usd=round(reply.cost_usd + carry, 8),
                 attempts=reply.attempts, simulated=reply.simulated,
             )  # fmt: skip
         storage.append_trial(self.results, trial)
@@ -476,6 +501,7 @@ class Runner:
                               self.cfg.temperature, self.cfg.max_tokens)  # fmt: skip
         net.check(endpoint.url, custom_host=endpoint.host or None)
         last = "no attempt"
+        maybe_billed = 0
         for attempt in range(1, MAX_RETRIES + 2):
             t0 = time.perf_counter()
             status, data, error = client.post(endpoint, payload, self.transport)
@@ -486,17 +512,18 @@ class Runner:
                 usd = cost if cost is not None else pt * p + ct * c
                 return Reply(text, pt, ct, usd, latency, attempt)
             last = error or f"HTTP {status}: {str(data)[:160]}"
+            maybe_billed += int(status == client.NETWORK_ERROR or status == 200)
             if (
                 status not in RETRY_STATUS
                 and status != client.NETWORK_ERROR
                 or attempt > MAX_RETRIES
             ):
-                raise ApiError(last, attempt)
+                raise ApiError(last, attempt, maybe_billed)
             jitter = float(
                 SeedTree(0).child("jitter", model, item.bundle_id, attempt).rng().random()
             )
             self.sleep(min(30.0, 2.0 ** (attempt - 1)) * (0.5 + jitter))
-        raise ApiError(last, MAX_RETRIES + 1)
+        raise ApiError(last, MAX_RETRIES + 1, maybe_billed)
 
 
 # ------------------------------------------------------------------ entry point

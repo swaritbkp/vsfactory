@@ -62,12 +62,18 @@ SERVER_LIVE_BANNER = (
     "demo key · ephemeral sandbox storage, isolated per browser session)"
 )
 PRIVACY_NOTE = "Key stays in browser session RAM only · never logged or saved"
-#: the only models a Live Demo Run may call (same as `knotwork.arena.catalog.DEFAULT_MODELS`)
+#: the only models a Live Demo Run may call, at most `ServerLiveLimits.max_models` per run. Each
+#: one has a price in `knotwork.arena.catalog.CURATED`; no Opus-class model (one run could use
+#: most of the per-run cap).
 SERVER_LIVE_MODELS = (
     "openai/gpt-5.4",
     "google/gemini-3.8-flash",
     "qwen/qwen3-vl-235b-a22b-instruct",
+    "anthropic/claude-sonnet-5.5",
+    "nvidia/nemotron-3.5-super-vl",
 )
+#: the three models the live demo preset picks (same as `knotwork.arena.catalog.DEFAULT_MODELS`)
+SERVER_LIVE_PRESET_MODELS = SERVER_LIVE_MODELS[:3]
 OFFLINE_MODE = "mock"
 _DEMO_SESSION_ID: ContextVar[str | None] = ContextVar("_knotwork_demo_session_id", default=None)
 
@@ -106,6 +112,8 @@ class ServerLiveLimits:
     max_repeats: int = 1
     max_models: int = 3
     spend_cap_usd: float = 0.50
+    max_tokens: int = 512
+    max_concurrency: int = 2
 
 
 SERVER_LIVE_LIMITS = ServerLiveLimits()
@@ -360,6 +368,10 @@ def server_live_problems(cfg: Any) -> list[str]:
         problems.append("A Live Demo Run asks each item once (k = 1).")
     if cfg.spend_cap_usd > lim.spend_cap_usd:
         problems.append(f"A Live Demo Run spend cap is at most ${lim.spend_cap_usd:.2f}.")
+    if cfg.max_tokens > lim.max_tokens:
+        problems.append(f"A Live Demo Run allows at most {lim.max_tokens} output tokens per call.")
+    if cfg.max_concurrency > lim.max_concurrency:
+        problems.append(f"A Live Demo Run makes at most {lim.max_concurrency} calls at once.")
     models = {m for b in cfg.blocks for m in cfg.models_for(b)}
     if any(len(cfg.models_for(b)) > lim.max_models for b in cfg.blocks):
         problems.append(f"A Live Demo Run asks at most {lim.max_models} models.")
@@ -368,6 +380,13 @@ def server_live_problems(cfg: Any) -> list[str]:
         problems.append("A Live Demo Run uses only " + ", ".join(SERVER_LIVE_MODELS)
                         + f" (not {', '.join(extra)}).")  # fmt: skip
     return problems
+
+
+def ai_brief_allowed() -> bool:
+    """Whether the Report tab may call a model for the AI Executive Brief. Never in the
+    server-live tier: the brief would run on the server's key outside `live_budget.admit`, the
+    run limits and the model allowlist. Offline statistics still work there."""
+    return not server_live_allowed()
 
 
 def campaign_import_allowed() -> bool:
@@ -406,8 +425,9 @@ def config_problems(cfg: Any, root: Path | None = None) -> list[str]:
 __all__ = [
     "BANNER", "BYOK_BANNER", "BYOK_ENV", "BYOK_LIMITS", "DEMO_LIMITS", "ENV", "OFFLINE_MODE",
     "PRIVACY_NOTE", "SANDBOX_ROOT", "SERVER_LIVE_BANNER", "SERVER_LIVE_ENV",
-    "SERVER_LIVE_LIMITS", "SERVER_LIVE_MODELS", "SESSION_ENV", "SESSION_ID_RE", "ByokLimits",
-    "Limits", "SandboxViolation", "ServerLiveLimits", "banner", "base_sandbox_root",
+    "SERVER_LIVE_LIMITS", "SERVER_LIVE_MODELS", "SERVER_LIVE_PRESET_MODELS", "SESSION_ENV",
+    "SESSION_ID_RE", "ByokLimits", "Limits", "SandboxViolation", "ServerLiveLimits",
+    "ai_brief_allowed", "banner", "base_sandbox_root",
     "byok_allowed", "byok_problems", "campaign_import_allowed", "cap", "config_problems",
     "confine", "display_path", "execution_modes", "get_demo_session_id", "is_public_demo",
     "limits", "live_allowed", "offline_only", "path_problem", "prune_old_sessions",

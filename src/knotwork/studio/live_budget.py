@@ -5,9 +5,14 @@ Every live launch in that tier calls `admit` first. A launch is refused, and not
 * this browser session has started `SESSION_RUNS_PER_HOUR` live runs in the last hour, or this
   server instance has started `runs_per_hour()` (env `KNOTWORK_DEMO_LIVE_RUNS_PER_HOUR`);
 * the key's total spend, read from OpenRouter's own counter (`GET /api/v1/key`, field `usage`),
-  plus this run's cap would pass the total demo budget (env `KNOTWORK_DEMO_SPEND_CAP_USD`,
-  default $20). OpenRouter's counter is shared by every instance and survives restarts, so it is
-  the real total; give the demo its own key so the counter holds demo spend only;
+  plus the caps of runs admitted in the last `RESERVE_S` seconds, plus this run's cap would pass
+  the total demo budget (env `KNOTWORK_DEMO_SPEND_CAP_USD`, default $20). OpenRouter's counter is
+  shared by every instance and survives restarts, so it is the real total; give the demo its own
+  key so the counter holds demo spend only. The counter only sees calls already billed, so runs
+  admitted but still running are reserved at their full cap: near the budget, parallel launches
+  are refused cleanly instead of failing midway on the key's own limit. A finished run stays
+  reserved until its window ends (it is then counted twice), which only closes live runs a little
+  early, never late;
 * the spend counter cannot be read (fail closed: no reading, no live run).
 
 The run ledger is a small JSONL file in the shared sandbox base, per server instance (Cloud Run
@@ -35,6 +40,9 @@ DEFAULT_BUDGET_USD = 20.0
 DEFAULT_RUNS_PER_HOUR = 12
 SESSION_RUNS_PER_HOUR = 3
 WINDOW_S = 3600.0
+#: how long an admitted run's cap stays reserved: a 5-item, 3-model run with retries finishes
+#: well inside it, and OpenRouter's counter has caught up by then
+RESERVE_S = 900.0
 LEDGER = "server_live_ledger.jsonl"
 _LOCK = threading.Lock()
 
@@ -47,8 +55,8 @@ REFUSED_RATE_SERVER = (
     "live runs open again later."
 )
 REFUSED_BUDGET = (
-    "The live demo budget of ${budget:.2f} is used up, so live runs are closed. Offline Mock "
-    "still works."
+    "The live demo budget of ${budget:.2f} is used up or held by runs in progress, so live runs "
+    "are closed for now. Offline Mock still works."
 )
 REFUSED_UNKNOWN = (
     "The live demo could not check its remaining budget, so this run was not started. Try again "
@@ -112,7 +120,9 @@ def _recent(path: Path, now: float) -> list[dict[str, Any]]:
         try:
             row = json.loads(line)
             if now - float(row["t"]) < WINDOW_S:
-                out.append({"t": float(row["t"]), "sid": str(row.get("sid") or "")})
+                cap = float(row.get("cap", 0.0))
+                out.append({"t": float(row["t"]), "sid": str(row.get("sid") or ""),
+                            "cap": cap if cap >= 0 else 0.0})  # fmt: skip
         except (ValueError, KeyError, TypeError):
             continue
     return out
@@ -139,9 +149,10 @@ def admit(
         spent = key_usage(key, transport)
         if spent is None:
             return REFUSED_UNKNOWN
-        if spent + run_cap_usd > budget_usd():
+        reserved = sum(r["cap"] for r in recent if stamp - r["t"] < RESERVE_S)
+        if spent + reserved + run_cap_usd > budget_usd():
             return REFUSED_BUDGET.format(budget=budget_usd())
-        rows = [*recent, {"t": stamp, "sid": sid or ""}]
+        rows = [*recent, {"t": stamp, "sid": sid or "", "cap": float(run_cap_usd)}]
         tmp = path.with_suffix(".tmp")
         tmp.write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows), "utf-8")
         tmp.replace(path)
@@ -151,6 +162,6 @@ def admit(
 __all__ = [
     "BUDGET_ENV", "DEFAULT_BUDGET_USD", "DEFAULT_RUNS_PER_HOUR", "KEY_INFO_URL", "LEDGER",
     "REFUSED_BUDGET", "REFUSED_RATE_SERVER", "REFUSED_RATE_SESSION", "REFUSED_UNKNOWN",
-    "RUNS_ENV", "SESSION_RUNS_PER_HOUR", "WINDOW_S", "admit", "budget_usd", "key_usage",
+    "RESERVE_S", "RUNS_ENV", "SESSION_RUNS_PER_HOUR", "WINDOW_S", "admit", "budget_usd", "key_usage",
     "runs_per_hour",
 ]  # fmt: skip
