@@ -20,16 +20,20 @@ def _ep(provider: str = "openrouter") -> client.Endpoint:
     )
 
 
-@pytest.mark.parametrize(
-    "model",
-    ["anthropic/claude-sonnet-5.5", "google/gemini-3.8-flash", "openai/gpt-5.4",
-     "nvidia/nemotron-3.5-super-vl"],
-)  # fmt: skip
-def test_reasoning_has_its_own_budget_and_is_never_switched_off(model: str) -> None:
+@pytest.mark.parametrize("model", ["anthropic/claude-sonnet-5.5", "google/gemini-3.8-flash"])
+def test_thinking_models_get_their_own_reasoning_budget(model: str) -> None:
     out = client.body(_ep(), model, [], 0.0, 512)
     assert out["reasoning"] == {"max_tokens": client.REASONING_TOKENS, "exclude": True}
     assert out["max_tokens"] == 512 + client.REASONING_TOKENS
-    assert "enabled" not in out["reasoning"]
+
+
+@pytest.mark.parametrize(
+    "model", ["openai/gpt-5.4", "nvidia/nemotron-3.5-super-vl", "qwen/qwen3-vl-235b-a22b-instruct"]
+)
+def test_other_models_get_headroom_but_no_reasoning_setting(model: str) -> None:
+    """A reasoning budget made GPT-5.4 reason harder and answer empty, so it is not sent one."""
+    out = client.body(_ep(), model, [], 0.0, 512)
+    assert "reasoning" not in out and out["max_tokens"] == 512 + client.REASONING_TOKENS
 
 
 def test_other_providers_are_sent_unchanged() -> None:

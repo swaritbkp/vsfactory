@@ -1271,8 +1271,10 @@ spec leaves open. Never silently change a threshold.
   `max_tokens` 512, `anthropic/claude-sonnet-5.5` and `google/gemini-3.8-flash` spent the budget on
   hidden reasoning and returned empty replies; switching reasoning off made Claude refuse the
   request (HTTP 400, "Reasoning is mandatory"). `client.body` now sends every OpenRouter call
-  `reasoning: {max_tokens: REASONING_TOKENS (1024), exclude: true}` and `max_tokens` = the
-  answer's cap + 1024; models that do not reason ignore it. The 512-token cap in
+  `max_tokens` = the answer's cap + REASONING_TOKENS (1024), and Claude and Gemini
+  (`REASONING_BUDGET_PREFIXES`) also get `reasoning: {max_tokens: 1024, exclude: true}`. GPT-5.4 is
+  sent no reasoning setting: on the second live test a budget made it reason harder and answer
+  empty after 35 s. The 512-token cap in
   `ServerLiveLimits` still bounds the visible answer. The runner's per-call hold learns the dearest
   real call (D-54d), so the $0.50 run cap holds after each model's first call; the key's own credit
   limit is the hard stop. The live twin test's cap is $0.15 for four calls. No gate, threshold,

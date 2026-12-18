@@ -86,6 +86,9 @@ def test_claude_gets_a_reasoning_budget_not_reasoning_off(tmp_path: Path) -> Non
                   transport=_answering(replies, sent))  # fmt: skip
     assert sent and all(b["reasoning"]["max_tokens"] == client.REASONING_TOKENS for b in sent)
     assert not any("enabled" in b["reasoning"] for b in sent)
+    gpt: list[dict[str, Any]] = []
+    twin_test.run(_suite(), "openai/gpt-5.4", KEY, tmp_path, transport=_answering(replies, gpt))
+    assert gpt and not any("reasoning" in b for b in gpt)
 
 
 def test_rerun_replaces_this_item_and_keeps_the_others(tmp_path: Path) -> None:
