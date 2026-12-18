@@ -70,8 +70,9 @@ SERVER_LIVE_MODELS = (
     "google/gemini-3.8-flash",
     "qwen/qwen3-vl-235b-a22b-instruct",
     "anthropic/claude-sonnet-5.5",
-    "nvidia/nemotron-3.5-super-vl",
 )
+# nvidia/nemotron-3.5-super-vl was in this list and is priced in the catalog, but on the live test
+# (2026-12-18) it answered with an empty reply in 2 of 2 runs, so a judge never sees it here
 #: the three models the live demo preset picks (same as `knotwork.arena.catalog.DEFAULT_MODELS`)
 SERVER_LIVE_PRESET_MODELS = SERVER_LIVE_MODELS[:3]
 OFFLINE_MODE = "mock"

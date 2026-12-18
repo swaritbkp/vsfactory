@@ -81,6 +81,12 @@ def endpoint_for(provider: str, base_url: str, key: str) -> Endpoint:
     return Endpoint("openrouter", OPENROUTER_ENDPOINT, key, "openrouter.ai")
 
 
+#: output tokens allowed for a model's hidden reasoning, on top of the visible answer's max_tokens
+REASONING_TOKENS = 1024
+#: models sent an explicit reasoning budget (see `body`)
+REASONING_BUDGET_PREFIXES = ("anthropic/", "google/")
+
+
 def body(endpoint: Endpoint, model: str, messages: list[dict[str, Any]], temperature: float,
          max_tokens: int) -> dict[str, Any]:  # fmt: skip
     """The standard OpenAI chat-completions body; OpenRouter also gets its usage / routing hints."""
@@ -89,10 +95,15 @@ def body(endpoint: Endpoint, model: str, messages: list[dict[str, Any]], tempera
     if endpoint.provider == "openrouter":
         out["usage"] = {"include": True}
         out["provider"] = {"data_collection": "deny", "allow_fallbacks": True}
-        if model.startswith("anthropic/"):
-            # Claude's optional thinking otherwise spends a small max_tokens before any visible
-            # text, and the reply comes back empty (seen live: claude-sonnet-5.5 at 512 tokens).
-            out["reasoning"] = {"enabled": False}
+        # Every call gets REASONING_TOKENS of headroom above the answer's cap. Claude Sonnet 5.5
+        # and Gemini 3.8 Flash also get an explicit reasoning budget: at max_tokens 512 they spent
+        # it all on hidden reasoning and answered empty, and Claude refuses reasoning switched off
+        # ("Reasoning is mandatory"). Other models are not sent a reasoning budget: OpenRouter
+        # turns it into a higher effort for GPT-5.4, which then reasoned past the whole budget and
+        # answered empty (all seen live on a tagged revision, 2026-12-18).
+        if model.startswith(REASONING_BUDGET_PREFIXES):
+            out["reasoning"] = {"max_tokens": REASONING_TOKENS, "exclude": True}
+        out["max_tokens"] = max_tokens + REASONING_TOKENS
     return out
 
 

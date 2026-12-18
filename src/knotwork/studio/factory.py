@@ -30,7 +30,7 @@ from knotwork.knotcore.cvd import simulate
 from knotwork.knotcore.seeds import SeedTree, json_digest
 from knotwork.pipeline.certify import Candidate, run_candidate
 from knotwork.pipeline.generate import load_profile
-from knotwork.pipeline.io import read_json, write_task
+from knotwork.pipeline.io import read_json, write_json, write_task
 from knotwork.plugins.registry import available, fault_effective, get_plugin
 from knotwork.render.canvas import REPO_ROOT
 
@@ -112,6 +112,11 @@ def generate_one(
         raise RuntimeError(f"no item after {ATTEMPTS} attempts: {last}")
     if result.candidate.certified and fault is None:
         result.task = _write_task(result.candidate, seed, prof)
+        # the scene travels with the bundle (Working Set, Arena dataset) so Forensics can build
+        # Diagnostic Twins for an Arena failure; without it every twin was "not available"
+        write_json(
+            result.candidate.dir / "scene.json", result.candidate.scene.model_dump(mode="json")
+        )
     return result
 
 

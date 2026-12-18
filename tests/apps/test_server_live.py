@@ -115,9 +115,8 @@ def test_server_live_caps_and_model_allowlist(live: Path) -> None:
 def test_wider_allowlist_is_priced_capped_and_has_no_opus_class_model(live: Path) -> None:
     assert 4 <= len(G.SERVER_LIVE_MODELS) <= 6
     assert len(set(G.SERVER_LIVE_MODELS)) == len(G.SERVER_LIVE_MODELS)
-    assert {"anthropic/claude-sonnet-5.5", "nvidia/nemotron-3.5-super-vl"} <= set(
-        G.SERVER_LIVE_MODELS
-    )
+    assert "anthropic/claude-sonnet-5.5" in G.SERVER_LIVE_MODELS
+    assert "nvidia/nemotron-3.5-super-vl" not in G.SERVER_LIVE_MODELS  # empty replies live
     curated = {m.id for m in catalog.CURATED}
     assert set(G.SERVER_LIVE_MODELS) <= curated  # a real price, never the cautious default
     assert not [m for m in G.SERVER_LIVE_MODELS if "opus" in m or m.endswith(":free")]
@@ -125,7 +124,7 @@ def test_wider_allowlist_is_priced_capped_and_has_no_opus_class_model(live: Path
     worst = sorted((planning.call_estimate(m, catalog.curated(), 512)
                     for m in G.SERVER_LIVE_MODELS), reverse=True)[:3]  # fmt: skip
     assert sum(worst) * G.SERVER_LIVE_LIMITS.total_items < G.SERVER_LIVE_LIMITS.spend_cap_usd
-    picks = ["anthropic/claude-sonnet-5.5", "nvidia/nemotron-3.5-super-vl", "openai/gpt-5.4"]
+    picks = ["anthropic/claude-sonnet-5.5", "google/gemini-3.8-flash", "openai/gpt-5.4"]
     assert G.config_problems(_run(live, default_models=picks)) == []
     found = " ".join(G.config_problems(_run(live, default_models=list(G.SERVER_LIVE_MODELS[:4]))))
     assert "at most 3 models" in found
@@ -513,3 +512,100 @@ def test_report_tab_gives_the_brief_no_key_in_server_live_mode(
     app.button(key="ar_report_go").click().run()
     assert not app.exception, app.exception
     assert (storage.resolve(cfg.results_dir) / "reports" / "report.html").is_file()
+
+
+REPO = Path(__file__).resolve().parents[2]
+TWIN_SID = "s_0123abcd"
+
+
+def _arena_suite(model: str) -> tuple[Path, dict[str, Any]]:
+    """A Forensics folder as Arena's Send failure writes it, inside the demo session's sandbox,
+    built from the committed sample's real certified twins."""
+    import shutil
+
+    G.set_demo_session_id(TWIN_SID)
+    out = storage.workspace_root() / "my_run" / "results" / "forensics" / "kw-twins"
+    G.set_demo_session_id(None)
+    shutil.copytree(REPO / "samples" / "demo_forensics" / "images", out / "images")
+    suites = json.loads((REPO / "samples/demo_forensics/suites.json").read_text("utf-8"))
+    suite: dict[str, Any] = suites["suites"][0]
+    for twin in suite["twins"].values():
+        if twin.get("image"):
+            twin["image"] = str(out / "images" / Path(twin["image"]).name)
+    suite["image"] = str(out / "images" / Path(suite["image"]).name)
+    suite.update(sample=False, source="model-arena", replies={model: "ANSWER: 1"})
+    suite.pop("sample_title", None)
+    payload = {"suites": [suite], "missing_bundles": []}
+    (out / "suites.json").write_text(json.dumps(payload), "utf-8")
+    return out, suite
+
+
+def _forensics_on(out: Path) -> Any:
+    from streamlit.testing.v1 import AppTest
+
+    app = AppTest.from_file(str(REPO / "apps" / "inspector.py"), default_timeout=120)
+    app.session_state["_knotwork_demo_sid"] = TWIN_SID
+    app.session_state["_knotwork_demo_pruned"] = True
+    for k, v in (("cf_out", str(out)), ("cf_last", str(out)), ("cf_last_label", "a failure"),
+                 ("fx_section", "Counterfactual twins")):  # fmt: skip
+        app.session_state[k] = v
+    app.run()
+    app.switch_page("app_pages/forensics.py").run()
+    assert not app.exception, app.exception
+    return app
+
+
+def test_live_twin_test_button_shows_a_verdict_in_the_demo(
+    live: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Forensics, live demo tier: an Arena failure's twins get a Test button; pressing it asks the
+    same model the twin questions (admitted like a run) and the diagnosis card shows the verdict."""
+    from knotwork.arena import twin_test
+
+    out, suite = _arena_suite("openai/gpt-5.4")
+    text_answer = suite["twins"]["text_ir_twin"]["answer"]["canonical"]
+
+    def fake_post(request: httpx.Request) -> httpx.Response:
+        text_only = isinstance(json.loads(request.content)["messages"][-1]["content"], str)
+        reply = f"ANSWER: {text_answer}" if text_only else "ANSWER: 1"
+        body = {"choices": [{"message": {"content": reply}}], "usage": {"cost": 0.001}}
+        return httpx.Response(200, json=body)
+
+    real_run = twin_test.run
+    admitted: list[float] = []
+    monkeypatch.setattr(twin_test, "run", lambda s, m, k, o, transport=None: real_run(
+        s, m, k, o, transport=httpx.MockTransport(fake_post)))  # fmt: skip
+    monkeypatch.setattr(B, "admit", lambda sid, key, cap, d, **kw: admitted.append(cap) or None)
+    app = _forensics_on(out)
+    button = app.button(key=f"twin_test_{suite['bundle_id']}")
+    assert not button.disabled
+    button.click().run()
+    assert not app.exception, app.exception
+    assert admitted == [twin_test.RUN_CAP_USD]  # counted like a run in the demo
+    captions = " ".join(str(c.value) for c in app.caption)
+    assert "Tested on 4 twin(s)" in captions
+
+    def walk(node: Any) -> list[Any]:
+        kids = list(getattr(node, "children", {}).values())
+        return kids + [x for k in kids for x in walk(k)]
+
+    badges = " ".join(str(getattr(e, "proto", "")) for e in walk(app.main))
+    assert "Vision failure" in badges and "Model solved it" in badges
+
+
+def test_live_twin_test_is_off_for_a_model_outside_the_demo_list(live: Path) -> None:
+    out, suite = _arena_suite("openai/gpt-4o")
+    app = _forensics_on(out)
+    assert app.button(key=f"twin_test_{suite['bundle_id']}").disabled
+    assert any("not one of the live demo models" in str(c.value) for c in app.caption)
+
+
+def test_live_twin_test_says_why_it_is_off_when_no_twin_exists(live: Path) -> None:
+    out, suite = _arena_suite("openai/gpt-5.4")
+    why = "this item was generated without a stored scene"
+    suite["twins"] = {k: {"status": "unavailable", "reason": why} for k in suite["twins"]}
+    payload = {"suites": [suite], "missing_bundles": []}
+    (out / "suites.json").write_text(json.dumps(payload), "utf-8")
+    app = _forensics_on(out)
+    assert app.button(key=f"twin_test_{suite['bundle_id']}").disabled
+    assert any(f"No twin could be built for this item: {why}" in str(c.value) for c in app.caption)

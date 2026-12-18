@@ -1267,3 +1267,15 @@ spec leaves open. Never silently change a threshold.
   preset keeps `SERVER_LIVE_PRESET_MODELS` = `catalog.DEFAULT_MODELS`, and the live picker offers
   only the allowlist, at most 3. Deploy with `--max-instances=1` so the hourly ledger is shared. No
   gate, threshold, contract or schema changed.
+* D-55: Reasoning budget on OpenRouter (live test on a tagged revision, 2026-12-18). At
+  `max_tokens` 512, `anthropic/claude-sonnet-5.5` and `google/gemini-3.8-flash` spent the budget on
+  hidden reasoning and returned empty replies; switching reasoning off made Claude refuse the
+  request (HTTP 400, "Reasoning is mandatory"). `client.body` now sends every OpenRouter call
+  `max_tokens` = the answer's cap + REASONING_TOKENS (1024), and Claude and Gemini
+  (`REASONING_BUDGET_PREFIXES`) also get `reasoning: {max_tokens: 1024, exclude: true}`. GPT-5.4 is
+  sent no reasoning setting: on the second live test a budget made it reason harder and answer
+  empty after 35 s. The 512-token cap in
+  `ServerLiveLimits` still bounds the visible answer. The runner's per-call hold learns the dearest
+  real call (D-54d), so the $0.50 run cap holds after each model's first call; the key's own credit
+  limit is the hard stop. The live twin test's cap is $0.15 for four calls. `nvidia/nemotron-3.5-super-vl` left `SERVER_LIVE_MODELS` (empty replies in 2 of 2 live runs; its catalog price stays). No gate, threshold,
+  contract or schema changed.

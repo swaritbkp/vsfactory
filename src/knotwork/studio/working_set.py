@@ -194,6 +194,10 @@ class WorkingSet:
     def _copy_bundle(self, src: Path, bundle_id: str) -> None:
         target = self.root / BUNDLES / bundle_id
         if (target / "task.json").is_file():
+            # the same seed draws the same bundle again; an older copy saved before Studio wrote
+            # scene.json gains it now, so Forensics can build twins for it
+            if (src / "scene.json").is_file() and not (target / "scene.json").is_file():
+                shutil.copy2(src / "scene.json", target / "scene.json")
             return
         if target.exists():  # a torn earlier copy: replace it
             shutil.rmtree(target, ignore_errors=True)
@@ -219,6 +223,7 @@ class WorkingSet:
         with _LOCK:
             rows = self.rows()
             if any(r["bundle_id"] == bid for r in rows):
+                self._copy_bundle(Path(bundle), bid)  # fills in a scene.json the old copy lacks
                 return AddResult(False, bid, len(rows), "Already in the Working Set.")
             self._copy_bundle(Path(bundle), bid)
             rows.append(index_row(task, source, seed, difficulty))

@@ -131,7 +131,7 @@ rule above still holds. What the server enforces (`demo_guard.server_live_proble
 | Guard | Value | Where to change it |
 |---|---|---|
 | Items per run | 5, in 1 block, *k* = 1 | `demo_guard.SERVER_LIVE_LIMITS` |
-| Models | at most 3 per run, from `openai/gpt-5.4`, `google/gemini-3.8-flash`, `qwen/qwen3-vl-235b-a22b-instruct`, `anthropic/claude-sonnet-5.5`, `nvidia/nemotron-3.5-super-vl` (the preset picks the first three; no Opus-class model) | `demo_guard.SERVER_LIVE_MODELS` |
+| Models | at most 3 per run, from `openai/gpt-5.4`, `google/gemini-3.8-flash`, `qwen/qwen3-vl-235b-a22b-instruct`, `anthropic/claude-sonnet-5.5` (the preset picks the first three; no Opus-class model; Nemotron was removed after empty replies on the live test) | `demo_guard.SERVER_LIVE_MODELS` |
 | Spend per run | $0.50 (the runner stops at the cap, holding each call at the dearer of its estimate and the dearest real call seen) | `demo_guard.SERVER_LIVE_LIMITS` |
 | Output tokens, concurrency | at most 512 per call, at most 2 calls at once | `demo_guard.SERVER_LIVE_LIMITS` |
 | AI Executive Brief | off (the Report tab gets no key; the offline statistics report still works) | `demo_guard.ai_brief_allowed` |
@@ -173,8 +173,8 @@ allowed only `openrouter.ai`.
 Smoke check after the update: open Model Arena → New Session → `Live · OpenRouter`, click
 **Use the live demo preset** (5 `Rack patch-bay · Clean` items, seed 2611, the three preset
 models), launch, and confirm the run finishes with real replies. Then swap in
-`anthropic/claude-sonnet-5.5` and `nvidia/nemotron-3.5-super-vl` for one run and check both give
-graded answers (not `format_violation` from a cut-off reply); open the Report tab and confirm the
+`anthropic/claude-sonnet-5.5` for one run and check it gives a
+graded answer (not `format_violation` from a cut-off reply); open the Report tab and confirm the
 AI Executive Brief checkbox is greyed out. To close live runs at once, set `KNOTWORK_DEMO_SERVER_LIVE=0` (or remove it) and the page is back to
 Offline Mock only.
 
