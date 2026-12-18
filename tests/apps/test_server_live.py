@@ -115,9 +115,8 @@ def test_server_live_caps_and_model_allowlist(live: Path) -> None:
 def test_wider_allowlist_is_priced_capped_and_has_no_opus_class_model(live: Path) -> None:
     assert 4 <= len(G.SERVER_LIVE_MODELS) <= 6
     assert len(set(G.SERVER_LIVE_MODELS)) == len(G.SERVER_LIVE_MODELS)
-    assert {"anthropic/claude-sonnet-5.5", "nvidia/nemotron-3.5-super-vl"} <= set(
-        G.SERVER_LIVE_MODELS
-    )
+    assert "anthropic/claude-sonnet-5.5" in G.SERVER_LIVE_MODELS
+    assert "nvidia/nemotron-3.5-super-vl" not in G.SERVER_LIVE_MODELS  # empty replies live
     curated = {m.id for m in catalog.CURATED}
     assert set(G.SERVER_LIVE_MODELS) <= curated  # a real price, never the cautious default
     assert not [m for m in G.SERVER_LIVE_MODELS if "opus" in m or m.endswith(":free")]
@@ -125,7 +124,7 @@ def test_wider_allowlist_is_priced_capped_and_has_no_opus_class_model(live: Path
     worst = sorted((planning.call_estimate(m, catalog.curated(), 512)
                     for m in G.SERVER_LIVE_MODELS), reverse=True)[:3]  # fmt: skip
     assert sum(worst) * G.SERVER_LIVE_LIMITS.total_items < G.SERVER_LIVE_LIMITS.spend_cap_usd
-    picks = ["anthropic/claude-sonnet-5.5", "nvidia/nemotron-3.5-super-vl", "openai/gpt-5.4"]
+    picks = ["anthropic/claude-sonnet-5.5", "google/gemini-3.8-flash", "openai/gpt-5.4"]
     assert G.config_problems(_run(live, default_models=picks)) == []
     found = " ".join(G.config_problems(_run(live, default_models=list(G.SERVER_LIVE_MODELS[:4]))))
     assert "at most 3 models" in found

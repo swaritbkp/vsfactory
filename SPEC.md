@@ -1277,5 +1277,5 @@ spec leaves open. Never silently change a threshold.
   empty after 35 s. The 512-token cap in
   `ServerLiveLimits` still bounds the visible answer. The runner's per-call hold learns the dearest
   real call (D-54d), so the $0.50 run cap holds after each model's first call; the key's own credit
-  limit is the hard stop. The live twin test's cap is $0.15 for four calls. No gate, threshold,
+  limit is the hard stop. The live twin test's cap is $0.15 for four calls. `nvidia/nemotron-3.5-super-vl` left `SERVER_LIVE_MODELS` (empty replies in 2 of 2 live runs; its catalog price stays). No gate, threshold,
   contract or schema changed.
