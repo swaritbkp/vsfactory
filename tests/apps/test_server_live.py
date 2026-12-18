@@ -599,3 +599,14 @@ def test_live_twin_test_is_off_for_a_model_outside_the_demo_list(live: Path) -> 
     app = _forensics_on(out)
     assert app.button(key=f"twin_test_{suite['bundle_id']}").disabled
     assert any("not one of the live demo models" in str(c.value) for c in app.caption)
+
+
+def test_live_twin_test_says_why_it_is_off_when_no_twin_exists(live: Path) -> None:
+    out, suite = _arena_suite("openai/gpt-5.4")
+    why = "this item was generated without a stored scene"
+    suite["twins"] = {k: {"status": "unavailable", "reason": why} for k in suite["twins"]}
+    payload = {"suites": [suite], "missing_bundles": []}
+    (out / "suites.json").write_text(json.dumps(payload), "utf-8")
+    app = _forensics_on(out)
+    assert app.button(key=f"twin_test_{suite['bundle_id']}").disabled
+    assert any(f"No twin could be built for this item: {why}" in str(c.value) for c in app.caption)

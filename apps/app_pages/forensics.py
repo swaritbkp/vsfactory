@@ -196,7 +196,9 @@ def _twin_card(kind: str, title: str, suite: dict[str, Any], solved: dict[str, b
         _solved_badge(kind, twin, solved)
 
 
-def _diagnosis_card(suite: dict[str, Any], solved: dict[str, bool]) -> None:
+def _diagnosis_card(
+    suite: dict[str, Any], solved: dict[str, bool], below_verdict: Any = None
+) -> None:
     verdict, reason, colour = present.diagnose(solved)
     with st.container(border=True):
         with st.container(horizontal=True, vertical_alignment="center", gap="small"):
@@ -204,6 +206,8 @@ def _diagnosis_card(suite: dict[str, Any], solved: dict[str, bool]) -> None:
             if suite.get("sample"):
                 st.badge("Sample demo replies", color="gray", icon=":material/science:")
         st.markdown(reason)
+    if below_verdict is not None:  # the live twin test sits right under the verdict it fills
+        below_verdict()
     text = suite["twins"].get("text_ir_twin", {})
     with st.container(border=True):
         st.markdown("**Text IR twin**")
@@ -258,6 +262,11 @@ def _live_twin_test(suite: dict[str, Any], out: Path) -> None:
             st.caption(f"Sends the {len(requests)} certified twin(s) to the same model, one call "
                        f"each (about a cent), and shows whether it failed to see or to reason.")  # fmt: skip
         key, why = _twin_key(model)
+        if not requests:
+            reasons = {str(t.get("reason", "")) for t in suite.get("twins", {}).values()} - {""}
+            why = "No twin could be built for this item" + (
+                f": {sorted(reasons)[0]}" if reasons else "."
+            )
         pressed = st.button(
             "Test again" if done else f"Test {model} on these twins",
             key=f"twin_test_{suite['bundle_id']}", icon=":material/play_arrow:",
@@ -353,8 +362,7 @@ def _twins() -> None:
         st.markdown(f"Certified answer **{suite['answer']['canonical']}**")
         _reply_lines(suite)
     with right:
-        _diagnosis_card(suite, solved)
-        _live_twin_test(suite, out)
+        _diagnosis_card(suite, solved, lambda: _live_twin_test(suite, out))
     for column, (kind, title) in zip(st.columns(3, border=True), IMAGE_TWINS, strict=True):
         with column:
             _twin_card(kind, title, suite, solved)
