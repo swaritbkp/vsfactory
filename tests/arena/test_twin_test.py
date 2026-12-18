@@ -10,7 +10,7 @@ from typing import Any
 import httpx
 import pytest
 
-from knotwork.arena import twin_test
+from knotwork.arena import client, twin_test
 from knotwork.pipeline.io import read_jsonl
 from knotwork.render.canvas import REPO_ROOT
 from knotwork.studio import present
@@ -70,7 +70,8 @@ def test_a_model_that_reads_text_but_not_pictures_is_diagnosed_as_a_vision_failu
                "text_ir_twin": right}  # fmt: skip
     got = twin_test.run(suite, "openai/gpt-5.4", KEY, tmp_path, transport=_answering(replies, sent))
     assert got.errors == [] and len(got.rows) == 4 and got.spend_usd == pytest.approx(0.004)
-    assert all(b["max_tokens"] == twin_test.MAX_TOKENS and b["temperature"] == 0.0 for b in sent)
+    budget = twin_test.MAX_TOKENS + client.REASONING_TOKENS
+    assert all(b["max_tokens"] == budget and b["temperature"] == 0.0 for b in sent)
     recorded = present.load_twin_results(tmp_path)[suite["bundle_id"]]
     solved = present.grade_twins(suite, recorded)
     assert solved == {"perceptual_clean": False, "palette_swap": False,
@@ -78,12 +79,13 @@ def test_a_model_that_reads_text_but_not_pictures_is_diagnosed_as_a_vision_failu
     assert present.diagnose(solved)[0] == "Vision failure"
 
 
-def test_claude_is_sent_with_thinking_off(tmp_path: Path) -> None:
+def test_claude_gets_a_reasoning_budget_not_reasoning_off(tmp_path: Path) -> None:
     sent: list[dict[str, Any]] = []
     replies = dict.fromkeys(twin_test.TWIN_KINDS, "ANSWER: 3")
     twin_test.run(_suite(), "anthropic/claude-sonnet-5.5", KEY, tmp_path,
                   transport=_answering(replies, sent))  # fmt: skip
-    assert sent and all(b["reasoning"] == {"enabled": False} for b in sent)
+    assert sent and all(b["reasoning"]["max_tokens"] == client.REASONING_TOKENS for b in sent)
+    assert not any("enabled" in b["reasoning"] for b in sent)
 
 
 def test_rerun_replaces_this_item_and_keeps_the_others(tmp_path: Path) -> None:

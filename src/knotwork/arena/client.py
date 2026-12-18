@@ -81,6 +81,10 @@ def endpoint_for(provider: str, base_url: str, key: str) -> Endpoint:
     return Endpoint("openrouter", OPENROUTER_ENDPOINT, key, "openrouter.ai")
 
 
+#: output tokens allowed for a model's hidden reasoning, on top of the visible answer's max_tokens
+REASONING_TOKENS = 1024
+
+
 def body(endpoint: Endpoint, model: str, messages: list[dict[str, Any]], temperature: float,
          max_tokens: int) -> dict[str, Any]:  # fmt: skip
     """The standard OpenAI chat-completions body; OpenRouter also gets its usage / routing hints."""
@@ -89,10 +93,12 @@ def body(endpoint: Endpoint, model: str, messages: list[dict[str, Any]], tempera
     if endpoint.provider == "openrouter":
         out["usage"] = {"include": True}
         out["provider"] = {"data_collection": "deny", "allow_fallbacks": True}
-        if model.startswith("anthropic/"):
-            # Claude's optional thinking otherwise spends a small max_tokens before any visible
-            # text, and the reply comes back empty (seen live: claude-sonnet-5.5 at 512 tokens).
-            out["reasoning"] = {"enabled": False}
+        # Thinking models (Claude Sonnet 5.5, Gemini 3.8 Flash) spend output tokens on reasoning
+        # before any visible text: at max_tokens 512 the reply came back empty, and Claude refuses
+        # a request that switches reasoning off ("Reasoning is mandatory"). So reasoning gets its
+        # own budget on top of the answer's; models that do not reason ignore it.
+        out["reasoning"] = {"max_tokens": REASONING_TOKENS, "exclude": True}
+        out["max_tokens"] = max_tokens + REASONING_TOKENS
     return out
 
 

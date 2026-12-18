@@ -1267,3 +1267,13 @@ spec leaves open. Never silently change a threshold.
   preset keeps `SERVER_LIVE_PRESET_MODELS` = `catalog.DEFAULT_MODELS`, and the live picker offers
   only the allowlist, at most 3. Deploy with `--max-instances=1` so the hourly ledger is shared. No
   gate, threshold, contract or schema changed.
+* D-55: Reasoning budget on OpenRouter (live test on a tagged revision, 2026-12-18). At
+  `max_tokens` 512, `anthropic/claude-sonnet-5.5` and `google/gemini-3.8-flash` spent the budget on
+  hidden reasoning and returned empty replies; switching reasoning off made Claude refuse the
+  request (HTTP 400, "Reasoning is mandatory"). `client.body` now sends every OpenRouter call
+  `reasoning: {max_tokens: REASONING_TOKENS (1024), exclude: true}` and `max_tokens` = the
+  answer's cap + 1024; models that do not reason ignore it. The 512-token cap in
+  `ServerLiveLimits` still bounds the visible answer. The runner's per-call hold learns the dearest
+  real call (D-54d), so the $0.50 run cap holds after each model's first call; the key's own credit
+  limit is the hard stop. The live twin test's cap is $0.15 for four calls. No gate, threshold,
+  contract or schema changed.

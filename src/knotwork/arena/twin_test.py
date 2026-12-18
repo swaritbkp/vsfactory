@@ -27,8 +27,9 @@ from knotwork.render.canvas import REPO_ROOT
 TWIN_KINDS = ("perceptual_clean", "palette_swap", "reasoning_step_down", "text_ir_twin")
 MAX_TOKENS = 512
 TEMPERATURE = 0.0
-#: at most four short calls; held well under a Live Demo Run's own $0.50 cap
-RUN_CAP_USD = 0.10
+#: at most four calls (each may also spend `client.REASONING_TOKENS` on reasoning); under a Live
+#: Demo Run's own $0.50 cap
+RUN_CAP_USD = 0.15
 EST_PROMPT_TOKENS = 1300
 TEXT_SYSTEM = (
     "You are taking a reasoning test. Answer from the description only. "
@@ -84,7 +85,7 @@ def _messages(image: Path | None, prompt: str) -> list[dict[str, Any]]:
 
 def _estimate(model: str) -> float:
     p, c = catalog.prices(model)
-    return (EST_PROMPT_TOKENS * p + MAX_TOKENS * c) * 1.25
+    return (EST_PROMPT_TOKENS * p + (MAX_TOKENS + client.REASONING_TOKENS) * c) * 1.25
 
 
 def run(
